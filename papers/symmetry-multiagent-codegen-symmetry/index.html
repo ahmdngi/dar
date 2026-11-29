@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسخير التناظر في توليد الشيفرة متعدد الوكلاء: بروتوكول تعاون بالتحقق المتقاطع للبرمجة التنافسية — DAR</title>
+<meta name="description" content="Leveraging Symmetry in Multi-Agent Code Generation: A Cross-Verification Collaboration Protocol for Competitive Programming — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/symmetry-multiagent-codegen-symmetry/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Leveraging Symmetry in Multi-Agent Code Generation: A Cross-Verification Collaboration Protocol for Competitive Programming</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">تسخير التناظر في توليد الشيفرة متعدد الوكلاء: بروتوكول تعاون بالتحقق المتقاطع للبرمجة التنافسية</h2>
+
+  <div class="paper-meta">
+    <span>👤 Aoyu Song, Afizan Azman</span>
+    <span>📄 Symmetry, 2025, Vol. 17(10), 1660</span>
+    <span>🔗 <a href="https://doi.org/10.3390/sym17101660">10.3390/sym17101660</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تكشف البرمجة على مستوى المنافسات حدود نهج خط الأنابيب أحادي الوكيل المتسلسل (SOP): الانجراف الدلالي عبر المراحل وغياب الاختبار العدائي المنسق والحلول النهائية دون المثلى، منتجة معدلات عالية من الإجابات الخاطئة (WA) وتجاوز الحد الزمني (TLE) في المسائل الصعبة. تقترح هذه الورقة بروتوكول التعاون بالتحقق المتقاطع (CVCP)، وهو إطار متعدد الوكلاء يدمج كشف التناظر والاختبار العدائي الموجه بالتناظر وبروتوكول المراجعة ذهابًا وإيابًا (RTRP) وحل التصويت غير المتزامن (AVR). وبالتقييم على مجموعة CodeELO [13]، يرفع CVCP تصنيفات Elo حتى 7.1% ويحسن معدلات اجتياز المسائل الصعبة حتى 1.8 مرة فوق خط أساس SOP.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يفكك توليد الشيفرة متعدد الوكلاء البرمجة إلى مهام فرعية متخصصة متعاونة — الفهم وتصميم الخوارزميات والتركيب والاختبار — ونمت أدبياته سريعًا عبر الإصلاح والنمذجة الأولية والبرمجة الثنائية [1]، [2]، [3]. والبرمجة التنافسية حالة متطلبة خصوصًا: قيود صارمة ومثالية تحت حدود ضيقة وحالات حدية عدائية حيث الاختبار الفاشل الواحد يعني صفرًا، مما يجعل مكاسب الموثوقية من التنسيق متعدد الوكلاء قيّمة خصوصًا.</p>
+    <p>وتسلسل خطوط SOP المعيارية [2]، [12] المحلل ← المصمم ← المنفذ ← المختبر بتسليمات أحادية الاتجاه: فسوء القراءة المبكر ينتشر دون تصحيح، وتنجرف الدلالة عبر انتقالات الأدوار، ويتركز الاختبار في المرحلة النهائية، وتعيق المسؤولية المجزأة دون نقاط إجماع الاختيار الجماعي للاستراتيجية [13]. وتضيف مسائل المنافسات فخاخًا بنكهة التناظر — فضاءات الحالة المتناظرة في البرمجة الديناميكية وتكافؤ الاجتياز ثنائي الاتجاه وتناظرات الحساب النمطي — التي يسبب إهمالها حسابًا زائدًا أو تقليمًا خاطئًا أو تحسينات ضائعة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>يُمسح توليد الشيفرة بالنماذج اللغوية على نطاق واسع [19]، مع التوليد القائم على التخطيط [18] والتخطيط الذاتي [16] وموجهات ACECoder [17] وتدقيق الصحة الذي يُظهر أن شيفرة ChatGPT تحتاج إصلاحًا غالبًا [20]. وتشكل النماذج القادرة على الشيفرة الركيزة: GPT-4 [14] وDeepSeek-Coder [15] وCode Llama [21] ومدونات تدريب كـ CodeGen [23] وWizardCoder [25] وMagicoder [6]، المقيّمة على معايير شيفرة على طراز HumanEval [27].</p>
+    <p>ويشمل التنظيم متعدد الوكلاء لهذه القدرات التعاون الذاتي [1] وSOP القائم على الأدوار في MetaGPT [2] والوكلاء ذاتيي التنظيم للتوليد فائق النطاق [3] والتطوير التواصلي في ChatDev [35] والبرمجة الحوارية في AutoGen [36] وأنماط تطبيقات LangChain [37] والاستقلالية على طراز AutoGPT [38]. ويكمن افتراق CVCP في الوعي بالتناظر مع التحقق عبر المراحل لا في سلسلة أدوار خطية أخرى.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. منهجية CVCP</h2>
+    <p>يفكك CVCP التوليد إلى أدوار نمطية: قراءة المسألة متعددة المناظر (MVPR) تعيد صياغة البيان من زوايا عدة؛ ووسم الافتراضات واستجوابها (ATI) يرمّز كل افتراض كمسند قابل للفحص (كثنائية التقسيم في رسم بياني) مع دالة تحقق؛ وبروتوكول المراجعة ذهابًا وإيابًا (RTRP) يعيد المخرجات إلى المراحل السابقة لإعادة التحقق؛ والإقران العدائي للاختبار المتقاطع (CTAP) يولد اختبارات عدائية مضطربة بالتناظر؛ وحل التصويت غير المتزامن (AVR) يحسم اختيار الاستراتيجية بالتصويت لا بترتيب التسليم.</p>
+    <p>ويُنمّط التناظر صراحة — التناظر البنيوي (الحواف غير الموجهة وحالات البرمجة الديناميكية العكوسة) والتناظر الرياضي (الدورية النمطية) واللامتغيرات ذات الصلة — فيقود الكشف مباشرة توليد الاختبارات وقرارات التقليم. وتجعل مسندات ATI المقدمات الخفية قابلة للتفنيد مبكرًا: فالافتراض المنتهك يعيد خط الأنابيب إلى المرحلة المصدِرة بدل الفشل الصامت في الاختبار النهائي، وهو بالضبط الانتشار الخلفي الذي يفتقده SOP.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. التجارب</h2>
+    <p>يستخدم التقييم معيار CodeELO [13]: 387 مسألة من Codeforces من مايو إلى نوفمبر 2024 بتصنيفات Elo قابلة للمقارنة البشرية ومعدلات اجتياز ومقاييس Pass@k. وتُختبر ثلاثة نماذج أساسية — GPT-4 [14] وDeepSeek-Coder [15] وClaude-3.5-Sonnet — كل منها تحت خط أساس SOP وCVCP الكامل واستئصالات تزيل التوجيه بالتناظر أو RTRP+AVR أو CTAP، إضافة إلى متغير MVPR وحده.</p>
+    <p>ويكمل التقييم البشري التسجيل الآلي: فيقيّم المراجعون أبعاد جودة الحل لكل نموذج، ويتتبع تحليل الكلفة جولات الاستدلال الإضافية التي تتكبدها مداولات CVCP متعددة الوكلاء. وتسأل أسئلة البحث عما إذا كان CVCP يحسن Elo واجتياز الصعاب (RQ1) وأي المكونات تقود الكسب (RQ2) وما مقايضة الجودة–الكلفة (RQ3)، مع تحليل حالات الفشل على حدة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. النتائج</h2>
+    <p>يحسن CVCP النماذج الأساسية الثلاثة: فترتفع تصنيفات Elo حتى 7.1% ومعدلات اجتياز المسائل الصعبة حتى 1.8 مرة فوق SOP. ويقع أكبر رفع نسبي على النموذج متوسط المستوى — فيصعد Pass@1 لـ DeepSeek-Coder من 22.3 إلى 29.0 (نحو +30%) — مظهرًا تعويض البنية عن قوة النموذج الخام. وتكسب متغيرات Claude-3.5-Sonnet وGPT-4 أيضًا عبر مقاييس Elo ومعدل الاجتياز وPass@k.</p>
+    <p>وتؤكد الاستئصالات أهمية كل مكون: فإزالة التوجيه بالتناظر أو RTRP+AVR أو CTAP تُدهور الأداء، مع وقوع MVPR وحده بين SOP وCVCP الكامل. ويفضل المقيمون البشر مخرجات CVCP، بينما تبقى الكلفة حقيقية — فجولات المداولة الإضافية ترفع زمن الاستجابة والإنفاق الحاسوبي، مؤطرةً النشر كخيار جودة–ميزانية لا كترقية مجانية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة</h2>
+    <p>تستند الصلاحية الداخلية إلى لقطات معيارية ثابتة ومقارنات أساسية متكررة، لكن الأداء يبقى محدودًا بقدرة الاستدلال للنماذج الكامنة. والصلاحية الخارجية مقيدة بمهام خوارزمية على طراز المنافسات في CodeELO: إذ يضيف التطوير الواقعي متطلبات متغيرة وتكاملًا مع إرث وقيودًا غير وظيفية (قابلية التوسع وزمن الاستجابة) لا ينمذجها CVCP بعد [13]، [19].</p>
+    <p>ويكمل تحليل التوسع وحالات الفشل الصورة: فتستمر المكاسب عبر أحجام النماذج لكن كلفة جولات الاستدلال تنمو مع عمق المداولة، وتتجمع الإخفاقات حيث يخطئ تنميط التناظر أو تفوت الاختبارات العدائية الحالة الحدية الحقيقية. ويقرأ المؤلفون هذا دليلًا على تعميم التحقق الواعي بالتناظر — لكن فقط بمسندات افتراض منضبطة ومداولة مُموازنة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الاستنتاجات</h2>
+    <p>يحقق CVCP — MVPR وATI وRTRP وCTAP وAVR — مكاسب متسقة في Elo ومعدل الاجتياز وPass@k عبر ثلاثة نماذج أساسية على 387 مسألة CodeELO، مع أقوى رفع نسبي على النماذج متوسطة المستوى. وحدوده معلنة بوضوح: مقيد باستدلال النموذج الأساسي وكلفته، ومقيّم فقط على مهام المنافسات، وأثقل زمن استجابة من SOP. ويستهدف العمل المستقبلي مهام هندسية مفتوحة من GitHub والتكامل مع بيئات التطوير وخطوط CI/CD (ATI في مراجعة الشيفرة وCTAP في اختبار ما قبل الدمج) وRTRP لبيئات الفرق المعرضة لانجراف المواصفات.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Competition-level programming exposes the limits of Sequential One-agent Pipeline (SOP) approaches: semantic drift across stages, no coordinated adversarial testing, and suboptimal final solutions, producing high wrong-answer (WA) and time-limit-exceeded (TLE) rates on hard problems. This paper proposes the Cross-Verification Collaboration Protocol (CVCP), a multi-agent framework integrating symmetry detection, symmetry-guided adversarial testing, a Round-Trip Review Protocol (RTRP), and Asynchronous Voting Resolution (AVR). Evaluated on the CodeELO dataset [13], CVCP raises Elo ratings by up to 7.1% and improves hard-problem pass rates by as much as 1.8× over the SOP baseline.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Multi-agent code generation decomposes programming into specialized, collaborative subtasks — understanding, algorithm design, synthesis, testing — and its literature has grown rapidly across repair, prototyping, and pair programming [1], [2], [3]. Competitive programming is an especially demanding instance: strict constraints, optimality under tight bounds, and adversarial edge cases where a single failed test means zero credit, making the reliability gains of multi-agent coordination particularly valuable.</p>
+    <p>Standard SOP pipelines [2], [12] chain analyst → designer → implementer → tester with one-way handoffs: early misreadings propagate uncorrected, semantics drift across role transitions, testing concentrates at the terminal stage, and fragmented responsibility with no consensus points blocks collective strategy choice [13]. Competitive problems add symmetry-flavored traps — symmetric state spaces in dynamic programming, bidirectional traversal equivalence, modular-arithmetic symmetries — whose neglect causes redundant computation, wrong pruning, or missed optimizations.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>LLM code generation is surveyed broadly [19], with planning-based generation [18], self-planning [16], ACECoder prompting [17], and correctness auditing showing ChatGPT-generated code often needs repair [20]. Code-capable models form the substrate: GPT-4 [14], DeepSeek-Coder [15], Code Llama [21], and training corpora such as CodeGen [23], WizardCoder [25], and Magicoder [6], evaluated on HumanEval-style code benchmarks [27].</p>
+    <p>Multi-agent organization of these capabilities includes self-collaboration [1], MetaGPT's role-based SOP [2], self-organized agents for ultra-large-scale generation [3], ChatDev's communicative development [35], AutoGen's conversational programming [36], LangChain-based application patterns [37], and AutoGPT-style autonomy [38]. CVCP's departure is symmetry-awareness with cross-phase verification rather than another linear role chain.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. CVCP Methodology</h2>
+    <p>CVCP decomposes generation into modular roles: Multi-View Problem Reading (MVPR) re-expresses the statement from several angles; Assumption Tagging and Interrogation (ATI) encodes each assumption as a checkable predicate (e.g., bipartiteness of a graph) with a validation function; the Round-Trip Review Protocol (RTRP) sends deliverables back upstream for re-verification; Cross-Test Adversarial Pairing (CTAP) generates symmetry-perturbed adversarial tests; and Asynchronous Voting Resolution (AVR) settles strategy choice by vote rather than by handoff order.</p>
+    <p>Symmetry is typed explicitly — structural symmetry (undirected edges, reversible DP states), mathematical symmetry (modular periodicity), and related invariances — so detection directly drives test generation and pruning decisions. ATI's predicates make hidden premises falsifiable early: a violated assumption routes the pipeline back to the originating stage instead of failing silently at final testing, which is precisely the back-propagation SOP lacks.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Experiments</h2>
+    <p>Evaluation uses the CodeELO benchmark [13]: 387 Codeforces problems from May to November 2024 with human-comparable Elo ratings, pass rates, and Pass@k metrics. Three backbone LLMs are tested — GPT-4 [14], DeepSeek-Coder [15], and Claude-3.5-Sonnet — each under the SOP baseline, full CVCP, and ablations removing symmetry guidance, RTRP+AVR, or CTAP, plus an MVPR-only variant.</p>
+    <p>Human evaluation complements automatic scoring: reviewers rate solution quality dimensions per backbone, and cost analysis tracks the extra inference rounds CVCP's multi-agent deliberation incurs. Research questions ask whether CVCP improves Elo and hard-problem passes (RQ1), which components drive the gain (RQ2), and what the quality–cost trade-off is (RQ3), with failure cases analyzed separately.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Results</h2>
+    <p>CVCP improves all three backbones: Elo ratings rise by up to 7.1% and hard-problem pass rates by up to 1.8× over SOP. The largest relative lift lands on the mid-tier model — DeepSeek-Coder's Pass@1 climbs from 22.3 to 29.0 (about +30%) — showing architecture compensating for raw model power. Claude-3.5-Sonnet and GPT-4 variants also gain across Elo, pass rate, and Pass@k measures.</p>
+    <p>Ablations confirm every component matters: removing symmetry guidance, RTRP+AVR, or CTAP each degrades performance, with MVPR-only sitting between SOP and full CVCP. Human raters prefer CVCP outputs, while the cost side is real — extra deliberation rounds raise latency and compute spend, framing deployment as a quality–budget choice rather than a free upgrade.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion</h2>
+    <p>Internal validity rests on fixed benchmark snapshots and repeated backbone comparisons, but performance remains bounded by the underlying models' reasoning ability. External validity is limited to contest-style algorithmic tasks on CodeELO: real-world development adds shifting requirements, legacy integration, and non-functional constraints (scalability, latency) that CVCP does not yet model [13], [19].</p>
+    <p>Scaling analysis and failure cases round out the picture: gains persist across model scales yet inference-round costs grow with deliberation depth, and failures cluster where symmetry typing misfires or adversarial tests miss the true edge case. The authors read this as evidence that symmetry-aware verification generalizes — but only with disciplined assumption predicates and budgeted deliberation.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>CVCP — MVPR, ATI, RTRP, CTAP, and AVR — delivers consistent Elo, pass-rate, and Pass@k gains across three backbone LLMs on 387 CodeELO problems, with the strongest relative lift on mid-tier models. Its limits are stated plainly: bounded by backbone reasoning and cost, benchmarked only on contest tasks, and heavier in latency than SOP. Future work targets open-ended GitHub engineering tasks, IDE and CI/CD integration (ATI in code review, CTAP in pre-merge testing), and RTRP for specification-drift-prone team settings.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Dong, Y.; Jiang, X.; Jin, Z.; Li, G. Self-collaboration code generation via chatgpt. <em>ACM Trans. Softw. Eng. Methodol.</em> 2024, 33, 1–38.</li>
+      <li>Hong, S.; Zheng, X.; Chen, J.; Cheng, Y.; Wang, J.; Zhang, C.; Wang, Z.; Yau, S.K.S.; Lin, Z.; Zhou, L.; et al. MetaGPT: Meta programming for multi-agent collaborative framework. arXiv 2023, arXiv:2308.00352.</li>
+      <li>Ishibashi, Y.; Nishimura, Y. Self-organized agents: A LLM multi-agent framework toward ultra large-scale code generation and optimization. arXiv 2024, arXiv:2404.02183.</li>
+      <li>Akyar, I. Standard operating procedures (what are they good for?). <em>Latest Res. Qual. Control</em> 2012, 12, 367–391.</li>
+      <li>Quan, S.; Yang, J.; Yu, B.; Zheng, B.; Liu, D.; Yang, A.; Ren, X.; Gao, B.; Miao, Y.; Feng, Y.; et al. CodeELO: Benchmarking competition-level code generation of LLMs with human-comparable Elo ratings. 2025.</li>
+      <li>Achiam, J.; Adler, S.; Agarwal, S.; Ahmad, L.; Akkaya, I.; Aleman, F.L.; Almeida, D.; Altenschmidt, J.; Altman, S.; Anadkat, S.; et al. GPT-4 technical report. arXiv 2023, arXiv:2303.08774.</li>
+      <li>Guo, D.; Zhu, Q.; Yang, D.; Xie, Z.; Dong, K.; Zhang, W.; Chen, G.; Bi, X.; Wu, Y.; Li, Y.; et al. DeepSeek-Coder: When the Large Language Model Meets Programming — The Rise of Code Intelligence. arXiv 2024, arXiv:2309.08060.</li>
+      <li>Jiang, X.; Dong, Y.; Wang, L.; Fang, Z.; Shang, Q.; Li, G.; Jin, Z.; Jiao, W. Self-planning code generation with large language models. <em>ACM Trans. Softw. Eng. Methodol.</em> 2024, 33, 1–30.</li>
+      <li>Zhang, S.; Chen, Z.; Shen, Y.; Ding, M.; Tenenbaum, J.B.; Gan, C. Planning with large language models for code generation. arXiv 2023, arXiv:2303.05510.</li>
+      <li>Jiang, J.; Wang, F.; Shen, J.; Kim, S.; Kim, S. A survey on large language models for code generation. arXiv 2024, arXiv:2406.00515.</li>
+      <li>Liu, J.; Xia, C.S.; Wang, Y.; Zhang, L. Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code generation. In Proceedings of NeurIPS 2023; Curran Associates: Newry, UK, 2023.</li>
+      <li>Rozière, B.; Gehring, J.; Gloeckle, F.; Sootla, S.; Gat, I.; Tan, X.E.; Adi, Y.; Liu, J.; Sauvestre, R.; Remez, T.; et al. Code Llama: Open foundation models for code. arXiv 2023, arXiv:2308.12950.</li>
+      <li>Chen, M.; Tworek, J.; Jun, H.; Yuan, Q.; Pinto, H.P.D.O.; Kaplan, J.; Edwards, H.; Burda, Y.; Joseph, N.; Brockman, G.; et al. Evaluating large language models trained on code. arXiv 2021, arXiv:2107.03374.</li>
+      <li>Qian, C.; Liu, W.; Liu, H.; Chen, N.; Dang, Y.; Li, J.; Yang, C.; Chen, W.; Su, Y.; Cong, X.; et al. ChatDev: Communicative agents for software development. arXiv 2023, arXiv:2307.07924.</li>
+      <li>Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; Li, B.; Zhu, E.; Jiang, L.; Zhang, X.; Zhang, S.; Liu, J.; et al. AutoGen: Enabling next-gen LLM applications via multi-agent conversation. arXiv 2023, arXiv:2308.08155.</li>
+      <li>Topsakal, O.; Akinci, T.C. Creating large language model applications utilizing LangChain: A primer on developing LLM apps fast. In Proceedings of the International Conference on Applied Engineering and Natural Sciences, 2023.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/sym17101660">10.3390/sym17101660</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

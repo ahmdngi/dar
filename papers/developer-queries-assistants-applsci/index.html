@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أثر استعلامات المطورين على فاعلية نماذج اللغة الحوارية الكبيرة في البرمجة — DAR</title>
+<meta name="description" content="Impact of Developer Queries on the Effectiveness of Conversational Large Language Models in Programming — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/developer-queries-assistants-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Impact of Developer Queries on the Effectiveness of Conversational Large Language Models in Programming</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">أثر استعلامات المطورين على فاعلية نماذج اللغة الحوارية الكبيرة في البرمجة</h2>
+
+  <div class="paper-meta">
+    <span>👤 Viktor Taneski, Sašo Karakatič, Patrik Rek, Gregor Jošt</span>
+    <span>📄 Appl. Sci. 2025, Vol. 15(12), 6836</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app15126836">10.3390/app15126836</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>بنى سبعة وثلاثون طالبًا في السنة الثانية لتطوير الويب تطبيق واجهة أمامية أثناء التفاعل مع النماذج اللغوية، وصُنفت استعلاماتهم إلى سبعة أنواع: إصلاح الأخطاء (EF)، وتنفيذ الميزات (FI)، وتحسين الشيفرة (CO)، وفهم الشيفرة (CU)، وأفضل الممارسات (BP)، والتوثيق (DOC)، وتوضيح المفاهيم (CC). وكان الطلاب المستعلمون عن إصلاح الأخطاء أكثر احتمالًا إحصائيًا لإنتاج شيفرة قابلة للتشغيل بصرف النظر عن المعرفة السابقة، وأدى طالبو فهم الشيفرة أفضل حتى بعد التطبيع للقدرة السابقة (EF: ‏U = 135.50، ‏p = 0.042؛ CU: ‏U = 105.00، ‏p = 0.030). وتُظهر النتائج أن طبيعة الاستعلام — طلبات التنقيح والفهم الدقيقة — تقود نجاح مهام البرمجة بأدوات الذكاء.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تُظهر النماذج اللغوية قدرة لافتة على توليد الشيفرة، لكن معظم الدراسات التعليمية تقارن النماذج بدل عزل كيفية تفاعل الطلاب معها [1]، [4]. ويُعترف بهندسة الموجهات مهارة حاسمة متزايدًا: فسلوك التعلم بالقليل من الأمثلة واتباع التعليمات يبرز مع الحجم [8]، واستراتيجيات التقنين المنظمة مثل سلسلة الأفكار تستخرج استدلالًا أقوى [10]. وتعكس هذه الدراسة العدسة المعتادة — فبدل قياس النماذج تقيس الاستعلامات — سائلة هل يتنبأ نوع سؤال الطالب بشيفرة قابلة للتشغيل وصحيحة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الخلفية البحثية</h2>
+    <p>تمنح فهارس أنماط الموجهات المطورين استراتيجيات قابلة لإعادة الاستخدام لتحسين جودة الشيفرة وإعادة الهيكلة والتصميم [6]، وتختبر أعمال تجريبية هل تغير هذه الأنماط جودة الشيفرة المولدة قابلًا للقياس [7]. وفي الفصول، غالبًا تخيب حدوس المبتدئين حول التقنين: فيكافح غير الخبراء لتصميم موجهات فاعلة دون سقالات [15]، وجودة موجهات الطلاب تشترط دقة النموذج مباشرة [16]، وتدخلات محو أمية الذكاء التي تُعلم الحدود تحسن الاستخدام الفاعل [17]. وتنظم أدبيات المسوح نماذج ما قبل التدريب والتقنين والتنبؤ [9]، مموضعة مخطط الوسم السباعي لهذه الدراسة جسرًا بين بحوث التقنين المضبوطة والسلوك الطلابي العضوي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المواد والطرق</h2>
+    <p>بنى سبعة وثلاثون طالبًا جامعيًا في السنة الثانية بأساسيات HTML5/CSS3/JS الخام — دون تعرض سابق لـReact — تطبيق واجهة أمامية محددًا عبر تصميم من عشرة أسابيع: تسعة أسابيع مقررات بحرية اختيار النموذج، ثم أسبوع مضبوط بامتحانين محددي الزمن (أحدهما محظور الذكاء والآخر بالذكاء وحده لكل الشيفرة). واتبع الهيكل الفصلي الممارسة التعليمية الراسخة [14]. ووُسمت الموجهات يدويًا بمراجعين مستقلين وفق مخطط سباعي معرف مسبقًا بحل توافقي؛ وأظهر كابا كوهين لكل وسم [19]، مفسَّرًا وفق المعايير المرجعية [20]، اتفاقًا ممتازًا لـEF (‏k = 0.786) وCC (‏k = 0.778)، واتفاقًا جيدًا لـDOC (‏k = 0.722) وCU (‏k = 0.621) وCO (‏k = 0.540). وتحقق التصميم داخل-الأفراد بارتباط ضعيف غير دال بين الدرجات السابقة وأداء الامتحان (بيرسون ‏r = −0.19، ‏p = 0.26).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج</h2>
+    <p>رفعت استعلامات EF وCU الموسومة معدلات التسليم القابل للتشغيل بدلالة: EF عند ‏U = 135.50، ‏p = 0.042 وCU عند ‏U = 105.00، ‏p = 0.030، مؤكدة أن صياغة الاستعلام الدقيقة تعزز مساعدة النموذج (H2)، بينما لم تُظهر FI وCO وBP وDOC وCC فروقًا دالة. وعززت مساعدة النموذج الناتج القابل للتشغيل إجمالًا لكن بقوة أكبر حيث حُددت المشكلات بوضوح (H1 مدعومة جزئيًا). وحقق المبتدئون أكبر مكاسب في شرطي EF/CU، لكن فروق التدرج الخبري في الفئات الأخرى لم تدل (H3 مدعومة جزئيًا). ووصفيًا، هيمن EF وCU على الحركة غير الموسومة بينما ارتفع DOC مع الوسم، مما يوحي بأن الوسوم الدقيقة تعزز حل المشكلات المكتفي ذاتيًا. وانطبقت أنواع الاستعلامات بوضوح على أنماط التقنين المعروفة: EF/FI شابهت موجهات التعليمات أو القليل من الأمثلة، وCO مزج التعليمات بسلسلة الأفكار [10]، وCU/CC عملت كطلبات شرح صفرية [8]، [9].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. المناقشة والخاتمة</h2>
+    <p>تؤدي النماذج دورًا تعليميًا مزدوجًا: محركات تنقيح كفؤة (EF) وموضحات مفاهيمية (CU)، لكن مكاسب FI/CO لم تتحقق — فلم يستطع الطلاب تحويل الميزات المولدة موثوقًا إلى شيفرة عاملة تحت ضغط الوقت، والتحسين يحتاج حكم مفاضلات لا تنقله النماذج. وتكمل الدراسة نتائج سياق الشركات الناشئة حيث تحفز الأنماط المنظمة مثل التفاعل المعكوس التفكير التباعدي [24]: ففي المهام التقنية، ميزة الذكاء في حسم الأخطاء لا في الاستفزاز الاستكشافي. والخلاصات العملية: علّم صياغة الاستعلام مهارة معرفية، واجمع مساعدة الذكاء مع حل المشكلات التقليدي لمنع الاعتماد المفرط، وقيّم جودة الاستعلام — لا المخرج وحده — إذ إن أسئلة التنقيح والفهم الدقيقة هي المتنبئات القابلة للقياس للنجاح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Thirty-seven second-year web-development students built a frontend application while interacting with LLMs, and their queries were classified into seven types: Error Fixing (EF), Feature Implementation (FI), Code Optimization (CO), Code Understanding (CU), Best Practices (BP), Documentation (DOC), and Concept Clarification (CC). Students querying for error fixing were statistically more likely to produce runnable code regardless of prior knowledge, and those seeking code understanding performed better even after normalizing for prior ability (EF: U = 135.50, p = 0.042; CU: U = 105.00, p = 0.030). The findings show that query nature &mdash; precise debugging and comprehension requests &mdash; drives programming-task success with AI tools.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>LLMs demonstrate remarkable code-generation ability, yet most educational studies compare models rather than isolating how students interact with them [1], [4]. Prompt engineering is increasingly recognized as the decisive skill: few-shot and instruction-following behavior emerges at scale [8], and structured prompting strategies such as chain-of-thought elicit stronger reasoning [10]. This study inverts the usual lens &mdash; instead of benchmarking models, it benchmarks queries &mdash; asking whether the type of question a student poses predicts runnable, correct code.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Research Background</h2>
+    <p>Prompt-pattern catalogs give developers reusable strategies for improving code quality, refactoring, and design [6], and empirical work tests whether such patterns measurably change generated-code quality [7]. In classrooms, novice intuitions about prompting often fail: non-experts struggle to design effective prompts without scaffolding [15], student prompt quality directly conditions model accuracy [16], and AI-literacy interventions that teach limits improve effective use [17]. Survey literature systematizes pre-train, prompt, and predict paradigms [9], positioning this study&rsquo;s seven-category tagging scheme as a bridge between controlled prompt research and organic student behavior.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Materials and Methods</h2>
+    <p>Thirty-seven second-year undergraduates with HTML5/CSS3/vanilla-JS foundations &mdash; but no prior React exposure &mdash; built a specified frontend application over a ten-week design: nine weeks of coursework with free LLM choice, then a controlled week with two time-constrained exams (one LLM-prohibited, one LLM-only for all code). The semester structure followed established educational practice [14]. Prompts were manually tagged by two independent reviewers under a predefined seven-category scheme with consensus resolution; label-wise Cohen&rsquo;s kappa [19], interpreted per standard benchmarks [20], showed excellent agreement for EF (k = 0.786) and CC (k = 0.778), good agreement for DOC (k = 0.722), CU (k = 0.621), and CO (k = 0.540). The within-subjects design was validated by a weak, non-significant correlation between prior scores and exam performance (Pearson r = &minus;0.19, p = 0.26).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results</h2>
+    <p>Tagged EF and CU queries significantly raised runnable-submission rates: EF at U = 135.50, p = 0.042 and CU at U = 105.00, p = 0.030, confirming that precise query formulation enhances LLM assistance (H2), while FI, CO, BP, DOC, and CC showed no significant differences. LLM assistance boosted runnable output overall but most strongly where problems were clearly specified (H1 partially supported). Novices gained most in EF/CU conditions, but expertise-gradient differences elsewhere were non-significant (H3 partially supported). Descriptively, EF and CU dominated untagged traffic while DOC rose under tagging, suggesting precise tags promote self-sufficient problem solving. Query types mapped cleanly onto known prompt modes: EF/FI resembled instruction or few-shot prompts, CO mixed instruction with chain-of-thought [10], and CU/CC ran as zero-shot explanation requests [8], [9].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Discussion and Conclusions</h2>
+    <p>LLMs serve a dual educational role: efficient debugging engines (EF) and conceptual clarifiers (CU), but FI/CO gains failed to materialize &mdash; students could not reliably convert generated features into working code under time pressure, and optimization needs trade-off judgment LLMs do not convey. The study complements startup-context findings where structured patterns such as Flipped Interaction stimulate divergent thinking [24]: in technical tasks, AI&rsquo;s edge is conclusive error resolution rather than exploratory provocation. Practical takeaways: teach prompt formulation as a cognitive skill, combine AI assistance with traditional problem solving to prevent over-reliance, and assess query quality &mdash; not just output &mdash; since precise debugging and comprehension questions are the measurable predictors of success.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] Wang, W.; Ning, H.; Zhang, G.; Liu, L.; Wang, Y. Rocks Coding, Not Development: A Human-Centric, Experimental Evaluation of LLM-Supported SE Tasks. <em>Proc. ACM Softw. Eng.</em> 2024, 1, 699&ndash;721.</li>
+      <li>[4] Champa, A.I.; Rabbi, M.F.; Nachuma, C.; Zibran, M.F. ChatGPT in Action: Analyzing Its Use in Software Development. In Proceedings of the 21st International Conference on Mining Software Repositories, Lisbon, Portugal, 15&ndash;16 April 2024; pp. 182&ndash;186.</li>
+      <li>[6] White, J.; Hays, S.; Fu, Q.; Spencer-Smith, J.; Schmidt, D.C. ChatGPT Prompt Patterns for Improving Code Quality, Refactoring, Requirements Elicitation, and Software Design. In <em>Generative AI for Effective Software Development</em>; Springer Nature: Cham, Switzerland, 2024; pp. 71&ndash;108.</li>
+      <li>[7] Della Porta, A.; Lambiase, S.; Palomba, F. Do Prompt Patterns Affect Code Quality? A First Empirical Assessment of ChatGPT-Generated Code. arXiv 2025, arXiv:2504.13656.</li>
+      <li>[8] Brown, T.B.; Mann, B.; Ryder, N.; Subbiah, M.; Kaplan, J.; Dhariwal, P.; Neelakantan, A.; Shyam, P.; Sastry, G.; Askell, A.; et al. Language Models are Few-Shot Learners. arXiv 2020, arXiv:2005.14165.</li>
+      <li>[9] Liu, P.; Yuan, W.; Fu, J.; Jiang, Z.; Hayashi, H.; Neubig, G. Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing. arXiv 2021, arXiv:2107.13586.</li>
+      <li>[10] Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; Ichter, B.; Xia, F.; Chi, E.; Le, Q.; Zhou, D. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv 2023, arXiv:2201.11903.</li>
+      <li>[14] Biggs, J.B.; Tang, C. <em>Teaching for Quality Learning at University</em>, 4th ed.; Open University Press: London, UK, 2011.</li>
+      <li>[15] Zamfirescu-Pereira, J.D.; Wong, R.Y.; Hartmann, B.; Yang, Q. Why Johnny Can&rsquo;t Prompt: How Non-AI Experts Try (and Fail) to Design LLM Prompts. In Proceedings of the Conference on Human Factors in Computing Systems, Hamburg, Germany, 23&ndash;28 April 2023.</li>
+      <li>[16] Sawalha, G.; Imran, T.; Shoufan Analyzing student prompts and their effect on ChatGPT&rsquo;s performance. <em>Cogent Educ.</em> 2024, 11, 2397200.</li>
+      <li>[17] Theophilou, E.; Koyuturk, C.; Yavari, M.; Bursic, S.; Donabauer, G.; Telari, A.; Testa, A.; Boiano, R.; Hernandez-Leo, D.; Ruskov, M.; et al. Learning to Prompt in the Classroom to Understand AI Limits: A Pilot Study. In <em>AIxIA 2023&mdash;Advances in Artificial Intelligence</em>; Springer Nature: Cham, Switzerland, 2023; pp. 481&ndash;496.</li>
+      <li>[19] Cohen, J. A Coefficient of Agreement for Nominal Scales. <em>Educ. Psychol. Meas.</em> 1960, 20, 37&ndash;46.</li>
+      <li>[20] Fleiss, J.L.; Levin, B.; Paik, M.C. <em>The Measurement of Interrater Agreement</em>; John Wiley &amp; Sons, Inc.: Hoboken, NJ, USA, 2004.</li>
+      <li>[24] Wang, X.; Attal, M.I.; Rafiq, U.; Hubner-Benz, S. Turning Large Language Models into AI Assistants for Startups Using Prompt Patterns. In <em>Agile Processes in Software Engineering and Extreme Programming&mdash;Workshops</em>; Springer Nature: Cham, Switzerland, 2024; pp. 192&ndash;200.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app15126836">10.3390/app15126836</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

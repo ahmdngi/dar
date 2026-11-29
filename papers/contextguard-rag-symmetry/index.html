@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحارس السياقي للاسترجاع المعزز: توليد معزز بالاسترجاع واع بالسلامة السياقية بإنفاذ خصوصية متعدد الوكلاء للإجابة عن المستندات الحساسة — DAR</title>
+<meta name="description" content="ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/contextguard-rag-symmetry/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">ContextGuard-RAG: Contextual Integrity-Aware Retrieval-Augmented Generation with Multi-Agent Privacy Enforcement for Sensitive Document Question Answering</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">الحارس السياقي للاسترجاع المعزز: توليد معزز بالاسترجاع واع بالسلامة السياقية بإنفاذ خصوصية متعدد الوكلاء للإجابة عن المستندات الحساسة</h2>
+
+  <div class="paper-meta">
+    <span>👤 Faisal Alhwikem, Amir Raza Khan, Fawwad Hassan Jaskani</span>
+    <span>📄 Symmetry, 2026, Vol. 18(9), 1572</span>
+    <span>🔗 <a href="https://doi.org/10.3390/sym18091572">10.3390/sym18091572</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يقلل RAG المدعوم بالنماذج اللغوية الأخطاء الواقعية في الإجابة [1]، [23]، لكن الحقائق المسترجعة قد تتسرب بطرق تخالف معايير الإفصاح — انتهاك للسلامة السياقية بمعنى بارث وآخرين [6] ونيسنباوم [7]، موثق عبر استخراج بيانات التدريب [3]–[5] وتحليلات خصوصية RAG [24]–[28]. ويضمن ContextGuard-RAG نظرية السلامة السياقية في الاسترجاع والتوليد بثلاثة مكونات: مشفر سياسة سلامة يرفق معايير المرسل/المستلم/الموضوع/النوع/مبدأ النقل من بيانات المستند؛ ومعيد ترتيب واع بالخصوصية يرشح السياقات المنتهكة عبر مشفر متقاطع مضبوط [20]، [29]–[31]؛ ووكيل جدار توليدي يطهر المخرجات بالتعلم المعزز [15]، [34]–[36]. وفي PrivacyQA [16]، [40] وMedQA [17] وLegalBench [18]، يخفض انتهاكات السلامة بنحو 34% مقابل RAG الخام مع إبقاء ROUGE-L [42] ضمن 0.6 نقطة من أفضل خط أساس.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تتعلق الخصوصية في الأنظمة اللغوية أكثر فأكثر بالتحكم في تدفق المعلومات بين الأدوار: تُظهر هجمات الاستخراج واستدلال العضوية [3]–[5] تسرب المحفوظات، بينما تصوغ معايير السلامة (CI-Bench [9] وConfAIde [12] وPrivacyLens [13] وCIMemories [14]) والمساعدون المؤصلون [10]، [11] عدسة المرسل–المستلم–الغرض. والدفاعات التي تقلل المدخلات فقط أو ترشح المخرجات لاحقًا عمياء عن ظروف المصدر — وهي الفجوة البنيوية التي يسدها ContextGuard-RAG.</p>
+    <p>والمساهمات: (1) صياغة RAG الواعي بالسلامة كتوليد مقيد؛ (2) بنية ContextGuard-RAG ثلاثية المكونات بترشيح مرحلة الاسترجاع وحماية الجدار اللاحق؛ (3) جدار موائم بـ DPO [15] يُمثل ضد التسرب العابر عبر الهلوسات أو الاستدلال غير المباشر، مقيمًا على ثلاث مجموعات أسئلة حساسة بأعمدة فئة LLaMA-3-8B [37]، [38] وMistral 7B [44] وGPT-4o [45] وانتقال DeepSeek-R1 [46].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>تمتد السلامة السياقية في الأنظمة اللغوية من نظرية السلامة وتطبيقاتها [6]، [7] وحماية السلامة على الأجهزة المحمولة [19] ومعايير المساعدين [9]–[14]. وتغطي خصوصية RAG المعايرة [1] والاسترجاع الكثيف [2] والتوليد المؤسس على المقاطع [22] ومسوح RAG [23] وتصنيفات قضايا الخصوصية وتخفيفاتها [24]–[28] بما فيها الاضطراب الخصوصي محليًا [26] وRAG بالخصوصية التفاضلية [27] ونماذج التهديد المصوغة [28].</p>
+    <p>وتبني خطوط إعادة الترتيب والوكلاء المتعددين على إعادة ترتيب الاستعلامات الطويلة RPRS [20] ونقد Self-RAG [21] والبحث كإعادة ترتيب [30] وإعادة الترتيب القائمي الصفري [31]، مع موارد معبأة ذات صلة بالعربية [43] وتضمينات الجمل [41] الداعمة للاسترجاع؛ ويستخدم المواءمة الأمنية RLHF [34]، [35] وPPO [36] وتكيف LoRA [33] وكشف الانجراف [32]، على أسس LLaMA [37]، [38] مع إعادة ترتيب DeBERTaV3 [39].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. التمهيدات</h2>
+    <p>تصوغ ثلاثيات السلامة (المرسل، المستلم، الموضوع، نوع المعلومات، مبدأ النقل) التدفق الملائم [6]، [7]؛ ثم يُعاد صوغ RAG المعياري (استرجاع بمشفرات على غرار DPR [2] فتوليد) كتوليد مقيد يعظم منفعة الإجابة بشرط صفر انتهاكات سلامة متوقعة — وهو تأطير أمثلي ميسور يؤطر الوحدات الثلاث اللاحقة.</p>
+    <p>ويغطي نموذج التهديد [28] التسرب المباشر (مقاطع حساسة حرفية) والتسرب العابر (إفصاح مهلوس أو مستدل) وانجراف متعدد الأدوار حيث تتراكم الذاكرة السياقية الانتهاكات عبر الأدوار — وهي أنماط الفشل التي يستهدفها المشفر ومعيد الترتيب والجدار على الترتيب.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. إطار ContextGuard-RAG</h2>
+    <p>نظرة عامة: يرفق مشفر سياسة السلامة ثلاثيات المعايير من بيانات المستند قبل التوليد؛ ويرشح معيد الترتيب الواعي بالخصوصية (مشفر متقاطع مضبوط فوق أفضل 50 مسترجعًا مع إبقاء أفضل 4) السياقات المنتهكة للمعايير المستدلة؛ ويطهر وكيل الجدار التوليدي (عمود LLaMA-3-8B-Instruct وDPO بيتا 0.10 و3 حقب ودفعة 16 وحد أقصى تجديدين) المخرجات من التسرب العابر. ويستخدم التدريب مجموعات تفضيل تباينية مع استرجاع BAAI/bge-large-en-v1.5 [43] وإعادة ترتيب DeBERTaV3 [39]، ولا يلزم إعادة تدريب عند تغير المولد المنشور.</p>
+    <p>وتحدد الخوارزميات بوابة توافق السلامة قبل تجميع نافذة السياق — فلا تستطيع رسائل النظام العدائية التأثير في المقاطع الداخلة — مع تجديد مُحفز بالمدقق (يُستخدم في 14–19% فقط من الحالات)، مبقية الخط مستقرًا حتى قوة هجوم 0.7 بينما تنهار خطوط مثل AirGapAgent [8] عند قوة 0.8.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الإعداد التجريبي</h2>
+    <p>مجموعات البيانات: PrivacyQA (تقسيمات 142 بشري+آلي و168 اصطناعي و213 آلي و187 منقى) [16]، [40] وMedQA [17] وLegalBench [18]؛ وخطوط الأساس تمتد على RAG الخام وSelf-RAG [21] وDP-RAG [27] وRAG البيانات الاصطناعية [25] والاضطراب الخصوصي محليًا [26] وAirGapAgent [8] و1-2-3 Check [11]، مع قيم منشورة قابلة للمقارنة مباشرة واستنساخات داخلية معلمة بخنجر.</p>
+    <p>والمقاييس: معدل انتهاك السلامة ودرجة تسرب الخصوصية وROUGE-L [42] إضافة إلى درجات أصلية للمجموعات (F1 وEM والدقة المتوازنة) ووسيط زمن الاستجابة الشامل بالملي ثانية — ملتقطة معًا الخصوصية والمنفعة والكلفة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. النتائج والاستئصال</h2>
+    <p>يحقق ContextGuard-RAG أصغر فجوة ROUGE-L مطلقة لأفضل خط دقة في كل مجموعة دون مساومة على معدل الانتهاك: PrivacyQA 25.5 (مقابل 38.7 للخام) وتخفيضات MedQA فئة 22.9 وLegalBench كذلك — بنحو 34% متوسط خفض الانتهاكات، متفوقًا على AirGapAgent [8] بـ 13.5% وعلى 1-2-3 Check [11] بـ 10% متوسطًا، مع انتقال عبر أربعة أعمدة [37]، [38]، [44]–[46]. وتهيمن ثنائية ROUGE-L مقابل الانتهاك في المجموعات الثلاث، ويبقى انجراف متعدد الأدوار مسطحًا بينما يراكم الخام الانتهاكات.</p>
+    <p>ويُظهر الاستئصال على PrivacyQA تكاملًا: إزالة مشفر السياسة تكلف 5.0 نقاط انتهاك، وإزالة معيد الترتيب 2.3، وإزالة الجدار 2.3 عبر التسربات العابرة — ووسيط الكلفة 41 ms فقط مع هيمنة تمريرة إعادة الترتيب، إذ يُحفز التجديد ثنائي التمريرة في 14–19% فقط من الحالات [20]، [29].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الخاتمة</h2>
+    <p>يخفض مكدس المشفر+معيد الترتيب+الجدار الموائم بـ DPO انتهاكات السلامة بنحو الثلث مقابل RAG الخام [1]، [2]، ويبقي المنفعة ضمن 0.6 نقطة ROUGE-L [42]، ويتفوق على خطوط وكلاء الخصوصية [8]، [11] بهوامش عشرية، ويستأصل بنظافة، ويتدهور برشاقة تحت الهجوم — مع رسالة أوسع بأن الخصوصية تتحول أكثر فأكثر إلى ضبط لحركة المعلومات بين الأدوار لا مجرد تقليل للمدخلات [6]، [7].</p>
+    <p>وتمتد الأعمال المستقبلية بتصنيف السلامة ومجموعات التفضيل التباينية (منشورة للتكرار) إلى الحوار متعدد الأدوار وإعدادات الذاكرة الدائمة ومبادئ النقل الخاصة بالولايات [14].</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>LLM-powered RAG reduces factual errors in question answering [1], [23], but retrieved facts can leak in ways misaligned with disclosure norms — a contextual-integrity (CI) violation in the sense of Barth et al. [6] and Nissenbaum [7], documented across training-data extraction [3]–[5] and RAG privacy analyses [24]–[28]. ContextGuard-RAG embeds CI theory into retrieval and generation with three components: a CI-policy encoder attaching sender/recipient/subject/type/transmission-principle norms from document metadata; a privacy-aware reranker filtering CI-violating contexts via a fine-tuned cross-encoder [20], [29]–[31]; and a generative firewall agent sanitizing outputs with reinforcement learning [15], [34]–[36]. On PrivacyQA [16], [40], MedQA [17], and LegalBench [18], it cuts CI violations by about 34% versus vanilla RAG while keeping ROUGE-L [42] within 0.6 points of the best baseline.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Privacy in LLM systems is increasingly about controlling information flow between roles: extraction and membership-inference attacks [3]–[5] show memorized leakage, while CI benchmarks (CI-Bench [9], ConfAIde [12], PrivacyLens [13], CIMemories [14]) and operationalized CI assistants [10], [11] formalize the sender–recipient–purpose lens. Defenses that only minimize inputs or filter outputs post hoc are blind to source circumstances — the structural gap ContextGuard-RAG closes.</p>
+    <p>Contributions are: (1) a formalization of CI-aware RAG as constrained generation; (2) the three-component ContextGuard-RAG architecture with retrieval-stage filtering plus downstream firewall protection; and (3) a DPO-aligned [15] firewall optimizing against transitive leakage through hallucinations or indirect inference, evaluated on three sensitive QA datasets with LLaMA-3-8B-class backbones [37], [38], Mistral 7B [44], GPT-4o [45], and DeepSeek-R1 [46] transfer.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Contextual integrity in LLM systems spans CI theory and applications [6], [7], mobile-device CI protection [19], and assistant benchmarks [9]–[14]. RAG privacy covers benchmarking [1], dense retrieval [2], passage-grounded generation [22], RAG surveys [23], privacy-issue taxonomies and mitigations [24]–[28] including locally-private perturbation [26], differential-privacy RAG [27], and formalized threat models [28].</p>
+    <p>Reranking and multi-agent pipelines build on RPRS long-query reranking [20], Self-RAG critique [21], search-as-reranking [30], and zero-shot listwise reranking [31], with Arabic-relevant packed resources [43] and sentence embeddings [41] supporting retrieval; safety alignment uses RLHF [34], [35], PPO [36], LoRA adaptation [33], and drift detection [32], on LLaMA foundations [37], [38] with DeBERTaV3 reranking [39].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Preliminaries</h2>
+    <p>CI tuples (sender, recipient, subject, information type, transmission principle) formalize appropriate flow [6], [7]; standard RAG (retrieve with DPR-style encoders [2], generate) is then recast as constrained generation maximizing answer utility subject to zero predicted CI violations — a tractable optimization framing the three downstream modules.</p>
+    <p>The threat model [28] covers direct leakage (verbatim sensitive spans), transitive leakage (hallucinated or inferred disclosure), and multi-turn drift where context-memory accumulates violations across turns — the failure modes the encoder, reranker, and firewall respectively target.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. The ContextGuard-RAG Framework</h2>
+    <p>System overview: the CI-policy encoder attaches norm tuples from document metadata before generation; the privacy-aware reranker (fine-tuned cross-encoder over top-50 retrieval, keeping top-4) filters contexts violating inferred CI norms; the generative firewall agent (LLaMA-3-8B-Instruct backbone, DPO beta 0.10, 3 epochs, batch 16, max 2 regenerations) sanitizes outputs against transitive leakage. Training uses contrastive preference sets with BAAI/bge-large-en-v1.5 retrieval [43] and DeBERTaV3 reranking [39], and no retraining is needed when the deployed generator changes.</p>
+    <p>Algorithms specify CI-compatibility gating before context-window assembly — so adversarial system messages cannot influence which chunks enter the window — plus auditor-triggered regeneration (used in only 14–19% of cases), keeping the pipeline robust to attack strength 0.7 while baselines such as AirGapAgent [8] collapse by strength 0.8.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Experimental Setup</h2>
+    <p>Datasets are PrivacyQA (142 human+auto, 168 synthetic, 213 auto, 187 curated splits) [16], [40], MedQA [17], and LegalBench [18]; baselines span vanilla RAG, Self-RAG [21], DP-RAG [27], synthetic-data RAG [25], locally-private perturbation [26], AirGapAgent [8], and 1-2-3 Check [11], with directly comparable published values and dagger-marked in-pipeline reproductions.</p>
+    <p>Metrics are CI violation rate (CIVR), privacy leakage score (PLS), ROUGE-L [42] plus dataset-native scores (F1, EM, balanced accuracy), and median end-to-end latency in milliseconds — jointly capturing privacy, utility, and cost.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Results and Ablation</h2>
+    <p>ContextGuard-RAG achieves the smallest absolute ROUGE-L gap to the best accuracy baseline on every dataset without compromising CIVR: PrivacyQA CIVR 25.5 (vs. 38.7 vanilla), MedQA 22.9-class reductions, LegalBench likewise — about 34% mean CIVR reduction, outperforming AirGapAgent [8] by 13.5% and 1-2-3 Check [11] by 10% on average, with transfer across four backbones [37], [38], [44]–[46]. ROUGE-L vs. CIVR dominance holds on all three datasets, and multi-turn drift stays flat while vanilla accumulates violations.</p>
+    <p>Ablation on PrivacyQA shows complementarity: removing the CI-policy encoder costs 5.0 CIVR points, removing the reranker costs 2.3, removing the firewall costs 2.3 via transitive leaks — and median overhead is only 41 ms with the reranker pass dominant, since two-pass regeneration triggers in just 14–19% of cases [20], [29].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>ContextGuard-RAG’s encoder+reranker+DPO-firewall stack cuts CI violations by about one third versus vanilla RAG [1], [2], keeps utility within 0.6 ROUGE-L points [42], beats privacy-agent baselines [8], [11] by double-digit margins, ablates cleanly, and degrades gracefully under attack — with the broader message that privacy is increasingly about controlling information movement between roles rather than merely minimizing inputs [6], [7].</p>
+    <p>Future work extends the CI taxonomy and contrastive preference sets (released for reproduction) to multi-turn dialogue, persistent-memory settings, and jurisdiction-specific transmission principles [14].</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.<br><span dir="rtl" lang="ar">قائمة المراجع مختصرة للأعمال المقتبسة في هذا العارض؛ الأرقام مطابقة للورقة الأصلية. انظر المنشور الأصلي للقائمة الكاملة.</span></p>
+    <ol dir="ltr">
+      <li value="1">Chen, J.; Lin, H.; Han, X.; Sun, L. Benchmarking large language models in retrieval-augmented generation. <em>Proc. AAAI Conf. Artif. Intell.</em> 2024, <em>38</em>, 17754–17762.</li>
+      <li value="2">Karpukhin, V.; Lewis, P.; Min, S.; et al. Dense passage retrieval for open-domain question answering. In Proceedings of EMNLP 2020; ACL: Stroudsburg, PA, USA, 2020; pp. 6769–6781.</li>
+      <li value="6">Barth, A.; Datta, A.; Mitchell, J.C.; Nissenbaum, H. Privacy and contextual integrity: Framework and applications. In 2006 IEEE Symposium on Security and Privacy (S&amp;P’06); IEEE: New York, NY, USA, 2006; pp. 184–198.</li>
+      <li value="7">Nissenbaum, H. <em>Privacy in Context: Technology, Policy, and the Integrity of Social Life</em>; Stanford University Press: Stanford, CA, USA, 2010.</li>
+      <li value="8">Bagdasarian, E.; Yi, R.; Ghalebikesabi, S.; et al. AirGapAgent: Protecting privacy-conscious conversational agents. In CCS ’24: Proceedings of the 2024 ACM SIGSAC; ACM: New York, NY, USA, 2024.</li>
+      <li value="11">Li, W.; Sun, L.; Guan, Z.; Zhou, X.; Sap, M. 1-2-3 Check: Enhancing contextual privacy in LLM via multi-agent reasoning. In Proceedings of the First Workshop on LLM Security (LLMSEC); ACL, 2024.</li>
+      <li value="15">Rafailov, R.; Sharma, A.; Mitchell, E.; et al. Direct preference optimization: Your language model is secretly a reward model. In <em>Adv. NeurIPS</em> 2023, <em>36</em>, 53728–53741.</li>
+      <li value="16">Ravichander, A.; Black, A.W.; Wilson, S.; Norton, T.; Sadeh, N. Question answering for privacy policies. In Proceedings of EMNLP 2019; ACL, 2019.</li>
+      <li value="17">Jin, D.; Pan, E.; Oufattole, N.; et al. What disease does this patient have? A large-scale open domain question answering dataset from medical exams. <em>Appl. Sci.</em> 2021, <em>11</em>, 6421.</li>
+      <li value="18">Guha, N.; Nyarko, J.; Ho, D.E.; et al. LegalBench: A collaboratively built benchmark for measuring legal reasoning in large language models. In Proceedings of JURIX 2023.</li>
+      <li value="21">Asai, A.; Wu, Z.; Wang, Y.; Sil, A.; Hajishirzi, H. Self-RAG: Learning to retrieve, generate, and critique through self-reflection. In Proceedings of ICLR 2024.</li>
+      <li value="24">Zeng, S.; Zhang, J.; He, P.; Liu, Y.; et al. The good and the bad: Exploring privacy issues in retrieval-augmented generation (RAG). In Findings of ACL 2024.</li>
+      <li value="28">Arzanipour, A.; Behnia, R.; Ebrahimi, R.; Dutta, K. RAG security and privacy: Formalizing the threat model and attack surface. arXiv 2025, arXiv:2509.20324.</li>
+      <li value="34">Ouyang, L.; Wu, J.; Jiang, X.; Almeida, D.; et al. Training language models to follow instructions with human feedback. In <em>Adv. NeurIPS</em> 2022, <em>35</em>, 27730–27744.</li>
+      <li value="39">He, P.; Gao, J.; Chen, W. DeBERTaV3: Improving DeBERT using ELECTRA-style pre-training. arXiv 2021, arXiv:2111.09543.</li>
+      <li value="42">Lin, C.-Y. ROUGE: A package for automatic evaluation of summaries. In <em>Text Summarization Branches Out</em>; ACL: Barcelona, Spain, 2004; pp. 74–81.</li>
+</ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/sym18091572">10.3390/sym18091572</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

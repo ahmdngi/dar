@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هندسة الموجهات لتحليل البيانات الضخمة بالنماذج اللغوية الكبيرة: دراسة للصيانة الذكية في الصناعة 4.0 — DAR</title>
+<meta name="description" content="Prompt Engineering for Big Data Analysis Using Large Language Models: A Study for Smart Maintenance in Industry 4.0 — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/prompt-bigdata-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Prompt Engineering for Big Data Analysis Using Large Language Models: A Study for Smart Maintenance in Industry 4.0</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">هندسة الموجهات لتحليل البيانات الضخمة بالنماذج اللغوية الكبيرة: دراسة للصيانة الذكية في الصناعة 4.0</h2>
+
+  <div class="paper-meta">
+    <span>👤 Leonel Patrício, Leonilde Varela</span>
+    <span>📄 Applied Sciences, 2026, Vol. 16(10), 4967</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app16104967">10.3390/app16104967</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تولد الأنظمة الصناعية أحجامًا ضخمة متغايرة من البيانات تظل غير مستغلة في ظل التحليلات التقليدية. يجري هذا العمل مراجعة منهجية PRISMA لتكامل البيانات الضخمة والنماذج اللغوية، ثم يقترح هندسة الموجهات آلية جوهرية لتحويل البيانات الصناعية إلى معلومات قابلة للتنفيذ. وتُظهر دراسة حالة في شركة حقيقية تقارن التحليل اليدوي بالنهج المقترح خفض الجهد التحليلي وتسريع توليد الرؤى، محسنة الكفاءة التشغيلية لقرارات الصيانة الذكية [1]، [4]، [7].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تدمج الصناعة 4.0 البيانات الضخمة مع النماذج اللغوية لاستخلاص الرؤى من مجموعات معقدة، جاعلة الصيانة رافعة حاسمة للكفاءة [1]. لكن بيانات الصيانة حبيسة مهارات متخصصة وأدوات جامدة: فالسجلات وتدفقات الحساسات والتقارير تقاوم الاستعلام البديهي. وتوفر النماذج فهمًا بلغة طبيعية [2]، وتصميم المدخلات بعناية لإخراج دقيق واعٍ بالسياق — هندسة الموجهات — يضمّن الخبرة البشرية في حلقة التفاعل مع الذكاء [3].</p>
+    <p>وكلا الميدانين ناضج مستقلًا، لكن هندسة الموجهات كجسر بين البيانات الصناعية الواسعة والتحليل الذكي للصيانة فجوة أدبية كبيرة [4]. والهدف: تطوير والتحقق من سير عمل موحد قابل لإعادة الإنتاج (موجهات + نماذج) يخفض زمن التحليل ويحسن قرارات الصيانة، مثبتًا في حالة تصنيعية حقيقية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. حالة الفن</h2>
+    <p>تنقل الصيانة الذكية الأنظمة من التفاعلية والوقائية نحو التنبؤية والوصفية على بيانات الحساسات والأنظمة [2]، [5]، بينما يربك حجم البيانات وسرعتها وتنوعها الإدارة التقليدية [7]، [8]. وتسجل مسوحات النماذج نموًا سريعًا للقدرات وآثارًا مجتمعية [4]، وتُظهر أعمال الموجهات المجمعة رفع الموجهات المهندسة لجودة التحليل [9]، [11] — مما يبرر معًا طبقة تحليلات صناعية متمحورة على الموجهات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية</h2>
+    <p>ترسم مراجعة أدبية منهجية قائمة على PRISMA حالة الفن والفجوات في تكامل البيانات الضخمة والنماذج لخدمة الصيانة: بحث وب فرز وتوليف ببروتوكول يعزل أين تُدرس هندسة الموجهات كجسر تشغيلي لا فضول مختبري.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. التنفيذ والتكامل</h2>
+    <p>يهيكل النهج المقترح سير العمل في مراحل: تنظيم سجلات الصيانة وسجلات الإنتاج في صيغ مهيكلة؛ وتطوير موجهات معيارية لتحليل المشكلات المتكررة وتلخيص الأحداث وكشف الأنماط؛ وتطبيقها عبر نموذج لغوي للتفسير الآلي للبيانات إلى ملخصات أداء المعدات ونقاط الفشل المتكررة وتوصيات وقائية [3]، [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. دراسة الحالة</h2>
+    <p>جرى التحقق في شركة برتغالية عائلية صغيرة للأشغال المعدنية تنتج مكونات مخصصة بعمليات يدوية وصيانة تفاعلية بالجداول بخبرة المشغلين. وعلى مدى أربعة أشهر عمل التكامل القائم على الموجهات جنبًا إلى جنب مع العمليات القديمة: تنظيم مهيكل للبيانات وموجهات معيارية ورؤى مولدة بالنموذج، مما أتاح انتقالًا تدريجيًا ومقارنة مباشرة بين التقليدي والمعزز.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. النتائج</h2>
+    <p>يُظهر التقييم المقارن المهيكل خفضًا كبيرًا في الجهد التحليلي وزمن الوصول للرؤية مقابل تحليل الجداول اليدوي، مع أسرع في تحديد المشكلات وجدولة تدخلات أكفأ ومعرفة مهيكلة قابلة لإعادة الاستخدام مستخرجة من بيانات كانت خاملة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. المناقشة</h2>
+    <p>تضع النتائج هندسة الموجهات طبقة إتاحة: يستعلم صانعو القرار واقع الصيانة بلغة طبيعية بدل الاعتماد على مختصين نادرين [3]، [8]. وتشمل الحدود نطاق الموقع الواحد واعتماد المخرجات على النموذج؛ وتبقى حوكمة مكتبات الموجهات والتحقق من التوصيات المولدة مسألتين تشغيليتين مفتوحتين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">8. الاستنتاجات</h2>
+    <p>فالمساهمة تشغيلية لا خوارزمية أو نموذج جديد: إطار موحد قابل لإعادة الإنتاج يربط الذكاء القائم بالتحليلات الصناعية، متحققًا في الإنتاج. ويمتد العمل المستقبلي لدراسات متعددة المواقع وحوكمة مكتبات الموجهات وربط أوثق مع نماذج الصيانة التنبؤية [2]، [5].</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Industrial systems generate large heterogeneous data volumes that remain underutilized under traditional analytics. This work runs a PRISMA systematic review of big-data + LLM integration, then proposes prompt engineering as the core mechanism converting industrial data into actionable information. A real-company case study comparing manual analysis with the proposed approach shows reduced analytical effort and faster insight generation, improving operational efficiency for smart-maintenance decisions [1], [4], [7].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Industry 4.0 fuses Big Data with LLMs to extract insight from complex datasets, making maintenance a decisive efficiency lever [1]. Yet maintenance data are locked behind specialized skills and rigid tools: logs, sensor streams, and reports resist intuitive querying. LLMs offer natural-language interpretation [2], and prompt engineering — careful input design for accurate, context-aware outputs — embeds human expertise into the AI interaction loop [3].</p>
+    <p>Both fields are mature independently, but prompt engineering as a bridge between large-scale industrial data and intelligent smart-maintenance analysis is a significant literature gap [4]. Objective: develop and validate a unified, reproducible prompt + LLM workflow that cuts analysis time and improves maintenance decision-making, demonstrated in a real manufacturing case.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. State of the Art</h2>
+    <p>Smart maintenance shifts reactive/preventive regimes toward predictive and prescriptive strategies on sensor and enterprise data [2], [5], while Big Data's volume–velocity–variety overwhelms traditional management [7], [8]. LLM surveys record rapid capability growth and societal implications [4], and ensemble prompting work shows engineered prompts lifting analytical quality [9], [11] — jointly motivating a prompt-centric industrial analytics layer.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methodology</h2>
+    <p>A PRISMA-based systematic literature review maps the state of the art and gaps in big-data/LLM integration for maintenance: protocol-driven search, screening, and synthesis isolating where prompt engineering is studied as an operational bridge rather than a laboratory curiosity.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Implementation and Integration</h2>
+    <p>The proposed approach structures the workflow in phases: organize maintenance logs and production records into structured formats; develop standardized prompts for recurring-issue analysis, event summarization, and pattern detection; apply them through an LLM to auto-interpret data into equipment-performance summaries, frequent failure points, and preventive recommendations [3], [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Case Study</h2>
+    <p>Validation ran in a small family-owned Portuguese metalworking firm making custom components with manual processes and spreadsheet-based reactive maintenance driven by operator experience. Over four months the prompt-based integration ran alongside legacy processes: structured data organization, standardized prompts, and LLM-generated insights, enabling a gradual transition and direct traditional-versus-enhanced comparison.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Results</h2>
+    <p>The structured comparison reports a significant reduction in analytical effort and in time-to-insight versus manual spreadsheet analysis, with faster problem identification, more efficient intervention scheduling, and structured, reusable knowledge extracted from previously inert data.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Discussion</h2>
+    <p>Results position prompt engineering as an accessibility layer: decision-makers query maintenance reality in natural language instead of depending on scarce analytical specialists [3], [8]. Limits include single-site scope and model-dependence of outputs; governance of prompt libraries and validation of generated recommendations remain open operational questions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">8. Conclusions</h2>
+    <p>Rather than a new algorithm or model, the contribution is operational: a unified reproducible framework binding existing AI to industrial analytics, validated in production. Future work extends to multi-site studies, prompt-library governance, and tighter coupling with predictive-maintenance models [2], [5].</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] Zhong, R.Y.; et al. Intelligent manufacturing in the context of Industry 4.0: A review. <i>Engineering</i> <b>2017</b>, <i>3</i>, 616–630.</li>
+      <li>[2] El Hammoumi, Z.; et al. Predictive Maintenance Approaches: A Systematic Literature Review. <i>Eng. Proc.</i> <b>2025</b>, <i>112</i>, 70.</li>
+      <li>[3] Kazi, Z.; et al. Predicting pollutant values with linear regression in R. <i>Appl. Sci.</i> <b>2023</b>, <i>13</i>, 3617.</li>
+      <li>[4] Sajjadi Mohammadabadi, S.M.; et al. A Survey of Large Language Models. <i>Electronics</i> <b>2025</b>, <i>14</i>, 3580.</li>
+      <li>[5] Lee, J.; et al. A Cyber-Physical Systems Architecture for Industry 4.0-Based Manufacturing Systems. <i>Manuf. Lett.</i> <b>2015</b>, <i>3</i>, 18–23.</li>
+      <li>[7] Jaskó, S.; Ruppert, T. The Future of Manufacturing and Industry 4.0. <i>Appl. Sci.</i> <b>2025</b>, <i>15</i>, 4655.</li>
+      <li>[8] Wang, G.; et al. Big Data Analytics in Logistics and Supply Chain Management. <i>Int. J. Prod. Econ.</i> <b>2016</b>, <i>176</i>, 98–110.</li>
+      <li>[9] Mienye, I.D.; Swart, T.G. Ensemble Large Language Models: A Survey. <i>Information</i> <b>2025</b>, <i>16</i>, 688.</li>
+      <li>[11] Dhole, K.D.; Agichtein, E. GenQREnsemble: zero-shot LLM ensemble prompting for generative query reformulation. In <i>Proc. ECIR</i>, Glasgow, UK, 24–28 March 2024; pp. 326–335.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app16104967">10.3390/app16104967</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

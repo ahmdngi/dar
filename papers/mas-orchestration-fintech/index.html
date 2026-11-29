@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تنسيق الأنظمة متعددة الوكلاء القائمة على النماذج اللغوية: مسح للأطر وبروتوكولات الاتصال والأنماط الناشئة — DAR</title>
+<meta name="description" content="LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/mas-orchestration-fintech/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">تنسيق الأنظمة متعددة الوكلاء القائمة على النماذج اللغوية: مسح للأطر وبروتوكولات الاتصال والأنماط الناشئة</h2>
+
+  <div class="paper-meta">
+    <span>👤 Yiwen Zhu, Lihe Liu, Jiaqian Yu, Di Zhang</span>
+    <span>📄 Future Internet, 2026, Vol. 18(6), 326</span>
+    <span>🔗 <a href="https://doi.org/10.3390/fi18060326">10.3390/fi18060326</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تمكّن وكلاء النماذج اللغوية الأتمتة المعقدة متعددة الخطوات، لكن تأليفها في أنظمة متماسكة يثير تحديات تنسيق ما تزال ضعيفة التوثيق. يغطي المسح 2023–أوائل 2026 (حتى مارس 2026) مع تسلسل أدلة صريح يفصل الادعاءات المحكمة والمسبقة والتجارية.</p>
+    <p>يقترح تصنيف ثلاث طبولوجيات وبعد تكيفي واحد — مركزية وموزعة وهرمية، كل منها اختياريًا ديناميكي–تكيفي — مؤسسًا على نظرية الأنظمة متعددة الوكلاء الكلاسيكية [18] والأدلة الحديثة [8،9،10،11].</p>
+    <p>تُقارن ستة أطر على محاور الممارسين (حبيبية الحالة وكلفة الرموز واسترداد الفشل وفلسفة التصميم): LangGraph [29] وCrewAI [30] وAutoGen/إطار مايكروسوفت [31،35] وOpenAI Agents SDK وMetaGPT [27] وDSPy؛ ويشرح تحليل البروتوكولات لماذا يكمل MCP (وكيل-إلى-أداة [40]) وA2A (وكيل-إلى-وكيل [39]) بعضهما بدل الاندماج.</p>
+    <p>اعتبارات الإنتاج والمعايير وثمانية تحديات مفتوحة وإطار تقييم سداسي الأبعاد لجودة التنسيق تكمل إطار قرار للتصنيف واختيار الإطار واعتماد البروتوكول والتجارب المبكرة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تحلل النماذج اللغوية (GPT وClaude وGemini وLLaMA) العقود وتنتج الشيفرة وتلخص الأوراق — لكن إطلاق المنتجات وتحليل التجارب وإعادة هيكلة المستودعات تتطلب استدلالًا مستدامًا وبيانات حية ومراجعة تحت أدلة جديدة [1،2]. لذا تحرك المجال نحو الذكاء الوكيلي: نماذج ملفوفة بأدوات وذاكرة وهياكل تخطيط للفعل والملاحظة والتكرار والتصحيح الذاتي [3،4].</p>
+    <p>تطورت الإكمالات أحادية الدور عبر سلاسل التفكير [5] والتوليد المعزز بالاسترجاع [6] إلى استخدام الأدوات واستدعاء الدوال [3،7]؛ وما إن نجح الوكيل المفرد حتى صار التعاون متعدد الوكلاء حتميًا [8،9].</p>
+    <p>يغطي التنسيق هنا خمس آليات: تجزئة المهام/توزيعها، والاتصال بين الوكلاء ومشاركة السياق، وإدارة الحالة/ثباتها، وتسلسل تدفق التحكم، وكشف الأخطاء واستردادها [10،11] — وبدونها ينهار النظام إلى برامج مكررة متضاربة لا تنتهي [12].</p>
+    <p>التبني المؤسسي سريع لكن الأرقام البارزة مُبلغة تجاريًا/تحليليًا: 57.3% من المؤسسات بوكلاء في الإنتاج (†LangChain 2025) [13]؛ و23% توسع و39% تجرب (†McKinsey) [14]؛ و40% انتشار بحلول 2026 مع إلغاء 40%+ من المشاريع بحلول 2027 (†Gartner) [15،16].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الخلفية</h2>
+    <p>يتفكك وكيل النموذج (وفق [19]) إلى دماغ (استدلال/تخطيط) وإدراك وذاكرة (سياق قصير؛ مخازن متجهة طويلة [22]) وفعل (واجهات وشيفرة ومراسلة). يؤسس ReAct [3] سلسلة التفكير على تغذية واقعية (+34% على ALFWorld)؛ ويضيف Reflexion [4] حلقات نقد ذاتي لفظية (91% على HumanEval متجاوزًا 80% لـGPT-4)؛ وتقايض Tree of Thoughts [23] وLATS [24] (92.7%) كلفة الرموز بالموثوقية على قوس ReAct←Reflexion←LATS.</p>
+    <p>أسهمت الأنظمة الكلاسيكية (ثمانينيات [18]) بـFIPA-ACL [25] وتنسيق شبكة العقود والهولارشيات؛ وتفترق أنظمة النماذج في ثلاثة: اتصال بلغة طبيعية (لا أنطولوجية)، وأدوار/مهارات قابلة للبرمجة بالمطالبات، وأنماط فشل ناشئة تستلزم تصاميم استرداد جديدة.</p>
+    <p>تؤطر آليات الذاكرة [22] ومسوحات تعلم الأدوات [7] ومسوحات النماذج/الوكلاء [19،21] الركيزة التي تعمل عليها أنماط التنسيق.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. منهجية المسح</h2>
+    <p>مسح سردي منظم (لا مراجعة منهجية كاملة — غير عملية بوتيرة مارس 2026): ست قواعد (Scopus وWoS وIEEE Xplore وACM وarXiv وScholar)، يناير 2022–مارس 2026، استعلامات منطقية وكيل×متعدد×إطار مع تتبع من الأوراق المؤسسة [3،8،27،35].</p>
+    <p>تدفق بأسلوب PRISMA (تقديرات): ~1200 مسترجع ← ~400 فريد ← ~200 نص كامل ← 120 ناجح ← ~80 مرجعًا أوليًا، مع 24 إضافة بطلب المراجعين = ببليوغرافيا 104 مدخلًا؛ وعدد كل قاعدة متاح من المؤلف المراسل.</p>
+    <p>ثلاث طبقات جودة مصادر تُطبق عبر النص: الأولى محكمة؛ الثانية مطبوعات مسبقة عالية الاستشهاد (≥10) وهيئات معايير (Linux Foundation وW3C)؛ الثالثة صناعة/بائعون/توثيق لوقائع التبني فقط ومميزة صراحة بـ†.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. تصنيف أنماط التنسيق</h2>
+    <p>تصنيف ثنائي الأبعاد: طبولوجيا التنسيق (نجمة مركزية / رسم نظائر موزع / شجرة هرمية، التعريف 1 كرسم موجه G=(V,E) لمسارات الرسائل المسموحة) × تكيف زمن التشغيل (ثابت مقابل ديناميكي–تكيفي، مع نمط فرعي توجيهي E_t ⊆ E). الأنظمة الهجينة تشغل خلايا متعددة لا صنفًا منفصلًا.</p>
+    <p>رسم تمثيلي: LangGraph [29] وCrewAI [30] وA2A [39] وAutoGen [35] وMagentic-One [43] وAgentVerse [32] وMetaGPT [27] وChatDev [44] وGPTSwarm [33] وDyLAN [34] وMaAS — نقاط قوة كل خلية وحدودها وإرشادات الاختيار (4.6–4.7) تحول اختيار الطبولوجيا إلى قرارات كلفة/تحمل أعطال/بنية مهام.</p>
+    <p>الاختصار «2DOT» لل compact فقط؛ والبنية العاملة هي المحوران المتعامدان في 4.1–4.2 (الشكل 2).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الأطر</h2>
+    <p>تفترق الأطر بالبدائية لا القوائم: LangGraph = رسم حالتي [29]؛ CrewAI = فريق تمثيل أدوار [30]؛ AutoGen/إطار مايكروسوفت = محادثة متعددة الأدوار [31،35]؛ OpenAI Agents SDK = تسليم؛ MetaGPT = وثائق-بدل-الحوار [27،44]؛ DSPy = تجميع.</p>
+    <p>أرقام المعايير توصيف لنية التصميم لا ترتيب (نماذج/مجموعات/تواريخ مختلفة): MetaGPT 85.9% على HumanEval و87.7% على MBPP بـ124.3 رمزًا/سطر مقابل 248.9 لـChatDev [27،44]؛ وOpenHands CodeAct 26% على SWE-Bench Lite [52]؛ وأنظمة لوحة الصدارة العامة فوق 70% على SWE-bench Verified [53].</p>
+    <p>تُرسم الخلية الافتراضية لكل إطار مع الجيران القابلين للوصول على الشبكة الثنائية (5.1، الجدول 3)، مقروءة كخيارات تصميم لا مقارنة سمات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. بروتوكولات الاتصال</h2>
+    <p>MCP (Anthropic، نوفمبر 2024 [40]) هو الطبقة العمودية وكيل-إلى-أداة: عميل–خادم JSON-RPC 2.0 على الموارد/الأدوات/المطالبات، مستبعدًا عمدًا نطاق وكيل-إلى-وكيل — استراتيجية تحديد نطاق وراء التبني السريع (ملايين تنزيلات SDK ودعم أصيل في ChatGPT/Claude/Cursor/Gemini/Copilot† [54]) والتبرع في ديسمبر 2025 لمؤسسة الوكلاء الذكية في Linux Foundation [54].</p>
+    <p>A2A (Google، أبريل 2025، +50 شريكًا [39]) هو الطبقة الأفقية وكيل-إلى-وكيل؛ ويُظهر اندماج ACP–A2A تقارب المعايير تحت حوكمة محايدة، بينما يستهدف ANP [58] الاكتشاف عبر الإنترنت المفتوح بـDID/JSON-LD؛ ويرسم مسح Ehtesham [59] خارطة تبني MCP←A2A←ANP لكن مواصفات الجسور ما تزال مخصصة.</p>
+    <p>دمج الطبقتين خطأ معماري: استدعاءات الأدوات عديمة الحالة مقابل مهام حالتين عبر حدود ثقة تتطلب تصاميم مصادقة وجلسات واكتشاف متميزة (الجدول 4)؛ وينطبق تقليل المسارات (خفض 40–60% من رموز الدخل بخسارة &lt;2% [60]) على الطبقتين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. التصميم والتقييم والتطبيقات</h2>
+    <p>الحالة: نقاط تفتيش LangGraph لكل طفرة مع إعادة/تراجع [29]؛ ذاكرة CrewAI الموحدة قصيرة/طويلة/كيان/مستخدم بتسجيل استرجاع مركب [30]؛ خلفيات جلسات قابلة للتبديل في إطار مايكروسوفت [31]؛ وقواعد المتجهات الخارجية مهيمنة [22]؛ ونشر–اشتراك MetaGPT المقيّد بالأدوار يحد فرط المعلومات [27]؛ والمهام طويلة الأفق (&gt;100 استدعاء/جلسات) تحتاج تلخيصًا عكسيًا (respect_context_window [30] وتحويل الرسائل وتقليل المسارات [60]).</p>
+    <p>المعايير (حتى مارس 2026): SWE-bench من 1.96% (Claude 2) عبر SWE-Agent 12.5% [72] إلى أنظمة Verified فوق 70% [53] — المجموعات/التواريخ غير قابلة للمقارنة [71،73]؛ GAIA 15% مقابل 92% بشري [74]؛ WebArena 14.41% مقابل 78.24% [75]؛ OSWorld 12.24% مقابل 72.36% [76]؛ HumanEval من ReAct إلى Reflexion (91%) إلى LATS (92.7%) [3،4]. تؤسس MAST-Data (1242 عامة / 1642 كلية [81]) الإطار السداسي (الدراسة أ) وحزام قابلية نقل CrewAI بـ108 تشغيلًا (الدراسة ب، الملحق ب).</p>
+    <p>التطبيقات (مصنفة الأدلة): رواد الترميز [27،44،52،53،67،68،83،84،85] مع انعكاس الإشارة بين تجربة Copilot +55.8%† وتجربة METR −19% وهبوط الحفظ 76%←&lt;53% [36]؛ وأنظمة بحثية (عالم الذكاء الاصطناعي ~$15/ورقة و18 أداة لـChemCrow)؛ وأتمتة أعمال مُبلغة تجاريًا غالبًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">8. التحديات والاستنتاجات</h2>
+    <p>ثمانية تحديات مفتوحة بقيادة الجسور البروتوكولية (لا رسم معياري بين أداة-MCP←خدمة-A2A←نقطة-ANP؛ وحوكمة منفصلة AAIF/Linux/W3C؛ ولا أجنحة مطابقة) والأنظمة ذاتية التنظيم (طبولوجيات GPTSwarm المتعلمة بـREINFORCE بكلفة 1/20 اليدوية [33]؛ واجتماعية 25 وكيلًا توليديًا الناشئة [12]).</p>
+    <p>الاستنتاجات: الطبولوجيات لبنات متممة مع إطار اختيار ملموس (4.7)؛ والأطر متمايزة بالفلسفة (رسم/فريق/محادثة/تسليم/وثائق/تجميع)؛ وحزمة MCP-العمودية/A2A-الأفقية تتوطد ويجب ألا تُدمج؛ والفجوة إنسان–وكيل (SWE-bench من الأصول←70%+ وعجوزات GAIA/WebArena/OSWorld) تضيق لكنها جوهرية وملوثة بالحفظ [36].</p>
+    <p>خلاصة الممارس: اختر الطبولوجيا ببنية المهمة/عدد الوكلاء/تحمل الأعطال/الميزانية، والأطر بملاءمة البدائية، والبروتوكولات بالحد (أدوات مقابل نظراء مقابل اكتشاف مفتوح)، وجرّب بمقاييس مصنفة الأدلة قبل الإنتاج.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>LLM agents enable complex multi-step automation, but composing them into coherent systems raises orchestration challenges that remain poorly documented. This survey covers 2023–early 2026 (cutoff March 2026) with an explicit evidence hierarchy separating peer-reviewed, preprint and vendor-reported claims.</p>
+    <p>It proposes a three-topology, one-adaptivity taxonomy — centralized, decentralized and hierarchical topologies, each optionally dynamic–adaptive — grounded in classical MAS theory [18] and recent evidence [8,9,10,11].</p>
+    <p>Six frameworks are compared on practitioner axes (state granularity, token cost, failure recovery, design philosophy): LangGraph [29], CrewAI [30], AutoGen/Microsoft Agent Framework [31,35], OpenAI Agents SDK, MetaGPT [27] and DSPy; the protocol stack analysis explains why MCP (agent-to-tool [40]) and A2A (agent-to-agent [39]) complement rather than collapse.</p>
+    <p>Production considerations, benchmarks, eight open challenges and a six-dimension coordination-quality evaluation framework complete a decision framework for taxonomy, framework selection, protocol adoption and early pilots.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>LLMs (GPT, Claude, Gemini, LLaMA) parse contracts, produce code and distill papers — yet product launches, trial analyses and cross-repo refactors demand sustained reasoning, live data and revision under fresh evidence [1,2]. The field therefore moved to agentic AI: LLMs wrapped with tools, memory and planning scaffolds to act, observe, iterate and self-correct [3,4].</p>
+    <p>Single-turn completion evolved through chain-of-thought [5] and retrieval-augmented generation [6] into tool use and function calling [3,7]; once single agents worked, multi-agent collaboration became unavoidable [8,9].</p>
+    <p>Orchestration here covers five mechanisms: task decomposition/allocation, inter-agent communication and context sharing, state management/persistence, control-flow sequencing, and error detection/recovery [10,11] — without which a MAS collapses into duplicative, contradictory, non-terminating programs [12].</p>
+    <p>Enterprise adoption is fast but headline figures are vendor/analyst-reported: 57.3% of orgs with agents in production (LangChain 2025†) [13]; 23% scaling plus 39% experimenting (McKinsey†) [14]; 40% app penetration by 2026 yet 40%+ project cancellations by 2027 (Gartner†) [15,16].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Background</h2>
+    <p>An LLM agent decomposes (per [19]) into Brain (reasoning/planning), Perception, Memory (short-term context; long-term vector stores [22]) and Action (APIs, code, messaging). ReAct [3] grounds chain-of-thought in real feedback (+34% on ALFWorld); Reflexion [4] adds verbal self-critique loops (91% HumanEval pass@1, beating GPT-4's 80%); Tree of Thoughts [23] and LATS [24] (92.7% HumanEval) trade token cost for reliability along the ReAct→Reflexion→LATS arc.</p>
+    <p>Classical MAS (1980s [18]) contributed FIPA-ACL [25], contract-net coordination and holarchies; LLM MAS depart in three ways: natural-language (not ontological) communication, prompt-programmable roles/skills, and emergent failure modes needing new recovery designs.</p>
+    <p>Memory mechanisms [22], tool-learning surveys [7] and LLM/agent surveys [19,21] frame the substrate on which orchestration patterns operate.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Survey Methodology</h2>
+    <p>A structured narrative survey (not full systematic review — impractical at the March 2026 pace): six databases (Scopus, WoS, IEEE Xplore, ACM DL, arXiv, Scholar), Jan 2022–Mar 2026, Boolean agent×multi-agent×framework queries plus snowballing from seminal papers [3,8,27,35].</p>
+    <p>PRISMA-style flow (estimates): ~1200 retrieved → ~400 unique → ~200 full-text → 120 passing → ~80 primary references, plus 24 reviewer-requested additions = 104-entry bibliography; per-database counts available from the corresponding author.</p>
+    <p>Three source-quality tiers run throughout: Tier 1 peer-reviewed venues; Tier 2 high-citation preprints (≥10) and standards bodies (Linux Foundation, W3C); Tier 3 industry/vendor/docs used only for adoption facts and explicitly marked †.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Taxonomy of Orchestration Patterns</h2>
+    <p>Two-dimensional taxonomy: coordination topology (centralized star / decentralized peer graph / hierarchical tree, Definition 1 as directed graph G=(V,E) of permitted message pathways) × runtime adaptivity (static vs. dynamic–adaptive, with routing-dynamic sub-mode E_t ⊆ E). Hybrid systems occupy multiple grid cells, not a separate class.</p>
+    <p>Representative mapping: LangGraph [29], CrewAI [30], A2A [39], AutoGen [35], Magentic-One [43], AgentVerse [32], MetaGPT [27], ChatDev [44], GPTSwarm [33], DyLAN [34], MaAS — each cell's strengths, limits and selection guidance (Sec. 4.6–4.7) turn topology choice into cost/fault-tolerance/task-structure decisions.</p>
+    <p>The mnemonic '2DOT' is shorthand only; the operative structure is the two orthogonal axes of Sec. 4.1–4.2 (Fig. 2).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Frameworks</h2>
+    <p>Frameworks differ by primitive, not checklists: LangGraph = stateful graph [29]; CrewAI = role-playing team [30]; AutoGen/Microsoft Agent Framework = multi-turn conversation [31,35]; OpenAI Agents SDK = handoff; MetaGPT = documents-replace-dialogue [27,44]; DSPy = compilation.</p>
+    <p>Benchmark figures are design-intent characterizations, not rankings (different models/subsets/dates): MetaGPT 85.9% HumanEval, 87.7% MBPP at 124.3 tokens/line vs. ChatDev's 248.9 tok/line [27,44]; OpenHands CodeAct 26% SWE-Bench Lite [52]; public leaderboard systems above 70% on SWE-bench Verified [53].</p>
+    <p>Each framework's default cell plus reachable neighbors are mapped onto the 2D grid (Sec. 5.1, Table 3), readable as design choices rather than feature comparison.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Communication Protocols</h2>
+    <p>MCP (Anthropic, Nov 2024 [40]) is the vertical agent-to-tool layer: JSON-RPC 2.0 client–server over resources/tools/prompts, deliberately excluding agent-to-agent scope — a scoping strategy behind rapid adoption (millions of SDK downloads, first-class ChatGPT/Claude/Cursor/Gemini/Copilot support† [54]) and Dec 2025 donation to the Linux Foundation's Agentic AI Foundation [54].</p>
+    <p>A2A (Google, Apr 2025, 50+ partners [39]) is the horizontal agent-to-agent layer; the ACP–A2A merger shows converging standards under neutral governance, while ANP [58] targets open-internet discovery via DIDs/JSON-LD; the Ehtesham survey [59] sketches an MCP→A2A→ANP adoption roadmap but bridge specifications remain bespoke.</p>
+    <p>Collapsing the two layers would be architecturally wrong: stateless tool calls vs. stateful six-state cross-trust-boundary tasks need distinct auth, session and discovery designs (Table 4); trajectory-reduction work (40–60% input-token cuts at &lt;2% loss [60]) applies to both.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Design, Evaluation and Applications</h2>
+    <p>State: LangGraph per-mutation checkpoints with replay/rollback [29]; CrewAI unified short/long/entity/user memory with composite retrieval scoring [30]; Microsoft Agent Framework pluggable session backends [31]; external vector DBs dominant [22]; MetaGPT role-subscribed publish–subscribe bounding information overload [27]; long-horizon tasks (&gt;100 calls/sessions) need reversible summarization (respect_context_window [30], Transform Messages, trajectory reduction [60]).</p>
+    <p>Benchmarks (cutoff Mar 2026): SWE-bench from 1.96% (Claude 2) through SWE-Agent 12.5% [72] to 70%+ Verified systems [53] — subsets/dates not comparable [71,73]; GAIA 15% vs. 92% human [74]; WebArena 14.41% vs. 78.24% [75]; OSWorld 12.24% vs. 72.36% [76]; HumanEval ReAct→Reflexion (91%)→LATS (92.7%) [3,4]. MAST-Data (1242 public / 1642 total traces [81]) grounds the six-dimension framework (Study A) and a 108-run CrewAI portability harness (Study B, App. B).</p>
+    <p>Applications (evidence-tiered): coding flagships [27,44,52,53,67,68,83,84,85] with the Copilot-RCT +55.8%† vs. METR-RCT −19% sign reversal and 76%→&lt;53% memorization drop [36]; research systems (AI Scientist ~$15/paper, ChemCrow's 18 tools); business automation mostly vendor-reported.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">8. Challenges and Conclusions</h2>
+    <p>Eight open challenges led by protocol bridging (no standard MCP-tool↔A2A-service↔ANP-endpoint mapping; separate AAIF/Linux-Foundation/W3C governance; no conformance suites) and self-organizing MAS (GPTSwarm's REINFORCE-learned topologies at 1/20th hand-design cost [33]; 25 generative agents' emergent sociality [12]).</p>
+    <p>Conclusions: topologies are complementary building blocks with a concrete selection framework (Sec. 4.7); frameworks differentiated by philosophy (graph/team/conversation/handoff/documents/compilation); the MCP-vertical/A2A-horizontal stack is consolidating and should not be collapsed; the human–agent gap (SWE-bench origins→70%+, GAIA/WebArena/OSWorld deficits) is narrowing but substantial and memorization-confounded [36].</p>
+    <p>Practitioner takeaway: pick topology by task structure/agent count/fault-tolerance/budget, frameworks by primitive fit, protocols by boundary (tools vs. peers vs. open discovery), and pilot with tiered-evidence metrics before production.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Yao, S. et al. ReAct: synergizing reasoning and acting in language models. <em>Proc. ICLR</em> <strong>2023</strong>.</li>
+      <li>Shinn, N. et al. Reflexion: language agents with verbal reinforcement learning. <em>Proc. NeurIPS</em> <strong>2023</strong>.</li>
+      <li>Wei, J. et al. Chain-of-thought prompting elicits reasoning in LLMs. <em>Proc. NeurIPS</em> <strong>2022</strong>.</li>
+      <li>Lewis, P. et al. Retrieval-augmented generation for knowledge-intensive NLP. <em>Proc. NeurIPS</em> <strong>2020</strong>.</li>
+      <li>Guo, T. et al. LLM-based multi-agents: progress and challenges. <em>Proc. IJCAI</em> <strong>2024</strong>.</li>
+      <li>Park, J.S. et al. Generative agents: interactive simulacra of human behavior. <em>Proc. UIST</em> <strong>2023</strong>.</li>
+      <li>LangChain. State of AI Agents 2025. Dec <strong>2025</strong>. †Vendor-reported.</li>
+      <li>McKinsey &amp; Company. The State of AI in 2025. <strong>2025</strong>. †Industry survey.</li>
+      <li>Gartner. 40% of enterprise apps will feature task-specific AI agents by 2026. Aug <strong>2025</strong>. †Analyst projection.</li>
+      <li>Gartner. Over 40% of agentic AI projects will be canceled by 2027. Jun <strong>2025</strong>. †Analyst projection.</li>
+      <li>Wooldridge, M. <em>An Introduction to MultiAgent Systems</em>, 2nd ed.; Wiley, <strong>2009</strong>.</li>
+      <li>Wang, L. et al. A survey on LLM-based autonomous agents. <em>Front. Comput. Sci.</em> <strong>2024</strong>.</li>
+      <li>Hong, S. et al. MetaGPT: meta programming for multi-agent collaboration. <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>LangChain. LangGraph: agent orchestration framework. <strong>2024–2025</strong>.</li>
+      <li>CrewAI. Multi-agent platform. <strong>2024–2025</strong>.</li>
+      <li>Microsoft. Introducing Microsoft Agent Framework. Oct <strong>2025</strong>.</li>
+      <li>Wu, Q. et al. AutoGen: enabling next-gen LLM applications via multi-agent conversation. <em>Nat. Mach. Intell.</em> <strong>2024</strong>.</li>
+      <li>Google. Agent2Agent Protocol (A2A). <strong>2025</strong>.</li>
+      <li>Anthropic. Introducing the Model Context Protocol. Nov <strong>2024</strong>.</li>
+      <li>Fourney, A. et al. Magentic-One: a generalist multi-agent system. <em>Proc. AAAI</em> <strong>2025</strong>.</li>
+      <li>Qian, C. et al. Communicative agents for software development (ChatDev). <em>Proc. IJCAI</em> <strong>2024</strong>.</li>
+      <li>Wang, X. et al. OpenHands: an open platform for AI software developers. <em>Proc. ICML</em> <strong>2024</strong>.</li>
+      <li>SWE-Bench leaderboard. <strong>2025–2026</strong>. †Leaderboard-reported.</li>
+      <li>Anthropic. Donating MCP; establishing the Agentic AI Foundation. Dec <strong>2025</strong>.</li>
+      <li>Chang, G. et al. Agent Network Protocol white paper. arXiv:2508.00007 <strong>2025</strong>.</li>
+      <li>Ehtesham, A. et al. A survey of agent interoperability protocols: MCP, ACP, A2A, ANP. arXiv:2505.02279 <strong>2025</strong>.</li>
+      <li>Peng, S. et al. The impact of AI on developer productivity: evidence from GitHub Copilot. arXiv:2302.06590 <strong>2023</strong>. †Vendor-authored RCT.</li>
+      <li>Becker, J. et al. Measuring the impact of early-2025 AI on experienced OSS developers. arXiv:2507.09089 <strong>2025</strong>.</li>
+      <li>Jimenez, C.E. et al. SWE-bench: can LMs resolve real-world GitHub issues? <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>Mialon, G. et al. GAIA: a benchmark for general AI assistants. <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>Zhou, S. et al. WebArena: a realistic web environment for autonomous agents. <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>Xie, T. et al. OSWorld: benchmarking multimodal agents in computers. <em>Proc. NeurIPS</em> <strong>2024</strong>.</li>
+      <li>Cemri, M. et al. Why do multi-agent LLM systems fail (MAST). <em>Proc. NeurIPS</em> <strong>2025</strong>.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/fi18060326">10.3390/fi18060326</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

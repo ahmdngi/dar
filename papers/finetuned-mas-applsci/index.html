@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة وكيلة متعددة الوكلاء مضبوطة بدقة مع التوليد المعزز بالاسترجاع لتحليل تقارير الحالات السريرية — DAR</title>
+<meta name="description" content="A Fine-Tuned Multi-Agent Large Language Model Platform with Retrieval-Augmented Generation for Clinical Case Report Analysis — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/finetuned-mas-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">A Fine-Tuned Multi-Agent Large Language Model Platform with Retrieval-Augmented Generation for Clinical Case Report Analysis</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">منصة وكيلة متعددة الوكلاء مضبوطة بدقة مع التوليد المعزز بالاسترجاع لتحليل تقارير الحالات السريرية</h2>
+
+  <div class="paper-meta">
+    <span>👤 Mateusz Walo, Dariusz Majerek, Izolda Gorgol</span>
+    <span>📄 Applied Sciences, 2026, Vol. 16(22), 11184</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app162211184">10.3390/app162211184</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يجمع نموذج أولي للتحليل المهيكل لعناوين تقارير الحالات في PubMed وكلماتها المفتاحية وملخصاتها بين الضبط الدقيق للمجال والتوليد المعزز بالاسترجاع وخمسة وكلاء بأدوار تخصصية مع وكيل تجميع. ضُبط DeepSeek-R1-Distill-Qwen-7B بتقنية QLoRA على 8,999 تقريرًا بأهداف مولدة من معلم (فهرس الاسترجاع: 7,679 مقطعًا من 13 مصدرًا طبيًا). وعلى 501 تقرير محجوز زاد الضبط ROUGE-1 (+0.0253) والاكتمال الهيكلي (+0.0371)، بينما متوسط BERTScore (+0.0035، بفاصل ثقة −0.0085 إلى +0.0153) غير حاسم؛ ولم يُظهر الاسترجاع فائدة واضحة، وسجلت اللجنة دون الوكيل المفرد المهيكل، ووجد تدقيق معمّى أن 20–24% من 1,941 عبارة غير مدعومة أو مناقضة [1]، [6]، [7].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تشكل تقارير الحالات المنشورة مصدرًا سريريًا قيمًا لكنه متغاير وسريع النمو، وتوفر النماذج اللغوية قدرات واعدة لمعالجتها [1]. لكن النماذج العامة قد ترمز إرشادات متقادمة وتولد محتوى غير مدعوم (هلوسات) دون مصادر قابلة للتحقق [6]؛ ويشكل الضبط الدقيق للمجال والتوليد المعزز بالاسترجاع على قاعدة خارجية تخفيفين متكاملين، دون أن يضمن أي منهما الدقة الواقعية أو السلامة السريرية [7]، [8].</p>
+    <p>يُسند النموذج الأولي أدوار طبيب عام وقلبية وعصبية ونفسية وجراحة لخمسة وكلاء يتشاركون النموذج المضبوط، ويوحّدها وكيل تجميع للتحليل المهيكل والدعم التعليمي — وليس للتشخيص الذاتي صراحة. وتعزل التجارب آثار الضبط وتقارن إعدادات الوكيل المفرد ومتعدد الوكلاء مع الاسترجاع وبدونه، بما فيها الكلفة وتدقيق الوفاء للمصدر [18]، [19].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>يمثل MedAgents [18] النقاش السريري متعدد الوكلاء؛ ويؤسس RAG السريري الإجابات في مواد منتقاة [19]. وتأتي الكفاءة من مهايئات LoRA [20] مع تكميم QLoRA رباعي البت [21] والتقطير من معلم إلى طالب [22]: فالطالب هنا DeepSeek-R1-Distill-Qwen-7B [23]، [24] والأهداف مولدة من DeepSeek-V3.2 [25] في سلالة سلاسل التفكير [26] مع تضمينات الجمل BGE للاسترجاع [27].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المواد والطرق</h2>
+    <p>يتلقى كل وكيل وصف الحالة مع سياق مسترجع مشترك؛ ويدمج وكيل التجميع خمسة تقارير تخصصية (يطلب تقرير الوكيل المفرد خمسة أقسام وموجه التجميع أربعة). وبعد إزالة التكرار (1,247) قُسمت 9,999 تقارير بالبذرة 42 إلى 8,999 للتدريب و499 للتحقق و501 للاختبار؛ والمدخلات عنوان + كلمات مفتاحية + ملخص (متوسط الاختبار 338 رمزًا)، والأهداف المعلمة تحوي أثر استدلال وخمسة أقسام [25]–[27].</p>
+    <p>ويستخدم التدريب QLoRA [21] على قالب المحادثة؛ ويسحب الاسترجاع 7,679 مقطعًا من 13 مصدرًا طبيًا. والتقييم متماثل على الإجابة النهائية فقط مع تصفير الغائبة؛ ويقيد حد توليد مشترك (1,024 رمزًا) التفسير على مستوى المكونات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج والمناقشة</h2>
+    <p>انخفضت خسارة التدريب 2.44 ← ~1.45 وارتفعت دقة الرموز 0.55 ← 0.67 (أمثلة لا تعميم سريري). النتائج الأولية (501): ROUGE-1 +0.0253 وROUGE-L +0.0130 وchrF++ +0.0147 والاكتمال الهيكلي +0.0371 (0.4224 ← 0.4595، حضور العناوين) — بفواصل تستبعد الصفر — لكن BERTScore +0.0035 [−0.0085، +0.0153] وتداخل الرموز غير حاسمين، فالتحسن معتمد على المقياس.</p>
+    <p>ولم يُظهر الاسترجاع فائدة واضحة على مقاييس المرجع؛ وسجلت لجنة المختصين دون الوكيل المفرد المهيكل؛ وكانت نتائج المنصة الكاملة مقابل النموذج وحده مختلطة، بكلفة 11.7× رموز و5.9× زمن. ووجد تدقيق معمّى بنموذج-كحكم لـ1,941 عبارة أن 20–24% غير مدعومة أو مناقضة (24.5–28.5% بين العبارات الواقعية القابلة للفحص)؛ ولم تطلب الموجهات استشهادات ولم يُرصد أي منها.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الاستنتاجات</h2>
+    <p>تتعلق الإعدادات المقيّمة بتشابه المرجع والتنسيق والاتفاق مع المصدر — لا بالدقة التشخيصية أو السلامة السريرية. يساعد الضبط الشكل السطحي؛ ولا يُظهر الاسترجاع والتنسيق متعدد الوكلاء فائدة مقاسة على الإجابة النهائية هنا، مما يوجب موجهات ملزمة بالاستشهاد وتقييمًا واعيًا بالمكونات وتصميمًا يضع الوفاء أولًا قبل أي استخدام سريري.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>A prototype for structured analysis of PubMed case-report titles, keywords, and abstracts combines domain fine-tuning, RAG, and five specialist-role agents with a synthesis agent. DeepSeek-R1-Distill-Qwen-7B was QLoRA fine-tuned on 8,999 reports with teacher-generated targets (retrieval index: 7,679 chunks from 13 medical sources). On 501 held-out reports, fine-tuning increased ROUGE-1 (+0.0253) and structural completeness (+0.0371), while mean BERTScore (+0.0035, 95% CI −0.0085 to +0.0153) is inconclusive; retrieval showed no clear benefit, the panel scored below a single structured agent, and a blinded audit found 20–24% of 1,941 statements unsupported or contradicted [1], [6], [7].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Published case reports are a valuable but heterogeneous and fast-growing clinical knowledge source, and LLMs offer promising NLP capabilities for their analysis [1]. General-purpose models, however, may encode outdated guidance and generate unsupported content (hallucinations) without verifiable sources [6]; domain fine-tuning and RAG over an external knowledge base are complementary mitigations, though neither guarantees factual accuracy or clinical safety [7], [8].</p>
+    <p>The prototype assigns general-practitioner, cardiologist, neurologist, psychologist, and surgeon roles to five agents sharing the fine-tuned model, consolidated by a synthesis agent for structured analysis and educational support — explicitly not autonomous diagnosis. Experiments isolate fine-tuning effects and compare single- versus multi-agent configurations with and without retrieval, including cost and source-fidelity audits [18], [19].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Multi-agent clinical discussion is exemplified by MedAgents [18]; clinical RAG grounds responses in curated material [19]. Efficiency comes from LoRA adapters [20] with 4-bit QLoRA quantization [21] and teacher-student distillation [22]: here the student is DeepSeek-R1-Distill-Qwen-7B [23], [24], targets generated by DeepSeek-V3.2 [25], in a chain-of-thought lineage [26], with BGE sentence embeddings for retrieval [27].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Materials and Methods</h2>
+    <p>Each agent receives the case description with shared retrieved context; the synthesis agent merges five specialist reports (the single-agent report requests five sections, the synthesis prompt four). After deduplication (1,247 removed), 9,999 reports were split by seed 42 into 8,999 training, 499 validation, and 501 test reports; inputs are title + keywords + abstract (mean test input 338 tokens), and teacher targets contain a reasoning trace plus five sections [25]–[27].</p>
+    <p>Training uses QLoRA [21] on the chat template; retrieval draws 7,679 chunks from 13 medical sources. Scoring is symmetric final-answer-only with missing answers scored zero; a shared 1,024-token generation limit constrains component-level interpretation.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results and Discussion</h2>
+    <p>Training loss fell 2.44 → ~1.45 and token accuracy rose 0.55 → 0.67 (optimization, not clinical generalization). Primary final-answer results (n = 501): ROUGE-1 +0.0253, ROUGE-L +0.0130, chrF++ +0.0147, structural completeness +0.0371 (0.4224 → 0.4595, heading presence) — intervals excluding zero — but BERTScore +0.0035 [−0.0085, +0.0153] and input-token overlap are inconclusive, so improvement is metric-dependent.</p>
+    <p>Retrieval showed no clear benefit on reference metrics; the specialist panel scored below a single structured agent; full-platform versus model-alone results were mixed, at 11.7× tokens and 5.9× latency. A blinded LLM-as-a-judge audit of 1,941 statements found 20–24% unsupported or contradicted (24.5–28.5% among checkable factual statements); prompts did not require citations and none were observed.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Conclusions</h2>
+    <p>The evaluated configurations concern reference similarity, format, and source agreement — not diagnostic accuracy or clinical safety. Fine-tuning helps surface form; retrieval and multi-agent orchestration show no measured final-answer benefit here, motivating citation-enforcing prompts, component-aware evaluation, and fidelity-first design before any clinical use.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] Vaswani, A.; et al. Attention is all you need. <i>Adv. Neural Inf. Process. Syst.</i> <b>2017</b>, <i>30</i>, 5998–6008.</li>
+      <li>[6] Ji, Z.; et al. Survey of hallucination in natural language generation. <i>ACM Comput. Surv.</i> <b>2023</b>, <i>55</i>, 248.</li>
+      <li>[7] Lewis, P.; et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>Adv. Neural Inf. Process. Syst.</i> <b>2020</b>, <i>33</i>, 9459–9474.</li>
+      <li>[18] MedAgents: multi-stage expert-role agent discussion resembling clinical consultation.</li>
+      <li>[19] Retrieval-augmented clinical models grounding responses in curated medical material.</li>
+      <li>[20] LoRA: low-rank adaptation training small adapter sets with frozen base weights.</li>
+      <li>[21] QLoRA: LoRA with 4-bit quantization for reduced memory.</li>
+      <li>[22] Knowledge distillation: training a smaller student from a larger teacher's outputs.</li>
+      <li>[23] DeepSeek-R1-Distill-Qwen-7B: Qwen-based student distilled from DeepSeek-R1.</li>
+      <li>[25] DeepSeek-V3.2 (via NVIDIA NIM): generator of structured reference answers and reasoning traces.</li>
+      <li>[26] Chain-of-thought (CoT) approaches to teacher-generated reasoning.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app162211184">10.3390/app162211184</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

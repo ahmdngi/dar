@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستويات توليد الشيفرة الآلي (LACG): تصنيف تشغيلي لبناء البرمجيات المعزز بالذكاء الاصطناعي — DAR</title>
+<meta name="description" content="Levels of Automated Code Generation (LACG): An Operational Taxonomy for AI-Augmented Software Construction — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/lacg-taxonomy-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Levels of Automated Code Generation (LACG): An Operational Taxonomy for AI-Augmented Software Construction</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">مستويات توليد الشيفرة الآلي (LACG): تصنيف تشغيلي لبناء البرمجيات المعزز بالذكاء الاصطناعي</h2>
+
+  <div class="paper-meta">
+    <span>👤 Zhenhan Chen, Lizheng Lin, Xiaoyu Lin, YingXin Chen, Lijin Wang</span>
+    <span>📄 Appl. Sci. 2026, Vol. 16(10), 4788</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app16104788">10.3390/app16104788</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تمتد أنظمة الترميز بالذكاء اليوم من الإكمال السطري إلى وكلاء مستوى المستودع وبناة التطبيقات المدعومة بالمنصات، لكن هندسة البرمجيات تفتقر لتصنيف تشغيلي متمركز حول توليد الشيفرة يوضح حجم العمل المفوض وبأي شروط وبأي هيكل مسؤولية. تقترح هذه الدراسة مستويات توليد الشيفرة الآلي (LACG)، وهو تصنيف سداسي (L0–L5) منظم حول أربعة مفاهيم واعية بالمسؤولية: مهمة تطوير البرمجيات (SDT)، ومجال القدرة التشغيلية (OCD)، ومسؤولية التراجع، وشرط الحد الأدنى للمخاطر. يُسند LACG إلى ثلاثية معلنة (الإعداد–SDT–OCD) لا إلى علامة بائع أو عائلة نماذج. وبالتطبيق على 30 إعدادًا تمثيليًا لأدوات الترميز بسجلات توثيق عامة مؤرخة، بلغ اتفاق المقيمين الثلاثة المستقلين المعماة 28/30 اتفاقًا تامًا (93.3%) و30/30 على المستوى المجاور والأغلبية (100%).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>كان التخليق البرمجي المبكر يعامل الأتمتة تحويلًا بمواصفات منظمة بدقة [7]. أما ترميز اليوم المعتمد على النماذج اللغوية فيقبل اللغة الطبيعية وسياق المستودع وآثار التفاعل، عاملًا في حلقات مفتوحة من البحث والتحرير والتنفيذ والإصلاح [8]، [9]، [10]، [11]. والأطر المجاورة تحفز دون أن تسد الفجوة: يُظهر DAnTE التفكير المستوياتي للأتمتة في مهام البرمجيات [1]، وتتناول تصنيفات التعاون البشري-الآلي أنماط التفاعل لا مستويات الأتمتة [3]، وتصف خارطات الوكلاء الاستقلالية المرحلية كأجندات بحثية لا تصنيفًا متحفظًا لإعدادات ملموسة [2]. لذا يصنف LACG التفويض وهيكل المسؤولية — لا الإنتاجية أو الجودة أو نتائج الحوكمة أبدًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. سياق التصميم والأساس الأدبي</h2>
+    <p>حفزت معايير التخليق على مستوى الدوال مثل HumanEval القياس المبكر لكنها تغطي شريحة ضيقة من التطوير [9]. وترسم مسوح توليد الشيفرة الطريق من الإكمال إلى الوكلاء [10]، [11]، بينما يُظهر التحسين الموجه بالتنفيذ [12]، [15] وتقنيات التنقيح الذاتي [13]، [14] والوكلاء المحاكون للعمليات [16] ودراسات إزالة الغموض عن الوكلاء [17] أن التوليد لا ينفصل عن استخدام الأدوات والتحقق التكراري. ويقترب SWE-bench وSWE-bench Verified من الهندسة الواقعية باشتراط فهم القضايا على مستوى المستودع وتوليد الرقع والتقييم عبر الاختبارات [4]، [18]، بينما تجعل أنظمة الوكلاء مثل SWE-agent وAutoCodeRover وAgentless التنقل والتوطين والإصلاح والتحقق محورية [5]، [6]، [17]. ويمدد RE-Bench الأفق نحو بيئات هندسية بحثية أطول بمقارنة مع خبراء بشر [19]. لكن درجة المعيار لا تبين أبدًا حجم استقلالية النظام ولا الافتراضات التي يعمل ضمنها ولا المسؤول عند الفشل — وأدلة الإنتاجية مختلطة، فتجربة Copilot المضبوطة أظهرت إنجازًا أسرع [21] بينما أظهرت دراسة عشوائية لاحقة لمطورين خبراء إنجازًا أبطأ مع وصول ذكاء أوائل 2025 [22]. وتغيّر انتقالات المستويات موضع العمل البشري والمساءلة، محاكيةً حسابات العبء المعرفي لتصميم الأتمتة [20].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المفاهيم الأساسية والمستويات الستة</h2>
+    <p>يرتكز LACG على أربعة مفاهيم: SDT (وحدة العمل)، وOCD (الغلاف التشغيلي المعلن، محاكيًا ممارسة أتمتة القيادة [23])، ومسؤولية التراجع (من يتعافى عند الفشل)، وشرط الحد الأدنى للمخاطر. وتمتد المستويات من L0 (لا أتمتة؛ البشري يؤدي SDT كاملًا) عبر L1 (اقتراحات رمزية/مقتطفات مساعدة بإشراف مستمر)، وL2 (توليد جزئي لدالة أو صنف أو اختبار من مواصفة صريحة مع دمج وتحقق بشريين)، وL3 (أتمتة مشروطة لميزة أو قضية محدودة: يخطط الذكاء ويحرر ويشغل الفحوص ويتكرر ضمن OCD مقيد بينما يبقى بشري جاهز للتراجع نهائيًا)، وL4 (أتمتة عالية لنظام فرعي بتراجع مملوك للذكاء ضمن OCD أوسع محدود)، إلى L5 (أتمتة كاملة لأهداف اعتباطية والبشري واضع أهداف). والإطار وصفي لا معياري: فتقييد النشر عند L1–L3 عقلاني في البيئات الحرجة والمنظمة والحساسة أمنيًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. قواعد الأدلة والمعايرة</h2>
+    <p>تحكم كل إسناد ثلاث قواعد: الوحدة ثلاثية معلنة (إعداد–SDT–OCD) لا عائلة نماذج أبدًا؛ ويأخذ النظام أعلى مستوى تتحقق شروطه الإلزامية بانتظام؛ وL4/L5 مستويان مرجعيان لا ادعاءات عن أنظمة عامة. ولمقاومة تحيز تسويق البائعين، تُفصل أدلة القدرة المعلنة عن أدلة القدرة الروتينية: فالتوثيق العام يحدد حدود الإعداد والقدرات المعلنة فقط، بينما تعاير المعايير المستقلة ودراسات الوكلاء والإنتاجية وأدبيات تقييم التصنيفات الحدود [25]، [26]، [27]. وعمل المقيمون من سجلات معدة معماة بدليل ترميز، والقاعدة المتحفظة تسند المستوى الأدنى القابل للدفاع عند الشك.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. نتائج التصنيف</h2>
+    <p>عبر 30 إعدادًا للأدوات، فصل LACG أربعة أشكال سوقية — المساعدة السطرية، وتوليد وحدات الشيفرة المحدودة، والوكالة على مستوى المستودع، وبناء التطبيقات عبر المنصات — إلى ستة إعدادات L1 وتسعة L2 وخمسة عشر L3، دون أي إعداد عام فوق L3 بشكل قابل للدفاع. وتدعم الأدلة المستقلة الحدود: تقييمات مستوى الدوال تبرر فقط فصل L1/L2 [9]؛ وحل القضايا على غرار SWE-bench يتطلب سياق قاعدة الشيفرة والإصلاح عبر الاختبارات، وهو جوهر L3 [4]، [18]؛ وتُظهر سيرورات الوكلاء إغلاقًا محدودًا للمستودع بنجاح غير مكتمل ومحدود بالمعايير [5]، [6]، [17]؛ والاستقلالية الأطول أفقًا تحتاج ميزانيات زمنية صريحة وأدلة تعافٍ [19]. وتدعي النتيجة منفعة تمييزية كمفردات مشتركة — أضعف من التحقق من النتائج وأقوى من مقترح غير منظم [1]، [25]، [26]، [27].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة والخاتمة</h2>
+    <p>يجب ألا يُقرأ LACG دليلًا على تحسن الإنتاجية أو الأمن أو الشراء أو الحوكمة: فالتباين بين Copilot وMETR يثبت أن مستوى الأتمتة والنتائج قد يفترقان [21]، [22]. ونطاقه ضيق عمدًا — تخليق الشيفرة وتحريرها والتحقق والدمج والتعافي — مستبعدًا تنسيق الفرق واكتشاف المنتج والتحول الاجتماعي-التقني التي تحتاج أطرًا مكملة. وبوصفه تصنيفًا مؤرخًا مستندًا للتوثيق بتقييم ثلاثي معمى (28/30 تامًا، 30/30 مجاورًا وبالأغلبية)، يقدم للباحثين والممارسين مفردات تشغيلية لنطاق التفويض ومسؤولية التراجع وحدود الأتمتة، إضافة لخط أساس معاير لدراسات تجريبية مستقبلية للبناء المعزز بالذكاء.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>AI coding systems now span inline completion, repository-level agents, and platform-supported application builders, yet software engineering lacks a code-generation-centered operational taxonomy for how much work is delegated, under what conditions, and with what responsibility structure. This study proposes Levels of Automated Code Generation (LACG), a six-level taxonomy (L0&ndash;L5) organized around four responsibility-aware concepts: the Software Development Task (SDT), the Operational Capability Domain (OCD), fallback responsibility, and minimal risk condition. LACG is assigned to a declared configuration&ndash;SDT&ndash;OCD tuple, not to a vendor brand or model family. Applied to 30 representative AI coding tool configurations with time-stamped public-documentation records, three blinded independent raters reached 28/30 exact agreement (93.3%) and 30/30 adjacent-level and majority agreement (100.0%).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Earlier program synthesis treated automation as transformation under carefully structured specifications [7]. Today&rsquo;s LLM-based coding accepts natural language, repository context, and interaction traces, operating in open-ended loops of search, editing, execution, and repair [8], [9], [10], [11]. Adjacent frameworks motivate but do not fill the gap: DAnTE demonstrates level-based automation thinking for software tasks [1], human&ndash;AI collaboration taxonomies address interaction modes rather than automation levels [3], and agentic roadmaps describe staged autonomy as research agendas, not conservative classification of concrete configurations [2]. LACG therefore classifies delegation and responsibility structure &mdash; never productivity, quality, or governance outcomes.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Design Context and Literature Basis</h2>
+    <p>Function-level synthesis benchmarks such as HumanEval motivated early measurement but cover only a narrow slice of development [9]. Code-generation surveys chart the path from completion to agents [10], [11], while execution-guided refinement [12], [15], self-debugging techniques [13], [14], process-emulating agents [16], and demystifying agent studies [17] show generation inseparable from tool use and iterative verification. SWE-bench and SWE-bench Verified move closer to real engineering by requiring repository-level issue understanding, patch generation, and test-mediated evaluation [4], [18], while agent systems such as SWE-agent, AutoCodeRover, and Agentless make navigation, localization, repair, and validation central [5], [6], [17]. RE-Bench extends the horizon toward longer research-engineering environments with human-expert comparison [19]. Yet a benchmark score never states how much autonomy a system exhibits, under which assumptions it works, or who is responsible on failure &mdash; and productivity evidence is mixed, with a controlled Copilot experiment showing faster completion [21] but a later randomized study of experienced developers showing slower completion under early-2025 AI access [22]. Level transitions change the locus of human labor and accountability, echoing cognitive-load accounts of automation design [20].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Core Concepts and the Six Levels</h2>
+    <p>LACG rests on four concepts: the SDT (the unit of work), the OCD (the declared operating envelope, echoing driving-automation practice [23]), fallback responsibility (who recovers on failure), and the minimal risk condition. The levels run L0 (no automation; human performs the full SDT) through L1 (assisted token/snippet suggestions under continuous supervision), L2 (partial generation of a function, class, or test from an explicit specification, with human integration and verification), L3 (conditional automation of a feature or bounded issue: the AI plans, edits, runs checks, and iterates within a constrained OCD while a fallback-ready human stays final), L4 (high automation of a subsystem with AI-owned fallback inside a broader bounded OCD), to L5 (full automation of arbitrary objectives with the human as goal setter). The framework is descriptive, not normative: capping deployment at L1&ndash;L3 is rational in safety-critical, regulated, or security-sensitive settings.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Evidence Rules and Calibration</h2>
+    <p>Three classification rules govern every assignment: the unit is a declared configuration&ndash;SDT&ndash;OCD tuple, never a model family; the system takes the highest level whose mandatory conditions are routinely satisfied; and L4/L5 are reference levels, not claims about public systems. To resist vendor-marketing bias, declared-affordance evidence is separated from routine-capability evidence: public documentation only identifies configuration boundaries and declared affordances, while independent benchmarks, agent studies, productivity studies, and taxonomy-evaluation literature calibrate the boundaries [25], [26], [27]. Raters worked from blinded prepared records with a coding manual, and the conservative rule assigns the lower defensible level on doubt.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Classification Results</h2>
+    <p>Across 30 tool configurations, LACG separated four market forms &mdash; inline assistance, bounded code-unit generation, repository-scale agency, and platform-mediated application construction &mdash; into six L1, nine L2, and fifteen L3 configurations, with no public configuration defensibly above L3. Independent evidence supports the boundaries: function-level evaluations justify only the L1/L2 split [9]; SWE-bench-style issue resolution demands codebase context and test-mediated repair, the L3 core [4], [18]; agent workflows show bounded repository closure but incomplete, benchmark-bounded success [5], [6], [17]; longer-horizon autonomy needs explicit time budgets and recovery evidence [19]. The outcome claims discriminative utility as shared vocabulary &mdash; weaker than outcome validation, stronger than an unstructured proposal [1], [25], [26], [27].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion and Conclusions</h2>
+    <p>LACG must not be read as evidence of productivity, security, procurement, or governance improvement: the Copilot/METR contrast proves automation level and outcome can diverge [21], [22]. Its scope is deliberately narrow &mdash; code synthesis, editing, verification, integration, and recovery &mdash; excluding team coordination, product discovery, and socio-technical transformation, which need complementary frameworks. As a dated, documentation-informed classification with blinded triple rating (28/30 exact, 30/30 adjacent and majority), it offers researchers and practitioners an operational vocabulary for delegation scope, fallback responsibility, and automation boundaries, plus a calibrated baseline for future empirical studies of AI-augmented construction.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] Goncalves, J.A.M.; Guerra, E.M. DAnTE: A Taxonomy for the Automation Degree of Software Engineering Tasks. In <em>Generative AI for Effective Software Development</em>; Springer Nature: Berlin/Heidelberg, Germany, 2024; pp. 53&ndash;70.</li>
+      <li>[2] Hassan, A.E.; Li, H.; Lin, D.; Adams, B.; Chen, T.H.; Kashiwa, Y.; Qiu, D. Agentic Software Engineering: Foundational Pillars and a Research Roadmap. arXiv 2025, arXiv:2509.06216.</li>
+      <li>[3] Treude, C.; Gerosa, M.A. How Developers Interact with AI: A Taxonomy of Human-AI Collaboration in Software Engineering. In Proceedings of the 2025 IEEE/ACM Second International Conference on AI Foundation Models and Software Engineering (Forge), Ottawa, ON, Canada, 27&ndash;28 April 2025.</li>
+      <li>[4] Jimenez, C.E.; Yang, J.; Wettig, A.; Yao, S.; Pei, K.; Press, O.; Narasimhan, K.R. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In Proceedings of the Twelfth International Conference on Learning Representations (ICLR 2024), Vienna, Austria, 7&ndash;11 April 2024.</li>
+      <li>[5] Yang, J.; Jimenez, C.E.; Wettig, A.; Lieret, K.; Yao, S.; Narasimhan, K.R.; Press, O. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. In Proceedings of the Advances in Neural Information Processing Systems, Vancouver, BC, Canada, 10&ndash;15 December 2024.</li>
+      <li>[6] Zhang, Y.; Ruan, H.; Fan, Z.; Roychoudhury, A. AutoCodeRover: Autonomous Program Improvement. In Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2024), Vienna, Austria, 16&ndash;20 September 2024.</li>
+      <li>[7] Hazzan, O.; Kramer, J. The Role of Abstraction in Software Engineering. In Proceedings of the 30th International Conference on Software Engineering (ICSE 2008), Leipzig, Germany, 10&ndash;18 May 2008; pp. 1045&ndash;1046.</li>
+      <li>[8] Xu, F.F.; Vasilescu, B.; Neubig, G. In-IDE Code Generation from Natural Language: Promise and Challenges. <em>ACM Trans. Softw. Eng. Methodol.</em> 2022, 31, 1&ndash;47.</li>
+      <li>[9] Chen, M.; Tworek, J.; Jun, H.; Yuan, Q.; de Oliveira Pinto, H.P.; Kaplan, J.; Edwards, H.; Burda, Y.; Joseph, N.; Brockman, G.; et al. Evaluating Large Language Models Trained on Code. arXiv 2021, arXiv:2107.03374.</li>
+      <li>[10] Jiang, J.; Wang, F.; Shen, J.; Kim, S.; Kim, S. A Survey on Large Language Models for Code Generation. <em>ACM Trans. Softw. Eng. Methodol.</em> 2025.</li>
+      <li>[11] Dong, Y.; Jiang, X.; Qian, J.; Wang, T.; Zhang, K.; Jin, Z.; Li, G. A Survey on Code Generation with LLM-based Agents. arXiv 2025, arXiv:2508.00083.</li>
+      <li>[12] Zheng, T.; Zhang, G.; Shen, T.; Liu, X.; Lin, B.Y.; Fu, J.; Chen, W.; Yue, X. OpenCodeInterpreter: Integrating Code Generation with Execution and Refinement. In Proceedings of the Findings of the Association for Computational Linguistics: ACL 2024, Bangkok, Thailand, 11&ndash;16 August 2024; pp. 12834&ndash;12859.</li>
+      <li>[13] Chen, X.; Lin, M.; Sch&auml;rli, N.; Zhou, D. Teaching Large Language Models to Self-Debug. In Proceedings of the Twelfth International Conference on Learning Representations (ICLR 2024), Vienna, Austria, 7&ndash;11 May 2024.</li>
+      <li>[14] Chen, X.; Tao, Z.; Zhang, K.; Zhou, C.; Zhang, X.; Gu, W.; He, Y.; Zhang, M.; Cai, X.; Zhao, H.; et al. Revisit Self-Debugging with Self-Generated Tests for Code Generation. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics, Vienna, Austria, 27 July&ndash;1 August 2025; pp. 18003&ndash;18023.</li>
+      <li>[15] Lavon, B.; Katz, S.; Wolf, L. Execution Guided Line-by-Line Code Generation. In Proceedings of the Advances in Neural Information Processing Systems, San Diego, CA, USA, 2&ndash;7 December 2025.</li>
+      <li>[16] Lin, F.; Kim, D.J.; Chen, T.H. SOEN-101: Code Generation by Emulating Software Process Models Using Large Language Model Agents. In Proceedings of the IEEE/ACM 47th International Conference on Software Engineering (ICSE 2025), Ottawa, ON, Canada, 27 April&ndash;3 May 2025; pp. 1527&ndash;1539.</li>
+      <li>[17] Xia, C.S.; Deng, Y.; Dunn, S.; Zhang, L. Demystifying LLM-Based Software Engineering Agents. <em>Proc. ACM Softw. Eng.</em> 2025, 2, 801&ndash;824.</li>
+      <li>[18] OpenAI. Introducing SWE-Bench Verified. 2024. Available online: https://openai.com/index/introducing-swe-bench-verified/ (accessed on 24 April 2026).</li>
+      <li>[19] Wijk, H.; Lin, T.; Becker, J.; Jawhar, S.; Parikh, N.; Broadley, T.; Chan, L.; Chen, M.; Clymer, J.; Dhyani, J.; et al. RE-Bench: Evaluating Frontier AI R&amp;D Capabilities of Language Model Agents against Human Experts. arXiv 2024, arXiv:2411.15114.</li>
+      <li>[20] Sweller, J.; Ayres, P.; Kalyuga, S. <em>Cognitive Load Theory</em>; Springer: New York, NY, USA, 2011.</li>
+      <li>[21] Peng, S.; Kalliamvakou, E.; Cihon, P.; Demirer, M. The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv 2023, arXiv:2302.06590.</li>
+      <li>[22] Becker, J.; Rush, N.; Barnes, E.; Rein, D. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2025, arXiv:2507.09089.</li>
+      <li>[23] J3016_202104; Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles. SAE: Warrendale, PA, USA, 2021.</li>
+      <li>[25] Ralph, P. Toward Methodological Guidelines for Process Theories and Taxonomies in Software Engineering. <em>IEEE Trans. Softw. Eng.</em> 2019, 45, 712&ndash;735.</li>
+      <li>[26] Kaplan, A.; K&uuml;hn, T.; Hahner, S.; Benkler, N.; Keim, J.; Fuch&szlig;, D.; Corallo, S.; Heinrich, R. Introducing an Evaluation Method for Taxonomies. In Proceedings of the International Conference on Evaluation and Assessment in Software Engineering (EASE 2022), Gothenburg, Sweden, 13&ndash;15 June 2022; pp. 311&ndash;316.</li>
+      <li>[27] Nickerson, R.C.; Varshney, U.; Muntermann, J. A Method for Taxonomy Development and Its Application in Information Systems. <em>Eur. J. Inf. Syst.</em> 2013, 22, 336&ndash;359.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app16104788">10.3390/app16104788</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

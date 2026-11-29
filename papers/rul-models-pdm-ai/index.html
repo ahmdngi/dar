@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم نماذج التنبؤ بالعمر المتبقي: نهج صيانة تنبؤية قائم على المخاطر — DAR</title>
+<meta name="description" content="Evaluating RUL Predictive Models: A Risk-Based Predictive Maintenance Approach — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/rul-models-pdm-ai/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Evaluating RUL Predictive Models: A Risk-Based Predictive Maintenance Approach</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">تقييم نماذج التنبؤ بالعمر المتبقي: نهج صيانة تنبؤية قائم على المخاطر</h2>
+
+  <div class="paper-meta">
+    <span>👤 Idriss El-Thalji, Ali Usman, Waqar Ali</span>
+    <span>📄 AI, 2026, Vol. 7(5), 169</span>
+    <span>🔗 <a href="https://doi.org/10.3390/ai7050169">10.3390/ai7050169</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تمكّن نماذج التنبؤ بالعمر المتبقي (RUL) الصيانة التنبؤية، لكن اختيار النماذج بمقاييس الدقة التقليدية وحدها غير كافٍ للقرارات التي تحتاج أفق تنبؤ كافيًا لتخطيط أنشطة الصيانة.</p>
+    <p>تطبق الدراسة تقييمًا متعدد الآفاق عبر آفاق تنبؤية: كانت الدقة أدنى عمومًا في الأفق الطويل (11.64–86.62%) ومتغيرة في المتوسط (18.13–82.04%) وأعلى في القصير (30.29–98.25%) على مجموعتي بيانات محامل/اهتزاز [46،47].</p>
+    <p>يتباين أداء النماذج كثيرًا مع أفق التنبؤ — مفاضلة بين الدقة والزمن المتاح للتخطيط: فالدقة العالية قصيرة الأجل قد لا تدعم قرارات فعالة دون مهلة كافية.</p>
+    <p>تدمج النتائج اعتبارات الأفق في إطار تقييم قائم على المخاطر، يربط أداء النموذج بالعواقب التشغيلية لأخطاء التنبؤ كشرط للتنبؤ الموثوق بالعمر المتبقي [1،44،45].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>نقلت الصيانة التنبؤية الممارسة من التفاعلية/المجدولة إلى الاستباقية المعتمدة على البيانات، لكن ليست كل الأعطال متساوية المخاطر — فعواقب السلامة والبيئة والتوقف تختلف، لذا يجب أن يحدد تقييم المخاطر الأصول وأنماط الفشل الحرجة [1،2،3،4،5].</p>
+    <p>تستهدف الصيانة المستنيرة بالمخاطر مرحلة التشغيل (أنظمة عاملة فعلًا): والسؤالان المفتوحان هما كيف قُيمت التقنيات التنبؤية واختيرت، وما مخاطر الدقة على كامل أفق التنبؤ [6،7،8] — لكن المراجعات الحديثة تُظهر أن نهج المخاطر لا يُستخدم بعد لتقييم نماذج العمر المتبقي [10،11].</p>
+    <p>يمتد التنبؤ المعتمد على البيانات من تعلم الآلة الكلاسيكي إلى النماذج الزمنية العميقة (LSTM ومتغيراتها [14] وهجين CNN أحادية البعد ومعماريات الانتباه/المحولات [20]) والنماذج الانحدارية متعددة المدخلات [21] والمولدات المستنيرة بالفيزياء — لكن التقييم يقتصر عادة على RMSE/MAE/MAPE إجمالية عند أفق عددي واحد [23].</p>
+    <p>التنبؤات قصيرة الأجل دقيقة لكنها تترك زمن تدخل ضئيلًا؛ والطويلة تتيح التخطيط لكن بشكوك عالية — وهذه الموثوقية المعتمدة على الأفق بعواقبها التشغيلية ما تزال قليلة الاستكشاف.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الطرق والمواد</h2>
+    <p>تمتد خوارزميات العمر المتبقي من نماذج الموثوقية (ARIMA وProphet [24] وPHM/Cox [25] ومرشحات Kalman والجسيمات وHMM [26]) وتعلم الآلة الكلاسيكي (الانحدار الخطي/SVR/RF/GBM/k-NN [29،30]) الفاقد للذاكرة الزمنية، إلى النماذج العميقة المتعلمة للتجريدات متعددة المستويات عبر التكرار أو الالتفاف أو الانتباه الذاتي [31،32،33،34].</p>
+    <p>تُقارن خمسة نماذج — ARIMA وProphet وLSTM وGRU وPatchTST — عبر ثلاثة آفاق (طويل/متوسط/قصير؛ 30/10/3 أيام، وفق ممارسة إدارة أصول طاقة الرياح ومنطق العواقب في NORSOK/ISO [44،45]) على مجموعتين: مستودع MathWorks لمحامل توربينات الرياح [46] ومجموعة IMS للمحامل [47،48].</p>
+    <p>وب beyond دقة MAPE، تقدم الدراسة Shape RMSE وملف خطأ أفق التنبؤ (PHEP)، وتحليلات حساسية للمعاملات والأفق، ومصفوفة مخاطر تصنف النماذج لكل خلية أفق–عاقبة، ومقارنة متعددة البيانات.</p>
+    <p>مخطط تقييم موصى به (الشكل 13) يسلسل اختبارات الدقة والموثوقية أحادية الأفق ومتعددة الآفاق ومتعددة البيانات — مؤتمتًا فكرة المواصفات في مرحلة المشروع من [6،7].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. النتائج: الدقة متعددة الآفاق</h2>
+    <p>في المجموعة 1، ترتفع دقة كل نموذج كلما قصر الأفق: يتصدر ARIMA الأفق القصير بـ90.63% — لكن قبل ثلاثة أيام من الضرر بالكاد يتيح رد فعل بينما الضرر مرتفع أصلًا — بينما تخدم 72.67% لـProphet في الأفق الطويل التخطيط الاستراتيجي أفضل (الجدول 2، الأشكال 6–8).</p>
+    <p>تُظهر منحنيات الأفق الطويل (الشكل 6) فشل كل النماذج في محاكاة قيم التدهور أو اتجاهه لقصر التدريب؛ وتتحسن تنبؤات المتوسط (الشكل 7)؛ وتبلغ القصيرة ذروتها (الشكل 8) — رغم أن منحنى ARIMA القصير يخطئ اتجاه منحنى التدهور وشكله رغم أعلى دقة، مثبتًا أن الدقة وحدها مقياس غير كافٍ.</p>
+    <p>تنبؤات النماذج العصبية/المحولات شبه المستقيمة تعكس على الأرجح محدودية البيانات والتحسين، لا دليلًا ضد فعاليتها عمومًا في التنبؤ بالعمر المتبقي.</p>
+    <p>تؤكد المجموعة 2 النمط بمستويات أعلى (ARIMA 98.25% وGRU 95.18% وLSTM 95.14% وProphet 96.76% في القصير)، بينما يتخلف PatchTST بوضوح (30.29–46.12%؛ الجدولان 8–9).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. مصفوفة المخاطر والإطار</h2>
+    <p>تتقاطع مصفوفتا المخاطر (الجدولان 7، 9) بين نطاقات الدقة ومستويات العواقب (منخفضة/30 يومًا، متوسطة/10 أيام، عالية/3 أيام): في المجموعة 1 لا تبلغ الدقة العالية إلا ARIMA/GRU/Prophet بدقة متوسطة عند العاقبة العالية ولا شيء يبلغ العالية؛ وفي المجموعة 2 تتجاوز ARIMA وGRU وLSTM وProphet 95% عند العاقبة العالية — فيعتمد اختيار النموذج على نافذة القرار لا الدقة الشاملة.</p>
+    <p>توصية الإطار الكامل: تقييم كل نموذج لكل أفق (قصير/متوسط/طويل بمخاطر تشغيلية متميزة)، واستخدام Shape RMSE لإخلاص الشكل المساري، وتفضيل تركيبات النماذج على اختيار نموذج واحد بعد تقييم مخاطر مرحلة المشروع.</p>
+    <p>الآفاق (3/10/30 يومًا) مستمدة من ممارسة مزارع الرياح — التدخل والجدولة والتخطيط الاستراتيجي — وتنتقل بتعديل لمعدات وأنماط تدهور وسياقات برية/بحرية أخرى [44،45].</p>
+    <p>يكشف التقييم متعدد الآفاق ما يخفيه أحادي الأفق: تطور الموثوقية عبر الآفاق، وهو شرط قرارات صيانة مؤقتة ومؤسسة معًا.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Remaining Useful Life (RUL) forecasting models enable predictive maintenance, but selecting models on conventional accuracy metrics alone is insufficient for decisions that need an adequate prediction horizon for planning maintenance activities.</p>
+    <p>This study applies a multi-horizon evaluation across predictive horizons: accuracy was generally lowest at the long horizon (11.64–86.62%), variable at the medium horizon (18.13–82.04%), and highest at the short horizon (30.29–98.25%) on two bearing/vibration datasets [46,47].</p>
+    <p>Model performance varies significantly with prediction horizon — a trade-off between accuracy and available planning time: high short-term accuracy may not support effective decisions without sufficient lead time.</p>
+    <p>The findings integrate horizon considerations into a risk-based evaluation framework, relating model performance to operational consequences of prediction errors as a prerequisite for reliable RUL prediction [1,44,45].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Predictive maintenance (PdM) shifted practice from reactive/scheduled to proactive data-driven regimes, but not all failures carry equal risk — safety, environmental and downtime consequences differ, so risk assessment must prioritize critical assets and failure modes [1,2,3,4,5].</p>
+    <p>Risk-informed PdM targets the utilization phase (systems already in operation): the open questions are how the predictive techniques were evaluated and selected, and what accuracy risk spans the whole prediction horizon [6,7,8] — yet recent reviews show the risk approach is still not used to evaluate RUL models [10,11].</p>
+    <p>Data-driven RUL spans classical ML, deep temporal models (LSTM and variants [14], 1D-CNN hybrids, attention/Transformer architectures [20]), multi-input autoregressive models [21] and physics-informed generators — but evaluation is usually limited to aggregate RMSE/MAE/MAPE at a single scalar horizon [23].</p>
+    <p>Short-term predictions are accurate but leave little intervention time; long-term ones allow planning but carry high uncertainty — and this horizon-dependent reliability, with its operational consequences, remains underexplored.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Methods and Materials</h2>
+    <p>RUL algorithms span reliability models (ARIMA, Prophet [24], PHM/Cox regression [25], Kalman/particle filters, HMM [26]), classical ML (linear/SVR/RF/GBM/k-NN [29,30]) lacking temporal memory, and deep models learning multi-level abstractions via recurrence, convolution or self-attention [31,32,33,34].</p>
+    <p>Five models are compared — ARIMA, Prophet, LSTM, GRU, PatchTST — over three horizons (long/medium/short; 30/10/3 days, after wind-farm asset-management practice and NORSOK/ISO consequence thinking [44,45]) on two datasets: the MathWorks wind-turbine high-speed bearing repository [46] and the IMS bearing set [47,48].</p>
+    <p>Beyond MAPE-based accuracy, the study introduces Shape RMSE and the Prediction Horizon Error Profile (PHEP), plus hyperparameter/horizon sensitivity analyses, a risk matrix classifying models per horizon–consequence cell, and multi-dataset comparison.</p>
+    <p>A recommended evaluation flowchart (Fig. 13) sequences accuracy tests, single-horizon reliability, multi-horizon reliability and multi-dataset testing — operationalizing the project-phase specification idea of [6,7].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Results: Multi-Horizon Accuracy</h2>
+    <p>On dataset 1, every model's accuracy rises as horizon shortens: ARIMA leads the short horizon at 90.63% — yet three days before damage barely lets maintenance react while damage is already high — whereas Prophet's 72.67% on the long horizon better serves strategic planning (Table 2, Fig. 6–8).</p>
+    <p>Long-horizon curves (Fig. 6) show all models failing to mimic degradation values or trend given short training time; medium-horizon predictions (Fig. 7) improve; short-horizon ones (Fig. 8) peak — though ARIMA's short-horizon curve misses the degradation curve's direction and shape despite top accuracy, proving accuracy alone is an insufficient metric.</p>
+    <p>Neural/Transformer models' near-straight-line forecasts likely reflect limited data and optimization, not evidence against their effectiveness for RUL prediction generally.</p>
+    <p>Dataset 2 confirms the pattern with higher overall levels (ARIMA 98.25%, GRU 95.18%, LSTM 95.14%, Prophet 96.76% short-horizon), while PatchTST lags notably (30.29–46.12%; Tables 8–9).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Risk Matrix and Framework</h2>
+    <p>The risk matrices (Tables 7, 9) cross accuracy bands with consequence levels (low/30-day, medium/10-day, high/3-day): on dataset 1 only ARIMA/GRU/Prophet reach medium accuracy at high consequence, and nothing reaches high accuracy; on dataset 2, ARIMA, GRU, LSTM and Prophet all exceed 95% at high consequence — model selection thus depends on the decision window, not global accuracy.</p>
+    <p>The complete risk-based PdM framework recommendation: evaluate every model per horizon (short/medium/long, each carrying distinct operational risk), use Shape RMSE for trajectory-shape fidelity, and prefer model combinations over single-model selection after project-phase risk assessment.</p>
+    <p>Horizons (3/10/30 days) derive from wind-farm practice — intervention, scheduling, strategic planning — and transfer with adjustment to other equipment, degradation modes and onshore/offshore contexts [44,45].</p>
+    <p>Multi-horizon evaluation reveals what single-horizon assessment masks: reliability evolution across horizons, the prerequisite for maintenance decisions that are both timely and well-founded.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Xu, T. et al. Risk-based predictive maintenance for safety-critical systems by probabilistic inference. <em>Math. Probl. Eng.</em> <strong>2013</strong>.</li>
+      <li>El-Thalji, I. PdM analysis matrix: a tool to determine technical specifications for PdM ready-equipment. <em>IOP Conf. Ser. Mater. Sci. Eng.</em> <strong>2020</strong>.</li>
+      <li>Nordal, H.; El-Thalji, I. Assessing technical specifications of predictive maintenance: centrifugal compressor case. <em>Appl. Sci.</em> <strong>2021</strong>, <em>11</em>, 1527.</li>
+      <li>Ferreira, C.; Gonçalves, G. RUL prediction and challenges: an ML literature review. <em>J. Manuf. Syst.</em> <strong>2022</strong>, <em>63</em>.</li>
+      <li>Deutsch, J. et al. Using deep learning to predict RUL of rotating components. <em>IEEE Trans. Syst. Man Cybern. Syst.</em> <strong>2018</strong>.</li>
+      <li>Wang, H. et al. RUL prediction for aero-engines using time-enhanced multi-head self-attention. <em>Aerospace</em> <strong>2024</strong>.</li>
+      <li>Wang, J. et al. Utilizing multiple-inputs autoregressive models for bearing RUL prediction. arXiv <strong>2023</strong>.</li>
+      <li>Ratre, S.; Jayaraj, J. Sales prediction using ARIMA, Prophet and XGBoost. <em>Proc. MLIP</em> <strong>2023</strong>.</li>
+      <li>Vaswani, A. et al. Attention is all you need. arXiv:1706.03762 <strong>2023</strong>.</li>
+      <li>NORSOK Z-008; Risk based maintenance and consequence classification. NORSOK, <strong>2017</strong>.</li>
+      <li>ISO 13381-1:2025; Condition monitoring and diagnostics — prognostics, Part 1. ISO, <strong>2025</strong>.</li>
+      <li>MathWorks. Wind Turbine High-Speed Bearing Prognosis Data Repository. Online.</li>
+      <li>Lee, J. et al. Bearing Data Set. NASA Prognostics Data Repository, <strong>2007</strong>.</li>
+      <li>Bechhoefer, E. et al. Processing for improved spectral analysis. <em>Proc. PHM Conf.</em> <strong>2013</strong>.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/ai7050169">10.3390/ai7050169</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

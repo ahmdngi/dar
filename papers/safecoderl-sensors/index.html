@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeCodeRL: تعلم معزز متعدد الوكلاء مقيد بالأمن لبرمجيات إنترنت الأشياء والأنظمة السيبرانية الفيزيائية المولدة بالنماذج اللغوية — DAR</title>
+<meta name="description" content="SafeCodeRL: Security-Constrained Multi-Agent Reinforcement Learning for Trustworthy LLM-Generated IoT/CPS Software — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/safecoderl-sensors/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">SafeCodeRL: Security-Constrained Multi-Agent Reinforcement Learning for Trustworthy LLM-Generated IoT/CPS Software</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">SafeCodeRL: تعلم معزز متعدد الوكلاء مقيد بالأمن لبرمجيات إنترنت الأشياء والأنظمة السيبرانية الفيزيائية المولدة بالنماذج اللغوية</h2>
+
+  <div class="paper-meta">
+    <span>👤 Zhihua Wang, Junfan Chen, Zixiang Wei, Lan Lin, Guoxiang Tong</span>
+    <span>📄 Sensors, 2026, Vol. 26(11), 3502</span>
+    <span>🔗 <a href="https://doi.org/10.3390/s26013502">10.3390/s26013502</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تعتمد برمجيات إنترنت الأشياء وشبكات الحساسات والأنظمة السيبرانية الفيزيائية (CPS) بشكل متزايد على النماذج اللغوية الكبيرة والوكلاء المستقلين لتوليد الشيفرة وصيانتها وإصلاح ثغراتها [1]. لكن خدمات الحافة وواجهات القياس ومعالجات الإعداد وروتينات تجميع البيانات المولدة بالنماذج قد تُدخل حقن SQL واجتياز المسارات وحقن الأوامر وبيانات اعتماد مشفرة ومنطق تحكم غير آمن بالأجهزة، مهددة سلامة بيانات الاستشعار وسلامة النظام [2]، [3]. وينمذج SafeCodeRL توليد الشيفرة كعملية قرار تسلسلية واعية بالأمن يعمل فيها وكلاء المخطط والشيفرة والأمن والاختبار والناقد معًا لتحسين التفكيك والتركيب والتدقيق والتحقق في صندوق الرمل. وتفرض سياسة تحسين أمثلية قريبة واعية بالقيود مع آلية لاغرانج والتدريع [14]، [39]، [37] قيود الأمن صراحة. وعلى SWE-bench وSecurityEval وCyberSecEval [40]، [41]، [4]، يخفض SafeCodeRL الثغرات عالية الخطورة بأكثر من 60% مع الحفاظ على الصحة الوظيفية، وتحسن دراسة حالة إنترنت الأشياء/الأنظمة السيبرانية معدلات الاجتياز الآمن لمهام القياس والبوابات والإعداد والتجميع تحسينًا جوهريًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تشغّل بوابات إنترنت الأشياء وجامعات القياس وحلقات تحكم الأنظمة السيبرانية شيفرة مولدة أو مُصلحة بالنماذج اللغوية في خدمات الاستيعاب ونصوص البوابات ومعالجات الإعداد [1]. فاستعلام قياس ضعيف واحد أو معالج مسار برمجيات ثابتة غير آمن أو روتين تشخيصي محقون بالأوامر قد يفسد قاعدة البيانات المغذية للمراقبة اللاحقة أو يكشف ملفات الأجهزة أو يحول واجهة صيانة إلى بدائية تنفيذ عن بعد — محولًا نقاط ضعف عادية إلى مخاطر خصوصية وتوافر وسلامة فيزيائية. والخطر موثق: إذ تولد مساعدات الترميز نقاط ضعف شائعة كحقن SQL واجتياز المسارات وحقن الأوامر والتشفير غير الآمن [2]، [3]، وتعض هذه أشد حيث تلتقي بيانات الاستشعار وواجهات الشبكة والأجهزة المدمجة والخدمات السحابية [18]، [19].</p>
+    <p>وتترك الدفاعات القائمة فجوة. فالترشيح اللاحق والرفض بالتحليل الساكن يعملان بعد التوليد دون إعادة تشكيل السياسة التي تواصل استكشاف الأنماط غير الآمنة [5]، [6]، [7]؛ ويستبطن الضبط الدقيق ومواءمة التفضيلات عادات آمنة لكنه يخاطر بضريبة المواءمة — نموذج مفرط الحذر ناقص أقل فائدة [8]، [9]، [10]. وتحسن أنظمة الترميز متعددة الوكلاء التفكيك لكنها نادرًا ما تنمذج الأمن كقيد أصيل على عملية التوليد ذاتها [11]، [12]، [13]. ويسد SafeCodeRL الفجوة بتقييد التوليد لا بمجرد فحص مخرجاته.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>توثق أبحاث أمن شيفرة النماذج مشكلة الثغرات [2]، [3]، [7] وتقيّمها عبر CyberSecEval [4] ومجموعات SecurityEval [41] ومجموعات الموجهات كـ LLMSecEval [6]. وتشمل استجابات التشديد التدريب بالبيانات التركيبية الموجهة بالعرّاف (HexaCoder [23]) والتشديد الأمني بالاختبار العدائي (SVEN [24]) وضبط التعليمات للتوليد الآمن (SafeCoder [25])، بينما تمسح أعمال إنترنت الأشياء أسطح التهديد [18]، [19] وتطبق النماذج على التحقق من أنظمة الاستشعار [20] والتحكم في إنترنت الأشياء [21]، [22].</p>
+    <p>وعلى جانب التعلم، يجلب CodeRL [27] وPPOCoder [28] التعلم المعزز إلى توليد الشيفرة، وتهيكل موجهات سلسلة الفكر الاستدلال [30]، ويكرر Self-Refine بالتغذية الذاتية [31]. وتوفر البرمجة متعددة الوكلاء — ChatDev [11] وMetaGPT [12] وAgentCoder [13] وMapCoder [29] وAutoGen [47] — مع توسيع الحوسبة زمن الاختبار [48] والتحقق الخطوي [49] السقالات التعاونية والحاسوبية التي يدمجها SafeCodeRL مع الأمثلية المقيدة [14]، [35]، [36] وPPO [39].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. الأساليب</h2>
+    <p>يصوغ SafeCodeRL توليد شيفرة إنترنت الأشياء/الأنظمة السيبرانية كعملية قرار ماركوفية مقيدة. ويوزع سير العمل خماسي الوكلاء العمل: فيفكك المخطط المتطلب إلى مهام فرعية بحدود أمنية صريحة؛ ويركب وكيل الشيفرة تنفيذات مرشحة؛ ويدقق وكيل الأمن مقابل قواعد على مستوى CWE؛ وينفذ وكيل الاختبار اختبارات وظيفية إضافة إلى عرّافات أمنية في حاضنة Docker معزولة [34] بنسب تحليل التلوث [33]؛ ويجمع الناقد الإشارات في تقديرات أفضلية. ويحمل كل مثال مهمة متطلبًا بلغة طبيعية ومخطط إدخال محاكى واختبارات وظيفية وعرّافًا أمنيًا مرتبطًا بخطر CWE الغالب.</p>
+    <p>ويستخدم التعلم الأمثلية القريبة للسياسة [39] مع تقدير الأفضلية المعمم [35]، معززًا بحد جزاء لاغرانجي لانتهاك القيود في تقليد لاغرانج التناسبي التكاملي التفاضلي [36] وطبقة تدريع صلبة تحجب الإجراءات الكارثية زمن القرار [37]. ويتناوب خط الأنابيب التآزري بين التوليد والتدقيق والتنفيذ المعزول والنقد بحيث يعيد التغذية الأمنية تشكيل السياسة — لا القائمة المختصرة فحسب — بينما تحافظ المكافآت الوظيفية على المنفعة وتتجنب ضريبة المواءمة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. التجارب</h2>
+    <p>يمتد التقييم عبر معايير هندسية وأمنية: SWE-bench لحل القضايا الواقعية [40] وHumanEval وAPPS للصحة الوظيفية [15]، [38] وSecurityEval [41] وCyberSecEval [4] لمعدلات الثغرات، مع نماذج أساسية تشمل GPT-4o [44] وDeepSeek-R1 [45] وDeepSeek-V3 [43] وLlama 3 [42] وCode Llama [17] وQwen2.5-Coder [50]، مقدمة بكفاءة بإدارة ذاكرة على طراز PagedAttention [46]. ويؤطر توسيع الحوسبة زمن الاختبار [48] والتحقق الخطوي [49] تحليل الحوسبة–الجودة.</p>
+    <p>النتائج الرئيسية: يخفض SafeCodeRL الثغرات عالية الخطورة بأكثر من 60% مع الحفاظ على Pass@1، متفوقًا على خطوط الأساس أحادية الوكيل وSelf-Refine [31] وChatDev [11] وMetaGPT [12] وMapCoder [29] وAgentCoder [13] على جبهة الأمن–الوظيفية. وتُظهر دراسات الكفاءة وقابلية التوسع زمن الاختبار تحسن معدلات الاجتياز الآمن مع أعداد تكرار مُموازنة بدل الانهيار تحتها، مؤكدة أن التدريب الواعي بالقيود — لا مجرد مزيد من أخذ العينات — يقود الكسب.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. دراسة حالة أمن برمجيات إنترنت الأشياء/الأنظمة السيبرانية</h2>
+    <p>تُفعّل مجموعة من 25 مهمة لإنترنت الأشياء/الأنظمة السيبرانية (خمس فئات × خمسة موجهات: واجهات قياس الحساسات وتشخيصات بوابات الحافة وإدارة الإعداد وتجميع البيانات والتحكم بالأجهزة) الدافع. ويحدد كل مثال واجهات الشيفرة المكشوفة وحقول الإدخال واختبارات الحدود والقواعد الأمنية، مع إشارات تحقق كرفض القياس الملوث مع قبول السجلات الصحيحة؛ وتشمل العرّافات الغالبة حقن SQL من نوع CWE-89 إلى جانب فحوص اجتياز المسارات وحقن الأوامر. وتُحجب الموجهات الكاملة لأسباب الاستخدام المزدوج؛ وتُبلغ بدلًا منها قواعد البناء والأمثلة التمثيلية وواصفات التعقيد.</p>
+    <p>ويحسن SafeCodeRL معدلات الاجتياز الآمن جوهريًا عبر الفئات الخمس مقابل خطوط الأساس، مع أكبر الهوامش حيث يلتقي الإدخال غير الموثوق بالتخزين أو تنفيذ الصدفة — استيعاب القياس وتشخيصات البوابات. وتدعم أدلة مستوى السيناريو الادعاء المحوري للورقة: فتقييد التوليد بتغذية على مستوى CWE والتنفيذ المعزول والتدريع يترجم مكاسب المعايير إلى برمجيات أنظمة استشعار جديرة بالثقة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الاستنتاجات والعمل المستقبلي</h2>
+    <p>يوائم SafeCodeRL الصحة الوظيفية مع السلامة التشغيلية لبرمجيات أنظمة الاستشعار: فسير عمل خماسي الوكلاء ونمذجة CMDP وجزاءات لاغرانج الأمنية وتغذية على مستوى CWE والتنفيذ المعزول والتدريع الصلب تخفض الثغرات عالية الخطورة بأكثر من 60% دون تقليل المنفعة العملية [14]، [35]، [36]، [37]، [39]. والمساهمة الأوسع قالب لتطوير جدير بالثقة بمساعدة الذكاء حيث يُقيّد حقن SQL واجتياز المسارات وحقن الأوامر والمصادقة غير الآمنة ومعالجة المدخلات المشوهة زمن التوليد.</p>
+    <p>ويمتد العمل المستقبلي من التحقق على مستوى السيناريو إلى منصات اختبار شبكات الحساسات وبوابات الحافة ذات الحلقة العتادية، ويدمج بروتوكولات المجال والوسائط (MQTT وCoAP وOPC UA وROS)، ويقيّم مقابل حساسات فيزيائية وبرمجيات مدمجة ثابتة وحركة بروتوكول واقعية، ويستكشف تدريعًا تكيفيًا يتعلم استثناءات واعية بالسياق مع الحفاظ على حدود صارمة ضد الإجراءات الكارثية.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>IoT, sensor-network, and cyber-physical system (CPS) software increasingly relies on LLMs and autonomous agents for code generation, maintenance, and vulnerability repair [1]. Yet LLM-generated edge services, telemetry APIs, configuration handlers, and data-aggregation routines can introduce SQL injection, path traversal, command injection, hard-coded credentials, and unsafe device-control logic, threatening sensing-data integrity and system safety [2], [3]. SafeCodeRL models code generation as a security-aware sequential decision process in which Planner, Code, Security, Test, and Critic agents jointly optimize decomposition, synthesis, auditing, and sandbox validation. A constraint-aware Proximal Policy Optimization policy with a Lagrangian mechanism and Shielding [14], [39], [37] explicitly enforces security constraints. On SWE-bench, SecurityEval, and CyberSecEval [40], [41], [4], SafeCodeRL cuts high-risk vulnerabilities by over 60% while preserving functional correctness, and an IoT/CPS case study substantially improves secure pass rates for telemetry, gateway, configuration, and aggregation tasks.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>IoT gateways, telemetry collectors, and CPS control loops increasingly run LLM-generated or LLM-repaired code in ingestion services, gateway scripts, and configuration handlers [1]. A single vulnerable telemetry query, unsafe firmware-path handler, or shell-injected diagnostic routine can corrupt the database feeding downstream monitoring, expose device files, or turn a maintenance interface into a remote-execution primitive — converting ordinary weaknesses into privacy, availability, and physical-safety risks. The danger is documented: coding assistants generate common weaknesses such as SQL injection, path traversal, command injection, and insecure cryptography [2], [3], and these bite hardest where sensing data, network APIs, embedded devices, and cloud services meet [18], [19].</p>
+    <p>Existing defenses leave a gap. Post hoc filtering and static-analysis rejection act after generation without reshaping the policy that keeps exploring unsafe patterns [5], [6], [7]; fine-tuning and preference alignment internalize secure habits but risk the alignment tax — an over-cautious, incomplete, less useful model [8], [9], [10]. Multi-agent coding systems improve decomposition but rarely model security as a first-class constraint on the generation process itself [11], [12], [13]. SafeCodeRL closes the gap by constraining generation rather than merely screening its outputs.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>LLM code-security research documents the vulnerability problem [2], [3], [7] and benchmarks it through CyberSecEval [4], SecurityEval datasets [41], and prompt collections such as LLMSecEval [6]. Hardening responses include oracle-guided synthetic-data training (HexaCoder [23]), security hardening with adversarial testing (SVEN [24]), and instruction tuning for secure generation (SafeCoder [25]), while IoT-specific work surveys threat surfaces [18], [19] and applies LLMs to sensor-system verification [20] and IoT control [21], [22].</p>
+    <p>On the learning side, CodeRL [27] and PPOCoder [28] bring reinforcement learning to code generation, chain-of-thought prompting structures reasoning [30], and Self-Refine iterates with self-feedback [31]. Multi-agent programming — ChatDev [11], MetaGPT [12], AgentCoder [13], MapCoder [29], AutoGen [47] — and test-time scaling [48] with stepwise verification [49] supply the collaborative and compute scaffolding SafeCodeRL fuses with constrained optimization [14], [35], [36] and PPO [39].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methods</h2>
+    <p>SafeCodeRL formulates IoT/CPS code generation as a constrained Markov decision process. The five-agent workflow divides labor: the Planner decomposes the requirement into subtasks with explicit security boundaries; the Code agent synthesizes candidate implementations; the Security agent audits against CWE-level rules; the Test agent executes functional tests plus security oracles in a Docker-sandboxed harness [34] with taint-style analysis lineage [33]; and the Critic aggregates signals into advantage estimates. Each task instance carries a natural-language requirement, a mocked input schema, functional tests, and a security oracle tied to the dominant CWE risk.</p>
+    <p>Learning uses Proximal Policy Optimization [39] with generalized advantage estimation [35], augmented by a Lagrangian penalty term for constraint violation in the PID-Lagrangian tradition [36] and a hard Shielding layer that blocks catastrophic actions at decision time [37]. The synergy pipeline alternates generation, audit, sandboxed execution, and critique so that security feedback reshapes the policy — not just the shortlist — while functional rewards preserve utility and avoid the alignment tax.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Experiments</h2>
+    <p>Evaluation spans engineering and security benchmarks: SWE-bench for real-world issue resolution [40], HumanEval and APPS for functional correctness [15], [38], SecurityEval [41] and CyberSecEval [4] for vulnerability rates, with base models including GPT-4o [44], DeepSeek-R1 [45], DeepSeek-V3 [43], Llama 3 [42], Code Llama [17], and Qwen2.5-Coder [50], served efficiently with PagedAttention-style memory management [46]. Test-time scaling [48] and stepwise verification [49] frame the compute–quality analysis.</p>
+    <p>Main results: SafeCodeRL reduces high-risk vulnerabilities by over 60% while holding Pass@1, outperforming single-agent, Self-Refine [31], ChatDev [11], MetaGPT [12], MapCoder [29], and AgentCoder [13] baselines on the security–functionality frontier. Efficiency and test-time-scalability studies show secure pass rates improving with budgeted iteration counts rather than collapsing under them, confirming that constraint-aware training — not just more sampling — drives the gain.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. IoT/CPS Software Security Case Study</h2>
+    <p>A 25-task IoT/CPS suite (five categories × five prompts: sensor telemetry APIs, edge-gateway diagnostics, configuration management, data aggregation, and device control) operationalizes the motivation. Each instance specifies exposed code interfaces, input fields, boundary tests, and security rules, with validation signals such as rejecting tainted telemetry while accepting correct records; the dominant oracles include CWE-89 SQL injection alongside path-traversal and command-injection checks. Full prompts are withheld for dual-use reasons; construction rules, representative examples, and complexity descriptors are reported instead.</p>
+    <p>SafeCodeRL substantially improves secure pass rates across all five categories relative to baselines, with the largest margins where untrusted input meets storage or shell execution — telemetry ingestion and gateway diagnostics. The scenario-level evidence supports the paper's central claim: constraining generation with CWE-level feedback, sandbox execution, and Shielding translates benchmark gains into trustworthy sensor-system software.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions and Future Work</h2>
+    <p>SafeCodeRL aligns functional correctness with operational safety for sensing-system software: a five-agent workflow, CMDP modeling, Lagrangian security penalties, CWE-level feedback, sandbox execution, and hard Shielding cut high-risk vulnerabilities by over 60% without reducing practical utility [14], [35], [36], [37], [39]. The broader contribution is a template for trustworthy AI-assisted development where SQL injection, path traversal, command injection, unsafe authentication, and malformed-input handling are constrained at generation time.</p>
+    <p>Future work extends from scenario-level validation to hardware-in-the-loop sensor-network and edge-gateway testbeds, incorporates domain protocols and middleware (MQTT, CoAP, OPC UA, ROS), evaluates against physical sensors, embedded firmware, and realistic protocol traffic, and explores adaptive Shielding that learns context-aware exceptions while preserving strict boundaries against catastrophic actions.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Wang, X.; Wan, Z.; Hekmati, A.; Zong, M.; Alam, S.; Zhang, M.; Krishnamachari, B. The Internet of Things in the Era of Generative AI: Vision and Challenges. <em>IEEE Internet Comput.</em> 2024, 28, 57–64.</li>
+      <li>Pearce, H.; Ahmad, B.; Tan, B.; Dolan-Gavitt, B.; Karri, R. Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions. In Proceedings of the 2022 IEEE Symposium on Security and Privacy; IEEE: New York, NY, USA, 2022.</li>
+      <li>Bhatt, M.; Chennabasappa, S.; Nikolaidis, C.; Wan, S.; Evtimov, I.; Gabi, D.; Song, D.; Ahmad, F.; Aschermann, C.; Fontana, L.; et al. Purple Llama CyberSecEval: A Secure Coding Benchmark for Language Models. 2024.</li>
+      <li>Qian, C.; Liu, W.; Liu, H.; Chen, N.; Dang, Y.; Li, J.; Yang, C.; Chen, W.; Su, Y.; Cong, X.; et al. ChatDev: Communicative Agents for Software Development. In Proceedings of ACL 2024; ACL: Stroudsburg, PA, USA, 2024.</li>
+      <li>Huang, D.; Zhang, J.M.; Luck, M.; Bu, Q.; Qing, Y.; Cui, H.; et al. AgentCoder: Multi-Agent-based Code Generation with Iterative Testing and Optimisation. arXiv 2024, arXiv:2312.13010.</li>
+      <li>Achiam, J.; Held, D.; Tamar, A.; Abbeel, P. Constrained policy optimization. In Proceedings of ICML 2017; PMLR: New York, NY, USA, 2017; pp. 22–26.</li>
+      <li>Hassija, V.; Chamola, V.; Saxena, V.; Jain, D.; Goyal, P.; Sikdar, B. A Survey on IoT Security: Application Areas, Security Threats, and Solution Architectures. <em>IEEE Access</em> 2019, 7, 82721–82743.</li>
+      <li>Hajipour, H.; Schönherr, L.; Holz, T.; Fritz, M. HexaCoder: Secure Code Generation via Oracle-Guided Synthetic Training Data. arXiv 2024, arXiv:2409.06446.</li>
+      <li>He, J.; Vechev, M. Large Language Models for Code: Security Hardening and Adversarial Testing (SVEN). In Proceedings of CCS 2023; ACM: New York, NY, USA, 2023.</li>
+      <li>He, J.; Vero, M.; Krasnopolska, G.; Vechev, M. Instruction Tuning for Secure Code Generation (SafeCoder). In Proceedings of ICML 2024; PMLR: New York, NY, USA, 2024.</li>
+      <li>Le, H.; Wang, Y.; Gotmare, A.D.; Savarese, S.; Hoi, S.C.H. CodeRL: Mastering code generation through pretrained models and deep reinforcement learning. In Proceedings of NeurIPS 2022; Curran Associates: Newry, UK, 2022.</li>
+      <li>Shojaee, P.; Jain, A.; Tipirneni, S.; Reddy, C.K. Execution-based Code Generation using Deep Reinforcement Learning (PPOCoder). <em>Trans. Mach. Learn. Res.</em> 2023.</li>
+      <li>Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; Ichter, B.; Xia, F.; Chi, E.H.; Le, Q.V.; Zhou, D. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. In Proceedings of NeurIPS 2022; Curran Associates: Newry, UK, 2022.</li>
+      <li>Schulman, J.; Moritz, P.; Levine, S.; Jordan, M.I.; Abbeel, P. High-Dimensional Continuous Control Using Generalized Advantage Estimation. arXiv 2015, arXiv:1506.02438.</li>
+      <li>Stooke, A.; Achiam, J.; Abbeel, P. Responsive Safety in Reinforcement Learning by PID Lagrangian Methods. In Proceedings of ICML 2020; PMLR: New York, NY, USA, 2020.</li>
+      <li>Alshiekh, M.; Bloem, R.; Ehlers, R.; Könighofer, B.; Niekum, S.; Topcu, U. Safe Reinforcement Learning via Shielding. In Proceedings of AAAI 2018; AAAI Press: Palo Alto, CA, USA, 2018.</li>
+      <li>Schulman, J.; Wolski, F.; Dhariwal, P.; Radford, A.; Klimov, O. Proximal Policy Optimization Algorithms. arXiv 2017, arXiv:1707.06347.</li>
+      <li>Jimenez, C.E.; Yang, J.; Wettig, A.; Yao, S.; Pei, K.; Press, O.; Narasimhan, K. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? In Proceedings of ICLR 2024; OpenReview: New York, NY, USA, 2024.</li>
+      <li>Siddiq, M.L.; Santos, J.C.S. SecurityEval Dataset: Mining Vulnerability Examples to Evaluate Machine Learning-Based Code Generation Techniques. In Proceedings of MSR 2022; ACM: New York, NY, USA, 2022.</li>
+      <li>Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; Li, B.; Zhu, E.; Jiang, L.; Zhang, X.; Zhang, S.; Liu, J.; et al. AutoGen: Enabling next-gen LLM applications via multi-agent conversation. arXiv 2023, arXiv:2308.08155.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/s26013502">10.3390/s26013502</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIRE: بروتوكول منهجي لتجارب هندسة الموجهات في استخراج المعلومات — DAR</title>
+<meta name="description" content="SPIRE: A Systematic Protocol for Prompt Engineering Experiments in Information Extraction — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/spire-protocol-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">SPIRE: A Systematic Protocol for Prompt Engineering Experiments in Information Extraction</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">SPIRE: بروتوكول منهجي لتجارب هندسة الموجهات في استخراج المعلومات</h2>
+
+  <div class="paper-meta">
+    <span>👤 Pawel Weichbroth, Henryk Krawczyk</span>
+    <span>📄 Applied Sciences, 2026, Vol. 16(23), 11647</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app162311647">10.3390/app162311647</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>ما يزال تقييم استراتيجيات الموجهات لاستخراج المعلومات (IE) اعتباطيًا، مفتقرًا لإطار منهجي متسق. يوحّد SPIRE (البروتوكول المنهجي لتقييم هندسة الموجهات في استخراج المعلومات) دورة الحياة الكاملة — التصميم وإعداد البيانات وبناء الحقيقة المرجعية وتصميم الموجهات وتنفيذ النموذج والتحقق من المخرجات والتقييم الكمي والإبلاغ — عبر مبادئ تصميم وبنية طبقية وإجراءات تحقق وتقييم. ويوضح تطبيق تجريبي يستخرج المعلومات من حكم جنائي بولندي واحد بست استراتيجيات قابلية التطبيق المستقلة عن المجال [2]، [13]، [16].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تشكل العقود والأحكام والقوانين واللوائح المرقمنة مستودعات ضخمة غير مهيكلة يعد النفاذ الكفء إليها شرطًا لاتخاذ القرار [1]. ويدعم استخراج المعلومات — من بيانات القضايا والعقوبات إلى البنود التعاقدية [5]–[7] — الاسترجاع والتحليلات وبناء الرسوم المعرفية ودعم القرار عبر الأعمال والصحة والمال والقانون والعلوم [8]–[12]. وتعمم النماذج اللغوية عبر مهام الاستخراج دون إعادة تصميم لكل مهمة [13]–[15]، وتمكن هندسة الموجهات تكيفًا سريعًا منخفض الكلفة [16]، [17].</p>
+    <p>لكن التباين المتزامن للموجهات والبيانات والمخططات والمقاييس وإعدادات النماذج يمنع عزو المكاسب لاستراتيجية الموجهات ذاتها؛ وتضعف إرشادات التحديد المتغايرة والمخططات غير المتوافقة قابلية المقارنة، وتمنع الأوصاف الإجرائية الجزئية التكرار — وهي مشكلات حادة حيث تضخم المصطلحات المجالية والدلالات الهرمية الفروق الصغيرة في الإعدادات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. مبادئ التصميم والبنية</h2>
+    <p>تحكم SPIRE سبعة مبادئ: قابلية إعادة الإنتاج عبر بيانات وموجهات وإعدادات وإبلاغ صريحة [27]، [28]؛ وضبط المتغيرات OFAT — عامل واحد يتغير في كل مرة [29]، [30]؛ واستقلال النموذج عبر تنفيذات النماذج [31]، [32]؛ وقابلية التكيف المجالي بفصل المنهج عن المهمة [33]، [34]؛ والتحقق الهيكلي الشفاف قبل التقييم [35]، [36]؛ والتقييم المعياري على بيانات وحقيقة مرجعية ومقاييس متطابقة [37]، [38]؛ والإبلاغ المعياري الكامل [27]، [39].</p>
+    <p>وتُفعّل هذه المبادئ في طبقات: التصميم التجريبي ← البيانات ← الحقيقة المرجعية ← الموجهات ← تنفيذ النموذج ← التحقق ← التقييم ← الإبلاغ. وخلافًا للطبقات التشغيلية، تشكل المبادئ الأساس المفاهيمي؛ وتملك كل طبقة مسؤولية منهجية واحدة بتسليمات محددة (الشكل 1، الجدول 2).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. حالة الاستخدام التوضيحية</h2>
+    <p>يطبق التطبيق التجريبي كل مراحل البروتوكول على الحكم J0001 (حكم جنائي بولندي واحد): الهدف والمتغيرات وفق بروتوكول التصميم، وإعداد البيانات، وإرشادات التحديد، والحقيقة المرجعية بمخطط استخراج محدد مسبقًا، وست استراتيجيات موجهات منفذة بإعدادات نموذج وواجهة مرئية متطابقة، والتحقق المخططي للمخرجات، والتقييم الكمي مقابل التحديدات المرجعية، والتوثيق وفق بروتوكول الإبلاغ. والهدف إظهار التطبيق المنهجي — لا تتويج أفضل استراتيجية أو نموذج.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. المناقشة</h2>
+    <p>بتعامل هندسة الموجهات كتجربة مضبوطة لا مقارنة موجهات معزولة، يعزل SPIRE تعديلات الموجهات الفردية (OFAT [29]، [30]) مع توثيق التباين الخارج عن السيطرة. ويجمّع البروتوكول الإرشادات المتناثرة لإعادة الإنتاج والمعايير والمسوحات في دورة حياة واحدة من الإعداد إلى الإبلاغ.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. التطبيقات المحتملة والاستنتاجات</h2>
+    <p>ورغم التوضيح على الاستخراج القانوني [5]–[7]، فـ SPIRE مستقل عن المجال: فالطبقات نفسها تحكم الاستخراج في الأعمال والصحة [9] والمال [10] والأدبيات العلمية [12]. وتتمخض أربع مساهمات: مجموعة المبادئ والبنية الطبقية وبروتوكول التعديل المضبوط والتنفيذ المرجعي المستقل عن النموذج — إطار عملي لتقييم موجهات قابل للمقارنة والتكرار.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Prompt-strategy evaluation for information extraction (IE) remains ad hoc, lacking a consistent methodological framework. SPIRE (Systematic Protocol for Prompt Engineering Evaluation in IE) standardizes the full lifecycle — design, dataset preparation, Ground Truth construction, prompt design, model execution, output validation, quantitative evaluation, and reporting — through design principles, a layered architecture, and validation/evaluation procedures. A pilot extracting information from a single Polish criminal court judgment with six prompting strategies demonstrates domain-independent applicability [2], [13], [16].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Digitized contracts, judgments, statutes, and regulations form vast unstructured repositories where efficient access is a decision-making prerequisite [1]. IE — from case metadata and penalties to contractual clauses [5]–[7] — underpins retrieval, analytics, knowledge-graph construction, and decision support across business, healthcare, finance, law, and science [8]–[12]. LLMs generalize across IE tasks without per-task redesign [13]–[15], and prompt engineering enables rapid, low-cost adaptation [16], [17].</p>
+    <p>Yet simultaneous variation of prompts, data, schemas, metrics, and model settings prevents attributing gains to the prompting strategy itself; heterogeneous annotation guidelines and incompatible schemas further erode comparability, and partial procedural descriptions block replication — acute problems where domain terminology and hierarchical semantics amplify small setting differences.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Design Principles and Architecture</h2>
+    <p>Seven principles govern SPIRE: reproducibility via explicit datasets, prompts, configurations, and reporting [27], [28]; OFAT controlled variables — one factor varies at a time [29], [30]; model independence across LLM implementations [31], [32]; domain adaptability separating method from task [33], [34]; transparent structural validation before scoring [35], [36]; standardized evaluation on identical data, Ground Truth, and metrics [37], [38]; and complete standardized reporting [27], [39].</p>
+    <p>These operationalize into layers: Experimental Design → Dataset → Ground Truth → Prompt → Model Execution → Validation → Evaluation → Reporting. Unlike operational layers, the principles are the conceptual foundation; each layer owns one methodological responsibility with specified handoffs (Figure 1, Table 2).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Illustrative Use Case</h2>
+    <p>The pilot applies every protocol stage to judgment J0001 (single Polish criminal court judgment): objective and variables per the Experimental Design Protocol, dataset preparation, annotation guidelines, Ground Truth under a predefined IE schema, six prompting strategies executed under identical visible model/interface settings, schema validation of outputs, quantitative evaluation against reference annotations, and Reporting-Protocol documentation. The goal is demonstrating systematic application — not crowning a best strategy or model.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Discussion</h2>
+    <p>By treating prompt engineering as a controlled experiment rather than an isolated prompt comparison, SPIRE isolates individual prompt modifications (OFAT [29], [30]) while documenting beyond-control variability. The protocol synthesizes dispersed reproducibility, benchmark, and survey guidance into one lifecycle covering preparation through reporting.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Potential Applications and Conclusions</h2>
+    <p>Though illustrated on legal IE [5]–[7], SPIRE is domain-independent: the same layers govern business, healthcare [9], finance [10], and scientific IE [12]. Four contributions result: the principle set, the layered architecture, the controlled modification protocol, and the model-independent reference implementation — a practical framework for comparable, replicable PE evaluation.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] Terras, M. The rise of digitization. In <i>Digitisation Perspectives</i>; Sense Publishers: Rotterdam, The Netherlands, 2011; pp. 3–20.</li>
+      <li>[2] Sarawagi, S. Information extraction. <i>Found. Trends Databases</i> <b>2008</b>, <i>1</i>, 261–377.</li>
+      <li>[5] Jackson, P.; et al. Information extraction from case law and retrieval of prior cases. <i>Artif. Intell.</i> <b>2003</b>, <i>150</i>, 239–290.</li>
+      <li>[8] Yang, Y.; et al. A survey of information extraction based on deep learning. <i>Appl. Sci.</i> <b>2022</b>, <i>12</i>, 9691.</li>
+      <li>[11] Premasiri, D.; et al. Survey on legal information extraction. <i>Knowl. Inf. Syst.</i> <b>2025</b>, <i>67</i>, 11287–11358.</li>
+      <li>[13] Naveed, H.; et al. A comprehensive overview of large language models. <i>ACM Trans. Intell. Syst. Technol.</i> <b>2025</b>, <i>16</i>, 1–72.</li>
+      <li>[16] Prompt engineering as a practical methodology for IE with modern language models.</li>
+      <li>[27] Reproducibility: explicit specification of datasets, prompts, model configuration, and evaluation procedures.</li>
+      <li>[29] OFAT principle: only one experimental factor varies while all others remain fixed.</li>
+      <li>[31] Model independence: methodology applicable across different LLM implementations.</li>
+      <li>[33] Domain adaptability: separating methodological procedures from domain-specific tasks.</li>
+      <li>[35] Transparent validation of structural correctness before quantitative evaluation.</li>
+      <li>[37] Standardized evaluation: identical datasets, Ground Truth, metrics, and aggregation.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app162311647">10.3390/app162311647</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

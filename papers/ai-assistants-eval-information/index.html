@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم مقارن لمساعدات البرمجة الذكية: دراسة حالة طولية استكشافية لإعدادات GitHub Copilot وChatGPT وCursor في التطوير الشامل — DAR</title>
+<meta name="description" content="Comparative Evaluation of AI Programming Assistants: An Exploratory Longitudinal Case Study of GitHub Copilot, ChatGPT, and Cursor Configurations in Full-Stack Development — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/ai-assistants-eval-information/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Comparative Evaluation of AI Programming Assistants: An Exploratory Longitudinal Case Study of GitHub Copilot, ChatGPT, and Cursor Configurations in Full-Stack Development</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">تقييم مقارن لمساعدات البرمجة الذكية: دراسة حالة طولية استكشافية لإعدادات GitHub Copilot وChatGPT وCursor في التطوير الشامل</h2>
+
+  <div class="paper-meta">
+    <span>👤 Goran Đambić, Anton Maurovic, Ivana Ogrizek Biškupić, Aleksander Radovan</span>
+    <span>📄 Information, 2026, Vol. 17(9), 918</span>
+    <span>🔗 <a href="https://doi.org/10.3390/info17090918">10.3390/info17090918</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يثير التبني السريع لمساعدات البرمجة الذكية أسئلة عن فوائدها الحقيقية في التطوير المهني. تقارن دراسة الحالة الطولية الاستكشافية هذه إعدادات ثلاثة مساعدات — GitHub Copilot [34] وChatGPT وCursor [38]، [39] (تركيبات أداة + نموذج + واجهة + فترة زمنية) — عبر إعادة تنفيذ تطبيق إدارة أطروحات شامل (.NET Core 8.0 REST API إضافة إلى عميل React.js، بـ 25 وظيفة) بُني يدويًا أولًا كخط أساس. ويُظهر إطار من سبعة معايير (الصحة وتعقيد الموجهات والوعي بالسياق وعدد الموجهات وعدد العيوب وخطورتها وزمن التنفيذ) أن الإعدادات الثلاثة خفضت زمن التنفيذ المسجل جوهريًا مقابل العمل اليدوي (بنسب 66% و63% و83% لـ Copilot وChatGPT وCursor؛ p &lt; 0.001). واحتل إعداد Cursor المرتبة الأولى في أربعة من خمسة معايير بوعي سياقي أعلى وعيوب أقل من Copilot؛ وبما أن الأدوات طُبقت بترتيب ثابت خلال ترقيات يناير–نوفمبر 2025 (وأبرزها انتقال Cursor من Claude Sonnet 3.5 إلى 4.5 [41])، تعكس النتائج إعدادات أداة–نموذج–واجهة–زمن لا الأدوات بمعزل [50]. وكان أداء كل المساعدات أسوأ بوضوح على واجهة API متعددة الطبقات منه على العميل؛ وتقع كل العيوب الـ 336 المسجلة في تصنيف من أربع عشرة فئة تتصدرها عناصر الشيفرة المهلوسة والتعديلات غير المكتملة متعددة الملفات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة والخلفية</h2>
+    <p>يمنح الذكاء الاصطناعي الحواسيب استدلالًا شبيهًا بالبشر — التعلم والفهم وحل المشكلات والتنبؤ [1] — وهو برنامج تصوره تورينغ عام 1950 حين سأل هل تستطيع الآلات التفكير [2]. وصعّد تعلم الآلة [3]، [4]، [5]، [6] والشبكات العصبية [7]، [8] هذا إلى التعلم العميق [9]، وجعلت بنية المحول [10] النماذج اللغوية عالية الأداء ممكنة، مقدمة معالجة اللغة الطبيعية [11]، [12]، [13]، [14] والنماذج التوليدية مسبقة التدريب [15]. وبلغ الإصدار العام لـ ChatGPT عام 2022 مئة مليون مستخدم شهريًا في شهرين [16] ونحو 700 مليون مستخدم أسبوعيًا بحلول أغسطس 2025 [17]، مع استخدامات تمتد عبر الكتابة والإرشاد والمساعدة التقنية وطلب المعلومات [18]؛ وتتسع التطبيقات الصناعية للنماذج باستمرار [19].</p>
+    <p>وعلى هذه الخلفية، نضجت المساعدة البرمجية بالنماذج: فترسم المراجعات المنهجية قدرات LLM4SE وحدودها [25]، وتسبر دراسات متانة Copilot موثوقية التوليد [26]، وتعيد مقدمات الترميز الوكيل تأطير المساعدات كفاعلين [27]، وتقنن كتب الممارسين الاستخدام من التخطيط إلى النشر [28]، وتقيّم مقارنات ترميز ChatGPT النماذج الشائعة [29]، وتمتد سلالات أنظمة الإكمال من IntelliCode [30] وPythia [31] عبر إطلاق Copilot المبني على Codex [32]، [33]، [34] إلى تقييمات جودة Copilot وCodeWhisperer وChatGPT [35]، [36]. وتوفر البرمجة الثنائية العدسة التقييمية: إذ تثبت الدراسات الكلاسيكية فعاليتها [58]، [59]، محفزة تأطير الدراسة الحالية للمساعدات كمبرمجين ثنائيين لا كمطورين مستقلين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة بالمساعدات والإنتاجية</h2>
+    <p>تذكر أبحاث إنتاجية حقبة Copilot مكاسب وتحفظات معًا: دراسات الأثر الكمية [46]، [47] وقياسات أثر Copilot المضبوطة [48] والتجارب الميدانية على العمل عالي المهارة [49] وتحليلات قابلية الاستخدام للتوقع مقابل التجربة [52] تجاور دراسات تجربة المبرمج المبكرة [45]. ويخفف دليل METR العشوائي بأن مطوري المصدر المفتوح ذوي الخبرة قيسوا أبطأ بنسبة 19% مع أدوات الذكاء (أساسًا Cursor) مع اعتقادهم أنهم أسرع [50] مباشرة ادعاءات توفير الوقت. ويوثق تأطير المسؤولية مقابل الأصل للمبرمج الثنائي الذكي [51] ودراسات حالات فشل الإكمال [43]، [44] كذلك مواضع تعطل المساعدات، وتضيف أطروحة بورتو عن الذكاء في عمليات التطوير [42] سياقًا نوعيًا مستقلًا.</p>
+    <p>وتكمل المقارنات المركزة على الجودة عدسة الإنتاجية: تقييمات جودة الشيفرة متعددة المساعدات [35] ودراسات التعقيد بين البشر والذكاء [36] وتحسينات لسان Cursor بالتعلم المعزز المتصل [38] وإصدار 2.0 [39] وإعادة تشكيل Claude Code للمؤسسات [40] وادعاءات معيار ترميز Sonnet 4.5 [41] تتتبع الهدف المتحرك الذي جمدته هذه الدراسة لكل إعداد. وتتقارب أدلة التحليل الساكن على تآكل الجودة — سرعة قصيرة الأجل بكلفة تعقيد طويلة الأجل [54] وتقييمات طرق Java [55] ومعايير دلالات شيفرة النماذج [56] — مع تصنيف العيوب الحالي على أنماط فشل عابرة للبنية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المواد والأساليب</h2>
+    <p>تعيد الدراسة تنفيذ نظام إدارة أطروحات — واجهة REST بـ .NET Core 8.0 إضافة إلى عميل React.js، بـ 25 وظيفة — طُوّر يدويًا أولًا لتأسيس خط أساس للزمن والجودة. ويعيد كل إعداد مساعد (Copilot وChatGPT وCursor، مطبقة بهذا الترتيب الثابت بين يناير ونوفمبر 2025) بناء المشروعين بينما يتطور النموذج الكامن (وأبرزه انتقال Copilot الافتراضي من GPT-4o إلى GPT-4.1 وCursor من Sonnet 3.5 إلى 4.5 [41])؛ ومن ثم تصف النتائج إعدادات أداة–نموذج–واجهة–زمن لا الأدوات ككيانات مستقلة عن الإصدار [50].</p>
+    <p>وتستخدم المقارنة سبعة معايير: صحة الشيفرة وتعقيد الموجهات والوعي بالسياق وعدد الموجهات وعدد العيوب وخطورتها وزمن التنفيذ المسجل، مع تجميع لكل وظيفة ولكل مشروع وتطبيع min–max (معكوس حيث الأقل أفضل) ودرجات مركبة ثانوية لنتائج مستوى المعيار. والتحليل الإحصائي لامعلمي بالكامل مع تصحيح Holm؛ ونُفذت كل تركيبة أداة–وظيفة مرة واحدة، فتستغل الاختبارات التباين عبر الوظائف لا التشغيلات المكررة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج</h2>
+    <p>تُظهر مقاييس مستوى الموجه أن عمل الواجهة يكلف موجهات وتعقيدًا أكثر بوضوح من عمل العميل عبر كل الإعدادات. ويبلغ متوسط الصحة على مستوى الوظيفة 1.79–2.79 على واجهة API متعددة الطبقات مقابل 3.76–4.12 على عميل React، مؤكدًا التعقيد المعماري كمنحدر الصعوبة الغالب. والتجميع على مستوى المشروع: Copilot 15:47 إجمالًا مع خفض زمن 66% وChatGPT 17:08 مع 63% وCursor 7:51 مع 83% (كلها p &lt; 0.001 مقابل اليدوي)؛ ويتصدر إعداد Cursor أربعة من خمسة معايير بوعي سياقي أعلى جوهريًا وعيوب أقل جوهريًا من Copilot [38]، [39]، [41].</p>
+    <p>ونُظمت كل العيوب الـ 336 المسجلة في تصنيف من أربع عشرة فئة. تتصدر عناصر الشيفرة المهلوسة (خصائص وأساليب واستيرادات غير موجودة) والتغييرات غير المكتملة متعددة المواضع الأعداد، تليها الشيفرة المكررة وأخطاء الأنواع واللغة وIncludes المفقودة في EF Core وانتهاكات البنية ومواضع الملفات وأعطال حالة العميل وربط الخصائص وعدم تطابق HTTP وعقد API وفجوات تسجيل حقن الاعتماديات وقضايا البيئة والأدوات — وهي ملامح متسقة مع تتبع محدود للسياق عبر الملفات والطبقات [51]، [52]، [53]. ويعزز التقابل النوعي بين الخادم والعميل النمط: ففصل الطبقات والوفاء بالأنماط يفشل أولًا حيث تكون الحزمة أعمق.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. المناقشة</h2>
+    <p>الأصول المعمارية للتصنيف واضحة: فتتركز الإخفاقات عند حدود الطبقات (انتهاكات الفصل وIncludes المفقودة وعدم تطابق العقود) وفي الإكمال التخميني (أعضاء مهلوسة) وفي التعديلات متعددة الملفات التي لا يستطيع المساعد إبقاءها معًا في السياق — وكلها متسقة مع النتائج السابقة عن حدود المساعدات [25]، [42]، [51]. ويتطلب تفسير الترتيب الرئيسي تحفظ الترتيب الثابت: فـ Cursor عمل أخيرًا مع أكبر ترقية نموذج، فتصدره لا ينفصل عن تقدم Sonnet 4.5 [41] وأي آثار تعلم متبقية؛ ووحدة المقارنة الصادقة هي الإعداد لا الأداة [50].</p>
+    <p>وتبقى المزايا ملموسة — هيكلة سريعة وبحث أقل في التوثيق وشيفرة نمطية طليقة — لكن النواقص تحدها: فالوعي بالسياق هو القيد الأول، وتتدهور أعمال .NET متعددة الطبقات أسرع، وتحتاج الشيفرة المولدة مراجعة بشرية منهجية قبل الدمج. وتتقارب أدلة التحليل الساكن المستقلة [53]، [54]، [55]، [56] وأدبيات البرمجة الثنائية [58]، [59] على الوصفة نفسها: المساعدات كمسرّعات تحت المراجعة لا كمطورين مستقلين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الاستنتاجات</h2>
+    <p>وفي بيئة التطوير الجديد أحادية المطور هذه، خفضت الإعدادات الثلاثة زمن التنفيذ المسجل بأكثر من النصف (Cursor الأسرع بـ 7:51)، وتصدر إعداد Cursor أربعة من خمسة معايير، وبرز الوعي بالسياق كقيد ملزم — أسوأ بوضوح على جانب الخادم، مع 336 عيبًا مصنفة في أربع عشرة فئة تتصدرها الهلوسة والتعديلات غير المكتملة متعددة الملفات. ولا ينبغي تعميم خفوضات الزمن هذه خارج بيئات التطوير الجديد المماثلة [50]، والمقارنة بين إعدادات أداة–نموذج–واجهة–زمن لا أدوات ثابتة [41]، وتحد ذاتية التقييم الفردي (المخففة بإعادة تقييم معماة للخطورة بتوافق كابا الموزون = 0.94) والترتيب الثابت الاستنتاجات.</p>
+    <p>وينبغي للعمل المستقبلي الاستنساخ عبر مطورين وأساليب معمارية ولغات لاختبار تعميم الوعي بالسياق؛ وإضافة تكرارات مكررة للقوة الإحصائية؛ وتوسيع المعايير؛ وإجراء مقارنات مضبوطة للإقران البشري–الذكي مقابل البرمجة الثنائية الكلاسيكية [58]، [59]. والخلاصة العملية ثابتة: المساعدات الذكية أكثر فعالية كأدوات برمجة ثنائية تتطلب مخرجاتها مراجعة بشرية منهجية قبل الدمج.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>The rapid adoption of AI programming assistants raises questions about their real benefits in professional development. This exploratory longitudinal case study compares configurations of three assistants — GitHub Copilot [34], ChatGPT, and Cursor [38], [39] (tool + model + interface + time-period combinations) — by reimplementing a full-stack thesis-management application (.NET Core 8.0 REST API plus React.js client, 25 functionalities) first built manually as a baseline. A seven-criteria framework (correctness, prompt complexity, context awareness, prompt count, bug count, bug severity, implementation time) shows all three configurations substantially cut recorded implementation time versus manual work (by 66%, 63%, and 83% for Copilot, ChatGPT, and Cursor; p &lt; 0.001). The Cursor configuration ranked best on four of five criteria with higher context awareness and fewer bugs than Copilot; because tools were applied in fixed order during January–November 2025 upgrades (most notably Cursor's Claude Sonnet 3.5 to 4.5 [41]), results reflect tool–model–interface–time configurations rather than tools in isolation [50]. All assistants performed markedly worse on the multi-layer API than the client; all 336 recorded bugs fall into a fourteen-category taxonomy led by hallucinated code elements and incomplete multi-file modifications.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction and Background</h2>
+    <p>AI gives computers human-like reasoning — learning, understanding, problem-solving, prediction [1] — a program Turing envisioned in 1950 when asking whether machines can think [2]. Machine learning [3], [4], [5], [6] and neural networks [7], [8] scaled this into deep learning [9], and the Transformer architecture [10] made high-performance LLMs possible, advancing natural-language processing [11], [12], [13], [14] and generative pre-trained models [15]. ChatGPT's public release in 2022 reached 100 million monthly users in two months [16] and roughly 700 million weekly users by August 2025 [17], with usage spanning writing, guidance, technical help, and information-seeking [18]; industrial LLM applications keep widening [19].</p>
+    <p>Against this backdrop, LLM-based software-engineering assistance matured: systematic reviews chart LLM4SE capabilities and limits [25], Copilot robustness studies probe generation reliability [26], agentic-coding introductions reframe assistants as actors [27], practitioner books codify planning-to-deployment use [28], ChatGPT coding comparisons benchmark popular models [29], and completion-system lineages run from IntelliCode [30] and Pythia [31] through Copilot's Codex launch [32], [33], [34] to quality evaluations of Copilot, CodeWhisperer, and ChatGPT [35], [36]. Pair programming provides the evaluative lens: classic studies establish its effectiveness [58], [59], motivating the present study's framing of assistants as pair programmers rather than autonomous developers.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work on Assistants and Productivity</h2>
+    <p>Copilot-era productivity research reports both gains and caveats: quantified impact studies [46], [47], controlled measurements of Copilot's effect [48], field experiments on high-skilled work [49], and expectation-versus-experience usability analyses [52] sit alongside early programmer-experience studies [45]. The randomized METR evidence that experienced open-source developers were measured 19% slower with AI tools (chiefly Cursor) while believing they were faster [50] directly tempers time-saving claims. Liability-versus-asset framing of the AI pair programmer [51] and completion-failure case studies [43], [44] further document where assistants break down, and a Porto thesis on AI in development processes [42] adds independent qualitative context.</p>
+    <p>Quality-focused comparisons complement the productivity lens: multi-assistant code-quality evaluations [35], human-versus-AI complexity studies [36], Cursor's online-RL tab improvements [38] and 2.0 release [39], Claude Code's enterprise reshaping [40], and Sonnet 4.5 coding-standard claims [41] track the moving target this study froze per configuration. Static-analysis evidence of quality erosion — short-term velocity at long-term complexity cost [54], Java-method assessments [55], and LLM code-semantics benchmarks [56] — converges with the present bug taxonomy on architecture-spanning failure modes.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Materials and Methods</h2>
+    <p>The study reimplements a thesis-management system — .NET Core 8.0 REST API plus React.js client, 25 functionalities — first developed manually to establish a time and quality baseline. Each assistant configuration (Copilot, ChatGPT, Cursor, applied in that fixed order between January and November 2025) rebuilds both projects while the model underneath evolves (notably Copilot's default GPT-4o to GPT-4.1 and Cursor's Sonnet 3.5 to 4.5 [41]); hence findings describe tool–model–interface–time configurations, not tools as version-independent entities [50].</p>
+    <p>Comparison uses seven criteria: code correctness, prompt complexity, context awareness, number of prompts, bug count, bug severity, and recorded implementation time, with per-functionality and per-project aggregation, min–max normalization (inverted where lower is better), and composite scoring kept secondary to criterion-level results. Statistical analysis is non-parametric throughout with Holm correction; every tool–functionality combination was implemented once, so tests exploit variation across functionalities rather than repeated runs.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results</h2>
+    <p>Prompt-level metrics show API work costing markedly more prompts and complexity than client work across all configurations. Functionality-level correctness averages 1.79–2.79 on the multi-layer API versus 3.76–4.12 on the React client, confirming architectural complexity as the dominant difficulty gradient. Project-level aggregation: Copilot 15:47 total with 66% time reduction, ChatGPT 17:08 with 63%, Cursor 7:51 with 83% (all p &lt; 0.001 vs. manual); the Cursor configuration leads four of five criteria with significantly higher context awareness and significantly fewer bugs than Copilot [38], [39], [41].</p>
+    <p>All 336 recorded bugs were organized into a fourteen-category taxonomy. Hallucinated code elements (nonexistent properties, methods, imports) and incomplete multi-location changes top the counts, followed by duplicated code, type and language errors, missing EF Core includes, architecture and file-placement violations, client state and props-wiring faults, HTTP and API-contract mismatches, dependency-injection registration gaps, and environment/tooling issues — a profile consistent with limited cross-file, cross-layer context tracking [51], [52], [53]. Server-side versus client-side qualitative comparison reinforces the pattern: layer separation and pattern fidelity fail first where the stack is deepest.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Discussion</h2>
+    <p>The taxonomy's architectural origins are clear: failures concentrate at layer boundaries (separation violations, missing includes, contract mismatches), in speculative completion (hallucinated members), and in multi-file edits the assistant cannot hold jointly in context — all consistent with prior findings on assistant limits [25], [42], [51]. Interpreting the headline ranking requires the fixed-order caveat: Cursor ran last with the largest model upgrade, so its lead is inseparable from Sonnet 4.5's advance [41] and any residual learning effects; the honest unit of comparison is the configuration, not the tool [50].</p>
+    <p>Advantages remain tangible — rapid scaffolding, reduced documentation search, fluent boilerplate — but shortcomings bound them: context awareness is the primary limitation, multi-layer .NET work degrades fastest, and generated code needs systematic human review before integration. Independent static-analysis evidence [53], [54], [55], [56] and the pair-programming literature [58], [59] converge on the same prescription: assistants as accelerants under review, not autonomous developers.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions</h2>
+    <p>Within this single-developer greenfield setting, all three configurations cut recorded implementation time by more than half (Cursor fastest at 7:51), Cursor's configuration led four of five criteria, and context awareness emerged as the binding constraint — markedly worse on the server side, with 336 bugs taxonomized into fourteen categories led by hallucination and incomplete multi-file edits. These time reductions should not be generalized beyond comparable greenfield settings [50], comparison is among tool–model–interface–time configurations rather than fixed tools [41], and single-rater subjectivity (mitigated by a blinded severity re-rating at weighted kappa of 0.94) plus fixed ordering bound the conclusions.</p>
+    <p>Future work should replicate across developers, architectural styles, and languages to test context-awareness generalization; add repeated iterations for statistical power; expand criteria; and run controlled human–AI pairing comparisons against classical pair programming [58], [59]. The practical takeaway stands: AI assistants are most effective as pair programming tools whose output requires systematic human review before integration.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Turing, A.M. Computing Machinery and Intelligence. <em>Mind</em> 1950, 59, 433–460.</li>
+      <li>Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A.N.; Kaiser, Ł.; Polosukhin, I. Attention Is All You Need. In Proceedings of NeurIPS 2017; Curran Associates: Newry, UK, 2017.</li>
+      <li>Hou, X.; Zhao, Y.; Liu, Y.; Yang, Z.; Wang, K.; Li, L.; Luo, X.; Lo, D.; Grundy, J.; Wang, H. Large Language Models for Software Engineering: A Systematic Literature Review. <em>ACM Trans. Softw. Eng. Methodol.</em> 2025.</li>
+      <li>Mastropaolo, A.; Pascarella, L.; Guglielmi, E.; Ciniselli, M.; Scalabrino, S.; Oliveto, R.; Bavota, G. On the Robustness of Code Generation Techniques: An Empirical Study on GitHub Copilot. In Proceedings of ICSE 2022; ACM: New York, NY, USA, 2022.</li>
+      <li>GitHub Copilot. Available online: https://github.com/features/copilot (accessed on 7 January 2026).</li>
+      <li>Yetiştren, B.; Özsoy, I.; Ayerdem, M.; Tüzün, E. Evaluating the Code Quality of AI-Assisted Code Generation Tools: An Empirical Study on GitHub Copilot, Amazon CodeWhisperer, and ChatGPT. arXiv 2024, arXiv:2404.06464.</li>
+      <li>Azeem, S.; Naveed, M.S.; Sajid, M.A.I. AI vs. Human Programmers: Complexity and Performance in Code Generation. <em>VAWKUM Trans. Comput. Sci.</em> 2025, 13, 201–216.</li>
+      <li>Jackson, J.; Kravtsov, P.; Jain, S. Improving Cursor Tab with Online RL. Cursor Blog. 12 September 2025. Available online: https://cursor.com/blog/tab-rl (accessed on 7 January 2026).</li>
+      <li>Cursor Team. Cursor 2.0. Cursor Blog. 29 October 2025. Available online: https://cursor.com/blog/2-0 (accessed on 7 January 2026).</li>
+      <li>Wheeler, K. How Claude's Sonnet 4.5 Sets a New AI Coding Standard. AI Magazine. 30 September 2025. Available online: https://aimagazine.com/news/how-claudes-sonnet-4-5-sets-a-new-ai-coding-standard (accessed on 7 January 2026).</li>
+      <li>de Lima Gomes e Boa-Nova, G. The Increasing Use of Artificial Intelligence in the Process of Software Development. Master's Thesis, Universidade do Porto, Porto, Portugal, 2025.</li>
+      <li>Sarkar, A.; Gordon, A.D.; Negreanu, C.; Poelitz, C.; Ragavan, S.S.; Zorn, B. What Is It Like to Program with Artificial Intelligence? In Proceedings of CHI EA 2022; ACM: New York, NY, USA, 2022.</li>
+      <li>Kalliamvakou, E. Research: Quantifying GitHub Copilot's Impact on Developer Productivity and Happiness. GitHub Blog. 7 September 2022.</li>
+      <li>Peng, S.; Kalliamvakou, E.; Cihon, P.; Demirer, M. The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. arXiv 2023, arXiv:2302.06590.</li>
+      <li>Becker, J.; Rush, N.; Barnes, E.; Rein, D. Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. arXiv 2025, arXiv:2507.09089.</li>
+      <li>Moradi Dakhel, A.; Majdinasab, V.; Nikanjam, A.; Khomh, F.; Desmarais, M.C.; Jiang, Z.M. GitHub Copilot AI Pair Programmer: Asset or Liability? <em>J. Syst. Softw.</em> 2023, 203, 111734.</li>
+      <li>Liu, Y.; Le-Cong, T.; Widyasari, R.; Tantithamthavorn, C.; Li, L.; Le, X.-B.D.; Lo, D. Refining ChatGPT-Generated Code: Characterizing and Mitigating Code Quality Issues. <em>ACM Trans. Softw. Eng. Methodol.</em> 2025.</li>
+      <li>He, H.; Miller, C.; Agarwal, S.; Kästner, C.; Vasilescu, B. Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects. arXiv 2025.</li>
+      <li>Williams, L.; Kessler, R.R.; Cunningham, W.; Jeffries, W. Strengthening the Case for Pair Programming. <em>IEEE Softw.</em> 2000, 17, 19–25.</li>
+      <li>Hannay, J.E.; Dybå, T.; Sjøberg, D.I.K. The Effectiveness of Pair Programming: A Meta-Analysis. <em>Inf. Softw. Technol.</em> 2009, 51, 1110–1122.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/info17090918">10.3390/info17090918</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

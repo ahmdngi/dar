@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEMAD: نظام متعدد الوكلاء معزز بالنماذج اللغوية لكشف الشذوذ في خدمات شبكة الكهرباء — DAR</title>
+<meta name="description" content="LEMAD: LLM-Empowered Multi-Agent System for Anomaly Detection in Power Grid Services — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/mas-anomaly-grid-electronics/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">LEMAD: LLM-Empowered Multi-Agent System for Anomaly Detection in Power Grid Services</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">LEMAD: نظام متعدد الوكلاء معزز بالنماذج اللغوية لكشف الشذوذ في خدمات شبكة الكهرباء</h2>
+
+  <div class="paper-meta">
+    <span>👤 Xin Ji, Le Zhang, Wenya Zhang, Fang Peng, Yifan Mao, Xingchuang Liao, Kui Zhang</span>
+    <span>📄 Electronics 2025, Vol. 14(15), 3008</span>
+    <span>🔗 <a href="https://doi.org/10.3390/electronics14303008">10.3390/electronics14303008</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>فجّر التحول السحابي-الأصيل حجم خدمات شبكة الكهرباء وتعقيدها متجاوزًا متناول أساليب التشغيل والصيانة التقليدية. يجمع LEMAD الفهم الدلالي للنماذج اللغوية مع التعاون الموزع متعدد الوكلاء في بنية هرمية: يتولى وكلاء الطبقة الدنيا تحليل السجلات ومراقبة المقاييس بينما يدمج وكيل تنسيق علوي السمات متعددة الوسائط لقرارات الشذوذ الشاملة. وبالتقييم على بيانات شركة State Grid الصينية التي تغطي ‏1289 تركيبة خدمية، يتفوق النظام على الطرق التقليدية بتحسن F1 حتى 10.3% عبر أربع منصات — منها خدمات العملاء وموارد الشبكة — متميزًا خصوصًا في كشف الشذوذ المركب وتحليل السبب الجذري.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تواجه بنى شبكة الكهرباء الحرجة المهاجرة للسحابة-الأصيلة حجم خدمات غير مسبوق، حيث تتجاوز المراقبة الفورية والدقة وقابلية التوسع العمليات اليدوية والعتبية. وتمتد أبحاث شذوذ السجلات من مسوح التعلم العميق [10]، [11] والكشف متعدد المهام الموحد للخدمات المصغرة [12]، بينما يؤسس تقييم الاستدلال السببي ممارسة AIOps [13]. وجواب LEMAD حلقة مغلقة «استشعار–تحليل–تشخيص–استجابة» يتفاعل فيها وكلاء نمطيون لا تزامنيًا عبر طوابير Kafka، مقدمًا خط أنابيب صناعي قابل للتفسير للتشغيل الذكي للشبكة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>تحدد خطوط الأساس غير الموجهة لشذوذ السجلات المجال التنافسي: PCA ينمذج السلوك الطبيعي عبر المكونات الرئيسية [49]؛ وLogCluster يجمع التسلسلات حول مراكز العناقيد [50]؛ وتعدين الثوابت (IM) يستخلص أنماطًا متسقة كثوابت منتهكة [51]؛ وDeepLog يتعلم أنماط التسلسل بالتنبؤ LSTM ‏[27]؛ وLogAnomaly يقرن مرمزًا تلقائيًا LSTM بالنمذجة التسلسلية والكمية [28]؛ وLogBERT يرمّز دلالات السجلات بـBERT ‏[43]؛ وكواشف GPT تتنبأ بمدخل السجل التالي توليديًا [44]. ويتميز LEMAD بإضافة الاستدلال الدلالي والسببي للنماذج مع التنسيق الهرمي للوكلاء فوق هذه السلسلة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية: الوكلاء الهرميون</h2>
+    <p>تتكون سيرورة العمل من أربع مراحل متتابعة: (1) وكيلا جمع بيانات الأداء ومعالجة السجلات يبثان مؤشرات مستوى الخدمة (زمن الاستجابة ومعدلات الطلبات والأخطاء) ومقاييس النظام (المعالج والذاكرة والخيوط) والسجلات المنظمة إلى مواضيع Kafka؛ (2) وكيل تحليل فوري يربط المقاييس بالسجلات مولدًا ملخصات تنبيه مقروءة بشريًا وفرضيات أولية؛ (3) وكيل كشف شذوذ يقيّم الأحداث المريبة بنماذج هجينة واستدلال سياقي، مصدرًا درجات ثقة وتوطين سبب جذري وتوصيات قابلة للتنفيذ — وصف تنبيه موجز وتحليل سبب جذري وتوصيات تشغيلية؛ (4) تقارير مولدة بالنموذج تُخزن أو تُرسل. والفارق عن تنبيهات العتبات هو التحليل الدلالي والسببي للسجلات بالنموذج اللغوي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. التجارب</h2>
+    <p>تستخدم الدراسة 1289 خدمة إنتاجية عبر أربع منصات وسيطة (خدمة العملاء وموارد الشبكة والإدارة المالية وإدارة المشاريع) مع 28.88 مليون استدعاء تضم 1674 استدعاء شاذًا؛ ويُعالج عدم التوازن بموازنة 10,000 استدعاء طبيعي مُعاين مع كل الشواذ الـ1674. وتهيكل ثمانية أنواع لموارد الفشل تحليل السبب الجذري: المعالج والذاكرة والإدخال/الإخراج والشبكة وJVM وAPI وزمن الاستجابة والاستثناءات العامة. وتمتد خطوط الأساس من PCA ‏[49] وLogCluster ‏[50] وIM ‏[51] وDeepLog ‏[27] وLogAnomaly ‏[28] وLogBERT ‏[43] والكشف التوليدي بأسلوب LogGPT ‏[44]، مُقيّمة بالدقة والاسترجاع وF1.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. النتائج والتحليل</h2>
+    <p>يتصدر LEMAD كل منصة في المقاييس الثلاثة: خدمة العملاء P ‏92.16% / R ‏85.63% / F1 ‏88.78%؛ وموارد الشبكة 89.64% / 83.27% / 86.34%؛ والإدارة المالية 88.46% / 81.03% / 84.58%؛ وإدارة المشاريع 91.03% / 84.19% / 87.48%. ويحل LogGPT التوليدي ثانيًا (F1 للعملاء 84.30% والشبكة 81.90% والمالية 77.93% والمشاريع 84.35%)، ويليه LogBERT (مثلًا 80.85% للعملاء)، بينما يتأخر DeepLog وLogAnomaly أكثر وتقبع PCA/LogCluster/IM في الأدنى. ومكاسب الاسترجاع هي الأهم تشغيليًا — مثلًا 83.27% لموارد الشبكة مقابل 70.21% (DeepLog) و65.48% (LogAnomaly) — مقللة الأعطال الفائتة. والكلفة زمن الاستجابة: 3156 م.ث مقابل 1782 (LogGPT) و856 (LogBERT) و523 (DeepLog) حتى 86 (IM)، وهي مفاضلة أداء–استجابة ملازمة لمنهجيات النماذج.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة والخاتمة</h2>
+    <p>يجيب LEMAD على ثلاثة تحديات AIOps: جسر السجلات غير المنظمة والمقاييس المنظمة عبر النمذجة السياقية؛ وتوسيع الكشف المنسق عبر الخدمات الموزعة عبر هرمية الوكلاء؛ وتقديم تشخيصات قابلة للتفسير وقابلة للتنفيذ مع توطين السبب الجذري — مثبوتة الأقوى في الأعطال المتتالية عبر الخدمات والأخطاء الغامضة دلاليًا. وسعر زمن الاستجابة يستبعد حلقات تحكم دون 3 ثوانٍ، مموضعًا النظام للتنبؤ بالأعطال بمستوى الدقائق والتشغيل الذكي وتحليل السبب الجذري. والاتجاهات المستقبلية: ضغط التقطير المعرفي للنشر الحافي، والتعلم المتصل لتطور الخدمات، والتحقق في المالية والنقل، وواجهات بشرية–آلية أغنى باللغة الطبيعية والتحليلات المرئية.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Cloud-native migration has exploded the scale and complexity of power-grid services beyond the reach of traditional operation-and-maintenance methods. LEMAD combines LLM semantic understanding with multi-agent distributed collaboration in a hierarchical architecture: lower-layer agents handle log parsing and metric monitoring while an upper coordinating agent fuses multimodal features for global anomaly decisions. Evaluated on State Grid Corporation of China data covering 1289 service combinations, the system outperforms traditional methods by up to a 10.3% F1 improvement across four platforms &mdash; customer services and grid resources among them &mdash; excelling especially in composite anomaly detection and root cause analysis.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Critical power-grid infrastructures migrating to cloud-native architectures face unprecedented service scale, where real-time monitoring, accuracy, and scalability exceed manual and threshold-based operations. Log-anomaly research spans deep-learning surveys [10], [11] and federated multi-task detection for microservices [12], while causal-inference evaluation grounds AIOps practice [13]. LEMAD&rsquo;s answer is a closed &ldquo;sense&ndash;analyze&ndash;diagnose&ndash;respond&rdquo; loop in which modular agents interact asynchronously through Kafka queues, delivering an industrial-grade, interpretable pipeline for intelligent grid O&amp;M.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Works</h2>
+    <p>Unsupervised log-anomaly baselines define the competitive field: PCA models normal behavior through principal components [49]; LogCluster groups sequences around cluster centroids [50]; invariant mining (IM) extracts consistent patterns as violated invariants [51]; DeepLog learns sequence patterns with LSTM prediction [27]; LogAnomaly couples an LSTM autoencoder with sequential and quantitative modeling [28]; LogBERT encodes log semantics with BERT [43]; and GPT-enabled detectors predict the next log entry generatively [44]. LEMAD differentiates itself by adding LLM semantic and causal reasoning plus hierarchical agent coordination on top of this lineage.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methodology: Hierarchical Agents</h2>
+    <p>Four sequential stages compose the workflow: (1) performance data-collection and log-processing agents stream service-level indicators (latency, request and error rates), system metrics (CPU, memory, threads), and structured logs into Kafka topics; (2) a real-time analysis agent correlates metrics with logs, generating human-readable alert summaries and preliminary hypotheses; (3) an anomaly-detection agent evaluates suspicious events with hybrid models and contextual reasoning, emitting confidence scores, root-cause localization, and actionable recommendations &mdash; concise alert description, root cause analysis, and operational recommendations; (4) LLM-generated reports are stored or dispatched. The LLM&rsquo;s semantic parsing and causal analysis of logs is the differentiator over threshold alerts.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Experiments</h2>
+    <p>The study uses 1289 production services across four middleware platforms (customer service, grid resources, financial management, project management) with 28.88 million invocations containing 1674 abnormal calls; imbalance is handled by balancing 10,000 sampled normal invocations against all 1674 anomalies. Eight failure-resource types structure root-cause analysis: CPU, memory, I/O, network, JVM, API, latency, and general exceptions. Baselines span PCA [49], LogCluster [50], IM [51], DeepLog [27], LogAnomaly [28], LogBERT [43], and LogGPT-style generative detection [44], scored by precision, recall, and F1.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Results and Analysis</h2>
+    <p>LEMAD leads every platform on all three metrics: customer service P 92.16% / R 85.63% / F1 88.78%; grid resources 89.64% / 83.27% / 86.34%; financial management 88.46% / 81.03% / 84.58%; project management 91.03% / 84.19% / 87.48%. Generative LogGPT ranks second (customer F1 84.30%, grid 81.90%, financial 77.93%, project 84.35%), LogBERT follows (e.g., 80.85% customer), while DeepLog and LogAnomaly trail further and PCA/LogCluster/IM sit lowest. Recall gains matter most operationally &mdash; e.g., 83.27% on grid resources versus 70.21% (DeepLog) and 65.48% (LogAnomaly) &mdash; cutting missed faults. The cost is latency: 3156 ms against 1782 ms (LogGPT), 856 ms (LogBERT), 523 ms (DeepLog), down to 86 ms (IM), a performance&ndash;responsiveness trade-off inherent to LLM approaches.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion and Conclusions</h2>
+    <p>LEMAD answers three AIOps challenges: bridging unstructured logs and structured metrics through contextual modeling; scaling coordinated detection across distributed services via agent hierarchy; and delivering interpretable, actionable diagnostics with root-cause localization &mdash; proven strongest on cross-service cascading failures and semantically ambiguous errors. The latency price rules out sub-3-second control loops, positioning the system for minutes-level fault prediction, intelligent O&amp;M, and root-cause analysis. Future directions are knowledge-distillation compression for edge deployment, online learning for service evolution, validation in finance and transportation, and richer human&ndash;AI interfaces with natural-language and visual analytics.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[10] Landauer, M.; Onder, S.; Skopik, F.; Wurzenberger, M. Deep learning for anomaly detection in log data: A survey. <em>Mach. Learn. Appl.</em> 2023, 12, 100470.</li>
+      <li>[11] Yadav, R.B.; Kumar, P.S.; Dhavale, S.V. A survey on log anomaly detection using deep learning. In Proceedings of the 2020 8th International Conference on Reliability, Infocom Technologies and Optimization (ICRITO), Noida, India, 4&ndash;5 June 2020; pp. 1215&ndash;1220.</li>
+      <li>[12] Hao, J.; Chen, P.; Chen, J.; Li, X. Multi-task federated learning-based system anomaly detection and multi-classification for microservices architecture. <em>Future Gener. Comput. Syst.</em> 2024, 159, 77&ndash;90.</li>
+      <li>[13] Arya, V.; Shanmugam, K.; Aggarwal, P.; Wang, Q.; Mohapatra, P.; Nagar, S. Evaluation of causal inference techniques for AIOps. In Proceedings of the 3rd ACM India Joint International Conference on Data Science &amp; Management of Data, 2020.</li>
+      <li>[27] Du, M.; Li, F.; Zheng, G.; Srikumar, V. Deeplog: Anomaly detection and diagnosis from system logs through deep learning. In Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, Dallas, TX, USA, 30 October&ndash;3 November 2017; pp. 1285&ndash;1298.</li>
+      <li>[28] Meng, W.; Liu, Y.; Zhu, Y.; Zhang, S.; Pei, D.; Liu, Y.; Chen, Y.; Zhang, R.; Tao, S.; Sun, P.; et al. Loganomaly: Unsupervised detection of sequential and quantitative anomalies in unstructured logs. In Proceedings of the IJCAI, Macao, China, 10&ndash;16 August 2019; Volume 19, pp. 4739&ndash;4745.</li>
+      <li>[43] Guo, H.; Yuan, S.; Wu, X. Logbert: Log anomaly detection via bert. In Proceedings of the 2021 International Joint Conference on Neural Networks (IJCNN), Shenzhen, China, 18&ndash;22 July 2021; pp. 1&ndash;8.</li>
+      <li>[44] Setu, J.H.; Hossain, M.S.; Halder, N.; Islam, A.; Amin, M.A. Optimizing Software Release Management with GPT-Enabled Log Anomaly Detection. In Proceedings of the International Conference on Pattern Recognition, Tianjin, China, 25&ndash;27 October 2024; pp. 351&ndash;365.</li>
+      <li>[49] Lou, J.G.; Fu, Q.; Yang, S.; Xu, Y.; Li, J. Mining invariants from console logs for system problem detection. In Proceedings of the 2010 USENIX Annual Technical Conference (USENIX ATC 10), Boston, MA, USA, 23&ndash;25 June 2010.</li>
+      <li>[50] Lin, Q.; Zhang, H.; Lou, J.G.; Zhang, Y.; Chen, X. Log clustering based problem identification for online service systems. In Proceedings of the 38th International Conference on Software Engineering Companion, Austin, TX, USA, 14&ndash;22 May 2016; pp. 102&ndash;111.</li>
+      <li>[51] Xu, W.; Huang, L.; Fox, A.; Patterson, D.; Jordan, M.I. Detecting large-scale system problems by mining console logs. In Proceedings of the ACM SIGOPS 22nd Symposium on Operating Systems Principles, Big Sky, MT, USA, 11&ndash;14 October 2009; pp. 117&ndash;132.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/electronics14303008">10.3390/electronics14303008</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

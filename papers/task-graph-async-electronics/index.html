@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نحو تعاون قابل للتوسع متعدد الوكلاء قائم على النماذج اللغوية: منهج مخطط مهام ديناميكي بتنفيذ متواز غير متزامن — DAR</title>
+<meta name="description" content="Toward Scalable LLM-Based Multi-Agent Collaboration: A Dynamic Task Graph Approach with Asynchronous Parallel Execution — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/task-graph-async-electronics/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Toward Scalable LLM-Based Multi-Agent Collaboration: A Dynamic Task Graph Approach with Asynchronous Parallel Execution</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">نحو تعاون قابل للتوسع متعدد الوكلاء قائم على النماذج اللغوية: منهج مخطط مهام ديناميكي بتنفيذ متواز غير متزامن</h2>
+
+  <div class="paper-meta">
+    <span>👤 Junwei Yu, Yepeng Ding, Jiani Dai, Junjun Zheng, Jingchi Wu, Hiroyuki Sato</span>
+    <span>📄 Electronics, 2026, Vol. 15(11), 2475</span>
+    <span>🔗 <a href="https://doi.org/10.3390/electronics15112475">10.3390/electronics15112475</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تعد الأنظمة متعددة الوكلاء القائمة على النماذج اللغوية بحل المشكلات المعقدة، لكنها تفتقر لآليات منهجية لكلفة التنسيق وتنازع الموارد على نطاق واسع: إذ تستخدم الأطر القائمة تنفيذًا تسلسليًا أو مترابطًا بتراخٍ يهدر عتاد التوازي الحديث [6]–[9]، [11]. يعيد DynTaskMAS تأطير التنسيق كمخطط مهام ديناميكي يُنمذج باستمرار أثناء التشغيل، ممكنًا تنفيذًا متوازيًا انتهازيًا مع صحة منطقية. وتحقق أربعة مكونات متآزرة — وحدة تفكيك أثناء التشغيل، ومحرك جدولة يرسل المهام الجاهزة للوكلاء الأحرار، ومدير سياق واع دلاليًا، ومدير سيرورات متكيف — تخفيضات 21.3–33.0% في زمن التنفيذ مقابل خطوط الأساس التسلسلية بمكاسب أكبر عند التعقيد الأعلى [22]، [34]، [35].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تدعم قدرات النماذج التأسيسية — التعلم ببضعة أمثلة [1] وبنى الانتباه [2] وضبط التعليمات بالتغذية البشرية [3] — الوكلاء اللغويين، لكن مسوح التعاون متعدد الوكلاء تُظهر أن التنسيق لا القدرة الخام هو عنق الزجاجة [9]، [10]، [23]. وتقدم أطر مثل AgentScope [6] وCAMEL [8] وChatDev [11] ووكلاء تدقيق SEMA [12] والأنظمة اللامركزية الواعية بالثقة [19] أنماطًا لكنها تبقي خطوطًا ثابتة غالبًا.</p>
+    <p>ومساهمات الورقة: (1) صياغة مخطط مهام ديناميكي أثناء التشغيل لتنسيق الأنظمة متعددة الوكلاء؛ (2) محرك تنفيذ متواز غير متزامن يجدول الرؤوس الجاهزة؛ (3) مدير سياق واع دلاليًا يوزع السياق الملائم فقط؛ (4) تجارب مفصلة تُظهر مكاسب 21.3–33.0% مقابل خطوط الأساس التسلسلية، ممتدة للدراسة الأولية في ICAPS [24].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>يمتد التخطيط والاستدلال بالنماذج اللغوية من المخططين الصفريين [15] ومعايير الوكلاء المجسدين [16] ومداولة شجرة الأفكار [17] وتشابكات ReAct بين الاستدلال والفعل [18] واستجلاب سلسلة الأفكار [20] والتعزيز اللفظي عبر Reflexion [25]. وترسم مسوح الوكلاء المتعددين [9]، [10] والحوسبة التعاونية للوكلاء [38] وشبكات الوكلاء القابلة للتحسين كرسوم [29]، [30] مشهد التعاون إلى جانب وكلاء فهم الشبكات [13] وتهيئة البروتوكولات اللامركزية [14].</p>
+    <p>وتسهم الجدولة بأسس كلاسيكية — مسوح التسلسل والجدولة [31] ومعايير جدولة مخططات المهام [32] والجدولة غير المتجانسة على غرار HEFT [33] — بينما تشكل أنظمة الذاكرة والخدمة (رؤية MemGPT كنظام تشغيل [21] وPagedAttention [22] والخدمة الموزعة Orca [34] وTensorRT-LLM [35]) والمترجمات التصريحية مثل DSPy [5] طبقة الخدمة التي يستغلها DynTaskMAS. وتضع المقارنة النوعية DynTaskMAS مقابل MetaGPT [26] وAutoGen [27] وAgentVerse [28].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. التمهيدات</h2>
+    <p>تصوغ الورقة التنسيق الديناميكي للمهام كأمثلية رسوم أثناء التشغيل: الرؤوس مهام فرعية بتبعيات متطورة، والحواف ترمز الأسبقية، ومجموعة الجاهزية للمجدول — المهام التي اكتملت سابقاتها — تُرسل للوكلاء الأحرار. ويمدد هذا نظرية التسلسل الحتمية الكلاسيكية [31] وجدولة مخططات المهام [32]، [33] إلى الرسوم العشوائية المولدة لغويًا.</p>
+    <p>ويقرن نموذج التنفيذ متعدد الوكلاء هذا المخطط بمجمع وكلاء وخلفية خدمة بدفعات مستمرة [22]، [34]، [35] وسياق معزز بالاسترجاع [36]، لتترجم مكاسب الجدولة إلى إشغال مشبع لوحدة المعالجة الرسومية لا انتظار خامل.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. إطار DynTaskMAS</h2>
+    <p>ينمذج مولد مخطط المهام الديناميكي التبعيات باستمرار أثناء التشغيل بدل تثبيت الخطوط عند التصميم. ويرسل محرك التنفيذ المتوازي غير المتزامن الرؤوس الجاهزة للوكلاء المتاحين بموازنة حمل، بينما يمرر نظام إدارة السياق الواعي دلاليًا تحديث السياق فقط فوق عتبة ملاءمة (0.30) ويسترجع العقد فوق 0.55 — متجنبًا إعادة ابتلاع السجل الكامل. ويضبط مدير سيرورات العمل المتكيف أولويات الجدولة وتخصيص الموارد عبر الإنترنت، برؤوس تأمل محدودة (3 تكرارات قصوى، ومكسب أدنى 0.02، وجودة إيقاف مبكر 0.85 [21]، [25]).</p>
+    <p>ويستخدم التنفيذ تكميم INT8 والدفعات المستمرة (عرض دفعة 32، و2048 رمزًا للاستدعاء) على خلفية الخدمة [22]، [35]، مقيمًا بعائلة نماذج Llama 3 [40] ومراعيًا تكاليف الكربون التدريبية [41].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. التجارب</h2>
+    <p>عبر ثلاثة مستويات تعقيد، يخفض DynTaskMAS زمن التنفيذ من 4.7 إلى 3.7 ثانية (21.3%) في المهام البسيطة (5–10 مهام فرعية)، ومن 9.8 إلى 7.1 ثانية (27.6%) في المتوسطة (20–30)، ومن 18.5 إلى 12.4 ثانية (33.0%) في المعقدة (50+ مهمة فرعية) — بمكاسب تكبر مع التعقيد لأن المولد يوازي بكفاءة أكبر وتُستهلك كلفة الجدولة [32]، [33]. ويبلغ إشغال وحدة المعالجة 88 ± 3% للإطار الكامل.</p>
+    <p>وتؤكد دراسة حالة تخطيط سفر بسبعة وكلاء (تحليل التفضيلات، الوجهة، النقل، الإقامة، المعالم، الطعام، التجميع) تسريعات واقعية، ويكمم الاستئصال على الحمل المتوسط كل مكون: تعطيل مولد المخطط يكلف +32% زمنًا (إشغال 71%)، ومحرك التنفيذ +21% (74%)، وإدارة السياق +14% (80%)، وتجميد مدير السيرورات يُدهور الأداء أيضًا — مثبتًا ضرورة الوحدات الأربع للمكسب الرئيسي 27.6% [29].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة</h2>
+    <p>تظهر ثلاث خلاصات عملية: عامل مخطط المهام ككائن تشغيلي إذ تكبر المكاسب مع التعقيد، تماشيًا مع شبكات الوكلاء المحسنة كرسوم [29]، [30]؛ وافصل الجدولة عن نشر السياق لأن إعادة ابتلاع السجل الكامل تحد الإشغال؛ وصمم التزامن التنسيقي مع طبقة الخدمة معًا إذ تستغل مجموعات الجاهزية الكبيرة بما يكفي لإشباع الوحدات الدفعات المستمرة [22]، [35]. ويحلل تحليل الكلفة زمن الحائط إلى مكونات الجدولة والاستدلال ونقل السياق.</p>
+    <p>وتشمل القيود ارتباط الخلفية (النتائج مقيدة بمكدس الخدمة المختبر) وكلف عدد الوكلاء في الجدولة وموازنة الحمل عند التوازي العالي — وهي حدود صادقة للمكاسب المبلغ عنها 21.3–33.0% [34]، [35].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الخاتمة</h2>
+    <p>يعالج DynTaskMAS — توليد مخطط المهام الديناميكي مع التنفيذ المتوازي غير المتزامن وإدارة السياق الواعية دلاليًا والتحكم المتكيف في السيرورات — اختناقات التنسيق في الأنظمة اللغوية متعددة الوكلاء بتنسيق ذكي للموارد [6]–[11]، محققًا إشغالًا أمثل بتقليل التكرار وتعظيم التوازي. ويمتد الإصدار المجلّي لدراسة ICAPS [24] بصياغة مسألة رسمية وأعمال ذات صلة أوسع ومعالجة رياضية منقحة واستئصال لكل مكون.</p>
+    <p>وتشير الأعمال المستقبلية إلى دمج DynTaskMAS مع مترجمات الخطوط التصريحية مثل DSPy [5] لتحديد خطوط الوكلاء الكبيرة وترجمتها وتنفيذها بطريقة مبدئية.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>LLM-based multi-agent systems promise complex problem solving, but lack systematic mechanisms for coordination overhead and resource contention at scale: existing frameworks use sequential or loosely coupled execution that wastes modern parallel hardware [6]–[9], [11]. DynTaskMAS reframes orchestration as a dynamic task graph modeled continuously at runtime, enabling opportunistic parallel execution with logical correctness. Four synergistic components — a runtime decomposition module, a scheduling engine dispatching ready tasks to free agents, a semantic-aware context manager, and an adaptive workflow manager — deliver 21.3–33.0% execution-time reductions over sequential baselines with larger gains at higher complexity [22], [34], [35].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Foundation-model capabilities — few-shot learning [1], attention architectures [2], and instruction tuning with human feedback [3] — underpin LLM agents, yet multi-agent collaboration surveys show orchestration, not raw capability, as the bottleneck [9], [10], [23]. Frameworks such as AgentScope [6], CAMEL [8], ChatDev [11], SEMA auditing agents [12], and decentralized trust-aware systems [19] advance patterns but keep largely static pipelines.</p>
+    <p>The paper’s contributions are: (1) a runtime dynamic-task-graph formulation of MAS orchestration; (2) an asynchronous parallel execution engine scheduling ready vertices; (3) a semantic-aware context manager distributing only relevant context; and (4) detailed experiments showing 21.3–33.0% gains over sequential baselines, extending the ICAPS preliminary study [24].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Planning and reasoning with LLMs spans zero-shot planners [15], embodied-agent benchmarks [16], tree-of-thoughts deliberation [17], ReAct reasoning-acting interleaves [18], chain-of-thought elicitation [20], and verbal reinforcement via Reflexion [25]. LLM multi-agent surveys [9], [10], collaborative-agent computation [38], and graph-optimizable agent networks [29], [30] chart the collaboration landscape alongside network-comprehension agents [13] and decentralized protocol configuration [14].</p>
+    <p>Task scheduling contributes classical foundations — sequencing and scheduling surveys [31], task-graph scheduling benchmarks [32], and HEFT-style heterogeneous scheduling [33] — while memory and serving systems (MemGPT operating-system view [21], PagedAttention [22], Orca distributed serving [34], TensorRT-LLM [35]) and declarative compilers such as DSPy [5] shape the serving layer DynTaskMAS exploits. Qualitative comparison positions DynTaskMAS against MetaGPT [26], AutoGen [27], and AgentVerse [28].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Preliminaries</h2>
+    <p>The paper formalizes dynamic task orchestration as runtime graph optimization: vertices are subtasks with evolving dependencies, edges encode precedence, and the scheduler’s ready set — tasks whose predecessors completed — is dispatched to free agents. This extends classical deterministic sequencing theory [31] and task-graph scheduling [32], [33] to stochastic, LLM-generated graphs.</p>
+    <p>The multi-agent execution model pairs this graph with an agent pool, a serving backend using continuous batching [22], [34], [35], and retrieval-augmented context [36], so that scheduling gains translate into saturated GPU utilization rather than idle waiting.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. The DynTaskMAS Framework</h2>
+    <p>The Dynamic Task Graph Generator continuously models interdependencies at runtime instead of fixing pipelines at design time. The Asynchronous Parallel Execution Engine dispatches ready vertices to available agents with load balancing, while the Semantic-Aware Context Management System forwards a context update only above a relevance threshold (0.30) and retrieves nodes above 0.55 — avoiding full-history re-ingestion. The Adaptive Workflow Manager tunes scheduling priorities and resource allocation online, with reflection vertices bounded (max 3 iterations, 0.02 minimum gain, 0.85 early-stop quality [21], [25]).</p>
+    <p>Implementation uses INT8 quantization and continuous batching (batch width 32, 2048 tokens per call) on the serving backend [22], [35], evaluated with the Llama 3 model family [40] and mindful of training carbon costs [41].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Experiments</h2>
+    <p>Across three complexity levels, DynTaskMAS cuts execution time from 4.7s to 3.7s (21.3%) on simple tasks (5–10 subtasks), 9.8s to 7.1s (27.6%) on medium tasks (20–30 subtasks), and 18.5s to 12.4s (33.0%) on complex tasks (50+ subtasks) — gains growing with complexity because the generator parallelizes more effectively and scheduling overhead amortizes [32], [33]. GPU utilization reaches 88 plus-or-minus 3% for the full framework.</p>
+    <p>A seven-agent travel-planning case study (preference analysis, destination, transport, accommodation, attractions, dining, synthesis) confirms real-world speedups, and ablation on the medium workload quantifies each component: disabling the graph generator costs +32% time (71% utilization), the execution engine +21% (74%), context management +14% (80%), and freezing the workflow manager also degrades performance — proving all four modules necessary for the 27.6% headline gain [29].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion</h2>
+    <p>Three practical takeaways emerge: treat the task graph as a runtime object since gains grow with complexity, consistent with graph-optimized agent networks [29], [30]; separate scheduling from context propagation because full-history re-ingestion caps utilization; and co-design orchestration concurrency with the serving layer, since ready sets large enough to saturate GPUs exploit continuous batching [22], [35]. Cost analysis further decomposes wall-clock time into scheduling, inference, and context-transfer components.</p>
+    <p>Limitations include backend coupling (results tied to the tested serving stack) and agent-count overheads in scheduling and load balancing at high parallelism — honest bounds on the reported 21.3–33.0% improvements [34], [35].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>DynTaskMAS — dynamic task-graph generation plus asynchronous parallel execution, semantic-aware context management, and adaptive workflow control — addresses orchestration bottlenecks in LLM multi-agent systems with intelligent resource orchestration [6]–[11], achieving optimal utilization by minimizing redundancy and maximizing parallelism. The journal version extends the ICAPS study [24] with a formal problem statement, broader related work, refined mathematics, and component-wise ablation.</p>
+    <p>Future work points toward combining DynTaskMAS with declarative pipeline compilers such as DSPy [5] to specify, compile, and execute large agent ensembles in a principled way.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.<br><span dir="rtl" lang="ar">قائمة المراجع مختصرة للأعمال المقتبسة في هذا العارض؛ الأرقام مطابقة للورقة الأصلية. انظر المنشور الأصلي للقائمة الكاملة.</span></p>
+    <ol dir="ltr">
+      <li value="1">Brown, T.B.; Mann, B.; Ryder, N.; Subbiah, M.; et al. Language models are few-shot learners. <em>Adv. Neural Inf. Process. Syst.</em> 2020, <em>33</em>, 1877–1901.</li>
+      <li value="2">Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; et al. Attention is all you need. <em>Adv. Neural Inf. Process. Syst.</em> 2017, <em>30</em>, 6000–6010.</li>
+      <li value="3">Ouyang, L.; Wu, J.; Jiang, X.; Almeida, D.; et al. Training language models to follow instructions with human feedback. <em>Adv. Neural Inf. Process. Syst.</em> 2022, <em>35</em>, 27730–27744.</li>
+      <li value="5">Khattab, O.; Singhvi, A.; Maheshwari, P.; Zhang, Z.; et al. DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines. arXiv 2023, arXiv:2310.03714.</li>
+      <li value="6">Gao, D.; Li, Z.; Pan, X.; Kuang, W.; et al. AgentScope: A Flexible yet Robust Multi-Agent Platform. arXiv 2024, arXiv:2402.14034.</li>
+      <li value="8">Li, G.; Hammoud, H.; Itani, H.; Khizbullin, D.; Ghanem, B. CAMEL: Communicative agents for “mind” exploration of large language model society. <em>Adv. Neural Inf. Process. Syst.</em> 2023, <em>36</em>, 51991–52008.</li>
+      <li value="9">Wang, L.; Ma, C.; Feng, X.; Zhang, Z.; et al. A survey on large language model based autonomous agents. <em>Front. Comput. Sci.</em> 2024, <em>18</em>, 186345.</li>
+      <li value="11">Qian, C.; Liu, W.; Liu, H.; Chen, N.; et al. ChatDev: Communicative agents for software development. In Proceedings of ACL 2024, Bangkok, Thailand, 11–16 August 2024.</li>
+      <li value="18">Yao, S.; Zhao, J.; Yu, D.; Du, N.; et al. ReAct: Synergizing reasoning and acting in language models. In Proceedings of ICLR, Kigali, Rwanda, 2023.</li>
+      <li value="20">Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; et al. Chain-of-thought prompting elicits reasoning in large language models. <em>Adv. Neural Inf. Process. Syst.</em> 2022, <em>35</em>, 24824–24837.</li>
+      <li value="22">Kwon, W.; Li, Z.; Zhuang, S.; Sheng, Y.; et al. Efficient memory management for large language model serving with PagedAttention. In Proceedings of the 29th SOSP, 2023.</li>
+      <li value="24">Yu, J.; Ding, Y.; Sato, H. DynTaskMAS: A dynamic task graph-driven framework for asynchronous and parallel LLM-based multi-agent systems. In Proceedings of ICAPS 2025, Melbourne, Australia, 9–14 November 2025.</li>
+      <li value="27">Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; et al. AutoGen: Enabling next-gen LLM applications via multi-agent conversations. In Proceedings of COLM, Philadelphia, PA, USA, 2025.</li>
+      <li value="35">NVIDIA Corporation. TensorRT-LLM: NVIDIA TensorRT for Large Language Models. 2024. Available online: https://github.com/NVIDIA/TensorRT-LLM (accessed on 10 September 2025).</li>
+      <li value="36">Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>Adv. Neural Inf. Process. Syst.</em> 2020, <em>33</em>, 1709–1719.</li>
+      <li value="40">Dubey, A.; Jauhri, A.; Pandey, A.; Kadian, A.; et al. The Llama 3 Herd of Models. arXiv 2024, arXiv:2407.21783.</li>
+</ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/electronics15112475">10.3390/electronics15112475</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

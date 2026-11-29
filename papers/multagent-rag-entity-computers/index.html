@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إطار الاسترجاع المعزز متعدد الوكلاء لحل الكيانات: تجاوز نهج النموذج الواحد بتنسيق الوكلاء المتخصصين — DAR</title>
+<meta name="description" content="Multi-Agent RAG Framework for Entity Resolution: Advancing Beyond Single-LLM Approaches with Specialized Agent Coordination — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/multagent-rag-entity-computers/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Multi-Agent RAG Framework for Entity Resolution: Advancing Beyond Single-LLM Approaches with Specialized Agent Coordination</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">إطار الاسترجاع المعزز متعدد الوكلاء لحل الكيانات: تجاوز نهج النموذج الواحد بتنسيق الوكلاء المتخصصين</h2>
+
+  <div class="paper-meta">
+    <span>👤 Aatif Muhammad Althaf, Muzakkiruddin Ahmed Mohammed, Mariofanna Milanova, John Talburt, Mert Can Cakmak</span>
+    <span>📄 Computers, 2025, Vol. 14(12), 525</span>
+    <span>🔗 <a href="https://doi.org/10.3390/computers14120525">10.3390/computers14120525</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>ما يزال حل الكيانات في مجموعات البيانات الواقعية تحديًا مستمرًا، خاصة في تحديد الأسر وكشف أنماط السكن المشترك في البيانات المزعجة الناقصة [1]، [2]. وبينما تُظهر النماذج اللغوية وعدًا [5]، [6]، تعاني النهج الأحادية محدودية قابلية التوسع والقابلية للتفسير [7]، [8]. تقدم هذه الدراسة إطار التوليد المعزز بالاسترجاع (RAG) متعدد الوكلاء [11] الذي يفكك حل كيانات الأسر إلى وكلاء منسقين متخصصي المهام منفذين بـ LangGraph. وتجمع أربعة وكلاء — المطابقة المباشرة والربط المتعدي وتجميع الأسر وكشف الحركة السكنية — بين المعالجة المسبقة القائمة على القواعد والاستدلال الموجه بالنماذج. وعلى مقاطع S12PX التركيبية من 200–300 سجل، يبلغ النظام دقة 94.3% في مطابقة تنوع الأسماء مع خفض 61% في استدعاءات API مقابل خطوط الأساس أحادية النموذج، مع إبقاء عمليات القرار شفافة وقابلة للتتبع.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يُعد حل الكيانات (ER) — تحديد السجلات التي تشير إلى الكيانات الواقعية نفسها عبر مصادر متغايرة مزعجة ناقصة — أساسيًا لعمليات التعداد وتحليلات الرعاية الصحية وتكامل البيانات الإدارية وبناء الرسوم المعرفية [1]، [2]. وتُنتج الإخفاقات هويات مكررة وإحصاءات متحيزة وقرارات معاقة، مؤكدة دور حل الكيانات في إدارة البيانات الجديرة بالثقة [3]، [4]. وتتعامل القواعد التقليدية الحتمية أو الاحتمالية باستخدام تشابه السلاسل والترميزات الصوتية أو إرشادات التجميع في البيئات المنظمة لكنها تتعثر أمام النصوص غير المنظمة والاختصارات والأخطاء المطبعية والحقول المفقودة والغموض الدلالي على نطاق واسع.</p>
+    <p>وتجلب النماذج اللغوية الفهم الدلالي وتفسير النصوص الغامضة والاستدلال الشبيه بالبشر إلى حل الكيانات [5]، [6]، ممكنة المطابقة السياقية واستنتاج العلاقات المفقودة بإشارات بنيوية محدودة [7]، [8]. لكن بنى النموذج الواحد تصطدم بجدران قابلية التوسع والقابلية للتفسير والموثوقية: فنموذج واحد يصارع مهام استدلال متخصصة عديدة يهلوس ويخفي عمليته ويقاوم إعادة الإنتاج. وتبشر البنى متعددة الوكلاء [9]، [10] المندمجة مع تأسيس RAG [11]، [12]، [13]، [14] بمخرج — وإطار هذه الورقة هو ذلك الدمج ملموسًا لسجلات الأسر والإدارة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. مراجعة الأدبيات</h2>
+    <p>تمتد أسس حل الكيانات من قانون مطابقة البيانات لكريستن [1] عبر مسوح كشف التكرار [2] وحل كيانات الشبكات الاجتماعية [3] وتقنيات الحجب والترشيح للتوسع [4]، مع الحل التزايدي متعدد المصادر لإكمال الرسوم المعرفية [16] والأطر العصبية والمتينة الحديثة (KAER [18] وCrossER [22] ونهج نطاق البحيرات [23]). ويدفع حل الكيانات بالنقل والتعلم النشط [19] ونماذج الانتباه البياني الدلالية [20] وأنظمة دمج السياق [21] الدقة على البيانات الفوضوية.</p>
+    <p>ويضيف المنعطف اللغوي المطابقة قليلة الأمثلة (LLM-ER [7] وحل الكيانات السياقي [8]) وربط السجلات متعدد النماذج مع اكتشاف السكن المشترك [24]، [25] وحل الإشارات الناشئة الديناميكي لـ RAG [26] والربط ذاتي الانحدار مع التصحيح التمييزي [27] وإعادة تأطير التعرف الاسمي التوليدي [28]، [29] ومواءمة الكيانات كتوليد [30]. ويمهد RAG متعدد الوكلاء للأسئلة المعقدة [13] وحل الاستعلامات التوليدي بالممثل–الناقد [12] لطبقة التنسيق؛ وتوفر دراسات تعاون الوكلاء [9]، [14] ونمذجة سلوك الوكلاء التوليديين [10] نظرية العمل الجماعي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. بنية النظام والإطار</h2>
+    <p>يتدفق خط الأنابيب عبر الاستيعاب والتنظيف والتنسيق والاسترجاع والاستدلال والمخرجات. ويقرن الاستيعاب والتنظيف المعالجة المسبقة القائمة على القواعد (التطبيع الصوتي وتوحيد العناوين ورفض تعارض تاريخ الميلاد/الضمان) مع تنظيف البيانات الموجه بالنماذج؛ وتعرض طبقة واجهة Streamlit سير العمل بينما تعمل طبقة التنسيق على LangGraph بحالة مشتركة وإدارة ذاكرة ومراسلة شفافة بين الوكلاء. وتجمع مكونات RAG بين إدارة التضمين والمخزن المتجهي (تضمينات OpenAI ومحولات الجمل عبر Qdrant/FAISS) والتقطيع مع الاسترجاع متعدد الاستعلامات وطبقة نماذج تمتد عبر OpenAI وMistral وGemini وLlama 3.2 وDeepSeek [11]، [13].</p>
+    <p>وتقسم أربعة وكلاء الاستدلال: فيحل المطابق المباشر التكافؤات الحتمية؛ ويستنتج المطابق غير المباشر الروابط المتعدية؛ ويجمع مطابق الأسر المجموعات المشاركة في السكن وفق قواعد السمات المشتركة والمدة؛ ويرصد كاشف الحركة الانتقالات السكنية. وتخفف الموجهات المتخصصة بالمهام ذات مخططات المخرجات المنظمة الهلوسات بفرض قواعد التسامح الصوتي وتوحيد العناوين ورفض التعارض في كل قرار، وتوثق أمثلة المخرجات وملخص بنية الموجهات عقد كل وكيل. وتغذي الخدمات والواجهات الخارجية خط الأنابيب بينما تدمج طبقة المخرجات آثار الاستدلال في سجل قرار قابل للتفسير، مع إعدادات سحابية ومحلية تغطي بيانات التعداد الحساسة للخصوصية [15]، [24]، [25].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. نهج التنفيذ</h2>
+    <p>المسوغ النظري هو المساءلة النمطية: فتفكيك حل الكيانات إلى نطاقات وكيلة ضيقة (التكافؤ والاستنتاج والتجميع والانتقال) يتيح فحص كل خطوة والتحقق منها وإعادة إنتاجها، مواجهًا مباشرة غموض النموذج الواحد ولاعتميته [9]، [10]. وتُضبط حزمة التطوير (Streamlit وLangGraph وQdrant/FAISS وOpenAI إضافة إلى محولات الجمل من Hugging Face) وخط التشغيل — الاستيعاب والتضمين والفهرسة المتجهية والاستدلال الوكيل المعزز بالاسترجاع والدمج — لقابلية إعادة الإنتاج بإعدادات معايير ثابتة وآثار تنفيذ مسجلة.</p>
+    <p>ويدعم التكامل والنشر هدفين سحابيًا ومحليًا ليتمكن أمناء التعداد والإدارة من إبقاء السجلات الحساسة محليًا [15]. ويجعل التنظيف الهجين بالقواعد والنماذج وبوابات التعارض الحتمية والتنسيق بالحالة المشتركة النظام قابلًا للتوسيع: فالوكلاء أو النماذج أو مخططات الحجب الجديدة [4] تنضم إلى سير LangGraph دون إعادة كتابة خط الأنابيب.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. منهجية التجارب</h2>
+    <p>تسعى التجارب إلى ثلاثة أهداف: دقة حل الأسر والسكن المشترك، والمساهمة الحدية لتعزيز الاسترجاع واستدلال RAG، وقابلية التوسع وزمن التشغيل عبر أحجام مجموعات البيانات. وتحاكي مقاطع S12PX التركيبية من 200–300 سجل ضجيجًا واقعيًا — تنوع الأسماء والاختصارات وتناقضات العناوين وتواريخ الحركة المفقودة وفسادًا على طراز OCR — مع خطوط أساس تمتد عبر القواعد الحتمية والنموذج الواحد (GPT-4 [6]) والمطابقة الهجينة والاسترجاع بتشابه المتجهات. وتغطي المقاييس الدقة والإحكام والاستدعاء وF1 واستخدام الرموز وعدد استدعاءات API وزمن التشغيل، بتصميم تقييم يعزل آثار مستوى الوكيل ومستوى النظام.</p>
+    <p>وينفذ التشغيل خط الأنابيب الكامل لكل مقطع — استيعاب Streamlit وتضمين OpenAI/محولات الجمل واسترجاع Qdrant/FAISS والاستدلال رباعي الوكلاء ودمج المخرجات مع الآثار — بمعايير ثابتة للمقارنة. وتسجل مصنوعات قابلية إعادة الإنتاج الإعدادات والموجهات والآثار بحيث يمكن إعادة تتبع كل قرار ربط من البداية إلى النهاية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. النتائج والمناقشة</h2>
+    <p>إجمالًا، يبلغ إطار RAG متعدد الوكلاء دقة 93.9% مع F1 بمقدار 93.4%، متفوقًا على خطوط الأساس القاعدية وأحادية النموذج والهجينة وتشابه المتجهات، مع خفض استخدام الرموز وزمن التشغيل والكلفة بأكثر من النصف [6]، [11]. ويُظهر تحليل مستوى الوكيل دقة 94.3% في مطابقة تنوع الأسماء وخفض 61% في استدعاءات API من التخصص المنسق: فالنطاق الضيق لكل وكيل — التكافؤ والاستنتاج والتجميع والانتقال — يتيح له التفوق حيث يهدر التوجيه الأحادي السياق. وتسهم التأسيس الاسترجاعي مباشرة في الملامح المتوازنة للإحكام–الاستدعاء.</p>
+    <p>ويؤكد تحليل الكفاءة عائد التفكيك — استدعاءات غير منسقة أقل وسياق أرخص لكل قرار — بينما يحدد تحليل الأخطاء الإخفاقات المتبقية في تواريخ الحركة المفقودة والاختصارات المتناقضة والألقاب المشتركة دون عناوين وضجيج الإدخال. ويجد تقييم القابلية للتفسير أن آثار الحالة المشتركة في LangGraph تجعل كل ربط قابلًا للتفسير: فكل خطوة استدلال تحمل دليلها، وهي خاصية لا توفرها خطوط النموذج الواحد [7]، [8] بدقة مماثلة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الاستنتاجات</h2>
+    <p>تقدم هذه الدراسة حل الكيانات عبر بنية RAG نمطية مؤسسة استرجاعيًا ومنسقة بشفافية: فالتخصص المنسق يرفع الدقة (93.9%) والكفاءة (خفض الكلفة >50%) دون التضحية بالقابلية للتفسير، ويوفر التحول من معالجة النموذج الأحادي إلى العمل الجماعي القائم على الأدلة نمطًا تأسيسيًا لذكاء البيانات المنظمة [9]، [10]، [11]، [15]. والحدود معلنة: إذ اختُبرت قابلية التوسع على مجموعات من ~300 سجل تحت قيود السياق والواجهات الحالية، ويعني الضجيج المضبوط في S12PX أن الأداء التشغيلي قد يختلف تحت فساد أثقل أو تنوع غير موثق — ويبقى التحقق على نطاق الإنتاج بملايين السجلات عملًا مستقبليًا.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Entity resolution in real-world datasets remains persistently challenging, especially for identifying households and detecting co-residence patterns in noisy, incomplete data [1], [2]. While LLMs show promise [5], [6], monolithic approaches suffer limited scalability and interpretability [7], [8]. This study introduces a multi-agent Retrieval-Augmented Generation (RAG) framework [11] that decomposes household entity resolution into coordinated, task-specialized agents implemented with LangGraph. Four agents — direct matching, transitive linkage, household clustering, and residential movement detection — combine rule-based preprocessing with LLM-guided reasoning. On synthetic S12PX segments of 200–300 records, the system reaches 94.3% accuracy on name-variation matching with a 61% reduction in API calls versus single-LLM baselines, while keeping decision processes transparent and traceable.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Entity resolution (ER) — identifying records that refer to the same real-world entities across heterogeneous, noisy, incomplete sources — is foundational to census operations, healthcare analytics, administrative data integration, and knowledge-graph construction [1], [2]. Failures produce duplicated identities, biased statistics, and impaired decisions, underscoring ER's role in trustworthy data management [3], [4]. Traditional deterministic or probabilistic rules using string similarity, phonetic encodings, or clustering heuristics cope in structured settings but falter on unstructured text, abbreviations, typos, missing fields, and semantic ambiguity at scale.</p>
+    <p>LLMs bring semantic understanding, ambiguous-text interpretation, and human-like reasoning to ER [5], [6], enabling contextual matching and missing-relationship inference with limited structural cues [7], [8]. But single-model architectures hit scalability, interpretability, and reliability walls: one model juggling many specialized reasoning tasks hallucinates, hides its process, and resists reproduction. Multi-agent architectures [9], [10] fused with RAG grounding [11], [12], [13], [14] promise a way out — this paper's framework is that fusion made concrete for household and administrative records.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Literature Review</h2>
+    <p>ER foundations run from Christen's data-matching canon [1] through duplicate-detection surveys [2], social-network ER [3], and blocking/filtering techniques for scale [4], with incremental multi-source resolution for knowledge-graph completion [16] and recent neural and robust frameworks (KAER [18], CrossER [22], lake-scale approaches [23]). Transfer- and active-learning ER [19], semantic graph-attention models [20], and context-combining systems [21] push accuracy on messy data.</p>
+    <p>The LLM turn adds few-shot matching (LLM-ER [7], contextual ER [8]), multi-LLM record linkage with co-residence discovery [24], [25], dynamic emerging-mention resolution for RAG [26], autoregressive linking with discriminative correction [27], generative NER reframing [28], [29], and entity-alignment-as-generation [30]. Multi-agent RAG for complex QA [13] and actor-critic generative query resolution [12] prefigure the coordination layer; agent collaboration studies [9], [14] and generative-agent behavior modeling [10] supply the teamwork theory.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. System Architecture and Framework</h2>
+    <p>The pipeline flows through ingestion, cleansing, orchestration, retrieval, reasoning, and output. Ingestion and cleansing pair rule-based preprocessing (phonetic normalization, address canonicalization, DOB/SSN conflict rejection) with LLM-guided data cleaning; the Streamlit user-interface layer exposes the workflow while the orchestration layer runs on LangGraph with shared state, memory management, and transparent inter-agent messaging. RAG components combine embedding and vector-store management (OpenAI and sentence-transformer embeddings over Qdrant/FAISS), chunking with multi-query retrieval, and an LLM layer spanning OpenAI, Mistral, Gemini, Llama 3.2, and DeepSeek models [11], [13].</p>
+    <p>Four agents divide the reasoning: the Direct Matcher resolves deterministic equivalences; the Indirect Matcher infers transitive links; the Household Matcher clusters co-resident groups under shared-attribute and tenure rules; and the Move Detector flags residential transitions. Task-specialized prompts with structured output schemas mitigate hallucinations by forcing phonetic-tolerance, address-normalization, and conflict-rejection rules into every decision, and example outputs plus a prompt-structure summary document each agent's contract. External services and APIs feed the pipeline while the output layer consolidates reasoning traces into an explainable decision record, with cloud and on-premise configurations covering privacy-sensitive census data [15], [24], [25].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Implementation Approach</h2>
+    <p>The theoretical rationale is modular accountability: decomposing ER into narrow agent scopes (equivalence, inference, grouping, transition) lets each step be inspected, validated, and reproduced, directly countering single-LLM opacity and non-determinism [9], [10]. The development stack (Streamlit, LangGraph, Qdrant/FAISS, OpenAI plus Hugging Face sentence transformers) and the operational pipeline — ingestion, embedding, vector indexing, retrieval-augmented agent reasoning, consolidation — are configured for reproducibility with fixed parameter settings and logged execution traces.</p>
+    <p>Integration and deployment support both cloud and on-premise targets so census and administrative custodians can keep sensitive records local [15]. Hybrid rule-plus-LLM cleaning, deterministic conflict gates, and shared-state orchestration make the system extensible: new agents, models, or blocking schemes [4] slot into the LangGraph workflow without rewriting the pipeline.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Experimental Methodology</h2>
+    <p>Experiments pursue three objectives: accuracy of household and co-residence resolution, the marginal contribution of retrieval augmentation and RAG reasoning, and scalability plus runtime across dataset sizes. S12PX synthetic segments of 200–300 records simulate realistic noise — name variations, abbreviations, address inconsistencies, missing move dates, OCR-style corruption — with baselines spanning deterministic rules, single-LLM (GPT-4 [6]), hybrid matching, and vector-similarity retrieval. Metrics cover accuracy, precision, recall, F1, token usage, API-call counts, and runtime, with an evaluation design that isolates agent-level and system-level effects.</p>
+    <p>Execution runs the full pipeline per segment — Streamlit ingestion, OpenAI/sentence-transformer embedding, Qdrant/FAISS retrieval, four-agent reasoning, output consolidation with traces — under fixed parameters for comparability. Reproducibility artifacts record configurations, prompts, and traces so each linkage decision can be re-walked end to end.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Results and Discussion</h2>
+    <p>Overall, the multi-agent RAG framework reaches 93.9% accuracy with an F1 of 93.4%, surpassing rule-based, single-LLM, hybrid, and vector-similarity baselines, while cutting token usage, runtime, and cost by more than half [6], [11]. Agent-level analysis shows 94.3% accuracy on name-variation matching and a 61% reduction in API calls from coordinated specialization: each agent's narrow scope — equivalence, inference, grouping, transition — lets it excel where monolithic prompting wastes context. Retrieval grounding contributes directly to the balanced precision–recall profile.</p>
+    <p>Efficiency analysis confirms the decomposition dividend — fewer uncoordinated calls, cheaper per-decision context — while error analysis locates residual failures in missing move dates, inconsistent abbreviations, shared surnames without addresses, and entry noise. Interpretability evaluation finds LangGraph's shared-state traces make every linkage explainable: each reasoning step carries its evidence, a property single-LLM pipelines [7], [8] cannot offer at comparable accuracy.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>This study advances entity resolution through a modular, retrieval-grounded, transparently orchestrated multi-agent RAG architecture: coordinated specialization lifts accuracy (93.9%) and efficiency (>50% cost cut) without sacrificing interpretability, and the shift from monolithic LLM processing toward evidence-driven teamwork offers a foundational pattern for structured-data AI [9], [10], [11], [15]. Limits are stated: scalability was tested on ~300-record subsets under current context and API constraints, and S12PX's controlled noise means operational performance may differ under heavier corruption or undocumented variation — production-scale validation on millions of records remains future work.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Christen, P. <em>Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and Duplicate Detection</em>; Springer: Berlin/Heidelberg, Germany, 2012.</li>
+      <li>Elmagarmid, A.K.; Ipeirotis, P.G.; Verykios, V.S. Duplicate record detection: A survey. <em>IEEE Trans. Knowl. Data Eng.</em> 2007, 19, 1–16.</li>
+      <li>Papadakis, G.; Svirsky, J.; Gal, A.; Koutrika, G. Blocking and filtering techniques for entity resolution: A survey. <em>ACM Comput. Surv.</em> 2020, 53, 1–42.</li>
+      <li>Brown, T.B.; Mann, B.; Ryder, N.; Subbiah, M.; Kaplan, J.D.; Dhariwal, P.; Neelakantan, A.; Shyam, P.; Sastry, G.; Askell, A.; et al. Language models are few-shot learners. In Proceedings of NeurIPS 2020; Curran Associates: Newry, UK, 2020.</li>
+      <li>OpenAI. GPT-4 Technical Report. arXiv 2024, arXiv:2303.08774.</li>
+      <li>Zhang, Y.; Pei, J.; Sun, Y.; Li, Y.; Lin, C.; Su, L.; Liu, Y. LLM-ER: Large language models for entity resolution. arXiv 2023, arXiv:2310.04623.</li>
+      <li>Weng, L. Large language models are zero-shot reasoners with multi-agent collaboration. arXiv 2023, arXiv:2308.00352.</li>
+      <li>Park, J.S.; O'Brien, J.C.; Cai, C.J.; Morris, M.R.; Liang, P.; Bernstein, M.S. Generative agents: Interactive simulacra of human behavior. arXiv 2023, arXiv:2304.03442.</li>
+      <li>Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.; Goyal, N.; Küttler, H.; Lewis, M.; Yih, W.-T.; Rocktäschel, T.; Riedel, S.; Kiela, D. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. In Proceedings of NeurIPS 2020; Curran Associates: Newry, UK, 2020.</li>
+      <li>Li, Z.; Wang, T.; Wang, L. Multi-agent retrieval-augmented generation for complex question answering. arXiv 2024, arXiv:2401.01823.</li>
+      <li>Talburt, J.R. <em>Entity Resolution and Information Quality</em>; Elsevier: Amsterdam, The Netherlands, 2011.</li>
+      <li>Mohammed, M.A.; Talburt, J.R.; Althaf, A.M.; Milanova, M. Multi-LLM Record Linkage: A Comparative Analysis Framework for Co-Residence Pattern Discovery. In Proceedings of ICIQ 2024; MIT: Cambridge, MA, USA, 2024.</li>
+      <li>Mohammed, M.A.; Talburt, J.R.; Mohammed, A.; Syed, K. Entity Resolution with Household Movement Discovery Using Google Generative AI. In Proceedings of ICIQ 2023; MIT: Cambridge, MA, USA, 2023.</li>
+      <li>Kim, J.; Ko, D.; Kim, G. DynamicER: Resolving Emerging Mentions to Dynamic Entities for Retrieval-Augmented Generation. arXiv 2024, arXiv:2410.11494.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/computers14120525">10.3390/computers14120525</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

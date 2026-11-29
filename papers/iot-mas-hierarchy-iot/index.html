@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معمارية هرمية متعددة الوكلاء اللغوية لتهيئة منصات إنترنت الأشياء: أنماط التصميم ودروس الإنتاج — DAR</title>
+<meta name="description" content="Hierarchical Multi-Agent LLM Architecture for IoT Platform Configuration: Design Patterns and Production Lessons — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/iot-mas-hierarchy-iot/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Hierarchical Multi-Agent LLM Architecture for IoT Platform Configuration: Design Patterns and Production Lessons</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">معمارية هرمية متعددة الوكلاء اللغوية لتهيئة منصات إنترنت الأشياء: أنماط التصميم ودروس الإنتاج</h2>
+
+  <div class="paper-meta">
+    <span>👤 Andrii Shvaika, Dmytro Shvaika, Volodymyr Artemchuk</span>
+    <span>📄 IoT, 2026, Vol. 7(4), 101</span>
+    <span>🔗 <a href="https://doi.org/10.3390/iot7040101">10.3390/iot7040101</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تنتج تهيئة منصة إنترنت الأشياء تعريفات أجهزة وعلاقات وضوابط وصول وقواعد معالجة وتنبيه ولوحات مترابطة — لكن الأدلة المنشورة على أداء المولدات التجارية بلغة طبيعية في الإنتاج شحيحة.</p>
+    <p>تُظهر خمسة أشهر من سجلات إنتاج نظام منشور — 84 وكيلًا مقيدًا بالمخططات على ثلاثة مستويات: تبعيات مفقودة مُعلنة عبر قناة ردف في 8.7% من توليدات القواعد (55% لقواعد الانتشار)؛ 1408 تهيئة مكتملة؛ ومن 1376 بمحاولة تثبيت، 768 (55.8%) بلا فشل في أي مرحلة؛ ومن 1374 بسجلات محاولات، 791 (57.6%) بلا فشل في المحاولة الأولى.</p>
+    <p>تعزو قاعدة التبعيات الأعطال المكتشفة إلى المولد في 10.2% من التهيئات المكتملة (95% CI 8.7–11.8%)؛ ويتفق تدقيق طبقي بمقيّمين على 11.5%/12.6% (κ=0.87)؛ وتتركز الأعطال في قواعد معالجة البيانات.</p>
+    <p>وسائط كل تهيئة: 1012 ثانية معالجة وكيلية تراكمية و347 ثانية من بدء الجلسة و$0.57 استدلال — أول قياس إنتاجي لكلفة التهيئة متعددة القطع واتساقها.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تولد النماذج اللغوية مخرجات مهيكلة — شيفرة [2] وبنية تحتية كشيفرة [3] وSQL [4] ولغات مخصصة [5] — لكن غالبًا قطعًا مفردة معزولة، بينما التهيئة الحقيقية (كإدارة الأساطيل: مخططات أجهزة التتبع/المركبات والعلاقات وقواعد المقاييس المشتقة والتنبيهات متعددة العتبات وأدوار المديرين واللوحات) تشكل رسم تبعيات يجب أن تحترمه قاعدة التنبيه وقاعدة التجميع والودجت معًا [6].</p>
+    <p>يواجه الوكيل المفرد لكل القطع تضخم المطالبات وتغاير المخططات وانجراف المراجع المتقاطعة؛ وأطر مثل AutoGen [7] وCrewAI [8] وMetaGPT [9] وCAMEL [10] تنسق فرقًا لكنها تُقاس على ألعاب ترميز/استدلال لا أحمال إنتاج للمخرجات المهيكلة.</p>
+    <p>ثلاثة أسئلة يجيبها النشر: كم مرة ينكسر الاتساق عبر القطع، وأي أنواع القطع تحمل أعطال التثبيت، وكم تكلف الهرمية — وتُجاب على ThingsBoard AI Solution Builder [11،12] حيث تطلق مطالبة واحدة («مواقف ذكية بتتبع الإشغال») ستة أنواع قطع JSON مقيدة بالمخططات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>تجزئة المهام متعددة الوكلاء ممسوحة جيدًا [13،14،15]: حوارات تقمص الأدوار في CAMEL [10] وأنماط المحادثة المرنة في AutoGen [7] تستخدم 2–5 وكلاء عامين؛ وخط SOP بخمسة أدوار في MetaGPT [9] وسلاسل الدردشة في ChatDev [16] تستهدف البرمجيات بوسائط مهيكلة — لا تهيئة المنصات.</p>
+    <p>يبقى التركيب الديناميكي (توليد خبراء AgentVerse [17]؛ اختيار فرق DyLAN بدرجة الأهمية، +13% على المفرد [18]) فرقًا صغيرة؛ وتتفوق هرمية OrgAgent المؤسسية (حوكمة/تنفيذ/امتثال) على المسطحة بـ&gt;100% على SQuAD 2.0 مع −74% رموز [19]، وتبلغ AgentOrchestra (مخطط + مختصون) 89.04% على GAIA [20] — لكن الهرميات تنظم بالوظيفة المعرفية، بينما يرسم هذا النظام الهرمية على التفكيك المجالي.</p>
+    <p>تؤسس أدبيات الفك المقيد [23،24،25،26] مع معايير مثل JSONSchemaBench [28] فرض المخطط زمن التوليد؛ وسؤال الإنتاج بعده هو الاتساق عبر القطع والفشل الدلالي زمن التثبيت.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. معمارية الوكلاء المتعددين</h2>
+    <p>يقوم التفكيك على ثلاثة اعتبارات: نمو السياق (تعليمات/مراجع/مخططات كل الأنواع تصنع مطالبة ضخمة)، وتغاير المخططات، والتخصص المضيّق لعقد الخرج بحيث تنتج المخططات الضيقة مخرجات مهيكلة أوثق.</p>
+    <p>84 تعريف وكيل («مساعدون») في هرمية ثلاثية المستويات (الشكل 1، الجدول 2): يمرر المنسقون المخرجات لأسفل؛ ويُوجه كل طلب مجالي زمن التشغيل عبر نمط المزود إلى وكلاء نوعيين (المستوى 3: سبعة أنواع قواعد معالجة بوكيلي توليد/تعديل منفصلين، وعشرون نوع ودجت، وعائلات المصدر/الإجراء/استراتيجية القيمة)؛ وكل استدعاء يعيد وثيقة JSON واحدة مقيدة بالمخطط تمامًا.</p>
+    <p>يرى الوكلاء طلب المستخدم وواصف الحل فقط — لا بيئة النشر أبدًا؛ والتوليد ينتج وثيقة والتثبيت يتصرف عليها (عواقب 5.4 وقيود 6.2)؛ والتهيئات المثبتة عروض توضيحية (أجهزة محاكاة وبيانات مولدة) مع ترك الأجهزة الحقيقية للمستخدمين أو المساعد الحواري (6.5).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. منهجية التقييم</h2>
+    <p>تقييم السلوك الإنتاجي على ThingsBoard Public Cloud (أمريكا الشمالية، 68% من حركة النافذة)، 30 مارس–25 أغسطس 2026: ~509,868 سجل تدقيق تغطي 237,317 استدعاءً مع 35,234 عملية على مستوى الحل؛ استُخرجت 3 نوفمبر 2026 على قائمة جلسات ثابتة.</p>
+    <p>1408 تهيئة مكتملة (انتهت مرحلة التصميم وبُنيت القطع)؛ نموذج واحد مهيأ (Gemini 3 Flash) لكل وكيل، فالفروق بين الوكلاء معمارية لا نموذجية؛ وخفض التخزين المؤقت للموجه كلفة الرموز 26.2% على استدعاءات ما بعد 23 يونيو.</p>
+    <p>آلية الإسناد: قاعدة التبعيات (4.4) تتعقب إخفاقات التثبيت عبر تبعيات القطع إلى أسباب مولد/متسلسلة/منصة؛ وتدقيق طبقي 60 تهيئة بمقيّمين (ملفات S1–S2 وجداول S1–S3 وشيفرة S1)؛ وفحص مرجعي ثابت للمدخلات المخططة (5.3).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. النتائج والتحليل</h2>
+    <p>وسائط التهيئة المكتملة: 3 قواعد معالجة و3 تنبيه و8 حالات لوحة و42 ودجت و132 استدعاء وكيل. بقاعدة التبعيات، 143/1408 (10.2% [8.7–11.8%]) تحمل أعطال مولد (157/11.2% باحتساب 14 غير محسومة)؛ المقيّمان: 11.5% [9.0–13.9%] / 12.6% [10.5–14.6%]؛ وبلا فشل من أول محاولة 791/1374 (57.6% [54.9–60.2%])؛ وأُعيد تثبيت 85 تهيئة بتغير ضئيل.</p>
+    <p>الصلاحية البنيوية: 15 فشلًا في 237,317 استدعاءً (0.006%؛ 13 توليد + 2 تحليل) — كل وكيل بـ≥100 استدعاء بين 99.90–100.00% على المستويات الثلاثة (الجدول 5): تقييد المخطط يساوي أصعب القطع وأبسطها.</p>
+    <p>انكسارات الاتساق: قناة الردف زودت تبعيات أغفلتها الخطة في 8.7% من توليدات القواعد (11.4% باحتساب تسجيلات مفاتيح الخرج؛ 55% لقواعد الانتشار)؛ والفحص الثابت أشار 36/1269 تهيئة معادة البناء؛ وحمل التثبيت 174 تهيئة بمراجع كيانات/ملفات لا تُحل، كلها عدا 22 مرفوضة من المستأجر؛ ووجد التدقيق حكم النوع خاطئًا في 4/46 تهيئة محسومة بالقاعدة.</p>
+    <p>تركز الأعطال (الجدول 9): الأعداد الساذجة منتشرة، لكن الإسناد يترك 123/143 عطل مولد على قواعد معالجة البيانات (النوع الوحيد المُمرن زمن إعادة التشغيل)؛ وملفات الكيانات (المكتفية ذاتيًا) بلا أعطال؛ وطلب التصحيح (الجدول 10) أعلاه لملفات الكيانات (11.9% من الحلول) ثم قواعد المعالجة (7.9%، 4.0 خطوات/حل مصحح).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة</h2>
+    <p>الدرس 1 — أسند قبل العد: العد الساذج يجد أعطالًا في 316 تهيئة مقابل 143 بقاعدة التبعيات (~162 عند المقيّم الأول)؛ فأي تقييم لنظام يثبت ما يولد يجب أن يتعقب الإخفاقات عبر التبعيات أولًا.</p>
+    <p>الدرس 2 — اجعل سلامة التقاطع آلية صريحة: توليدة من إحدى عشرة أعلنت تبعية أغفلتها الخطة؛ والتهيئات المنقحة تحمل أعطال مولد أكثر؛ وتعديلات المخطط على القطع القائمة تفتقد القناة (5.6) — وتتكرر الحاجة نفسها لموارد البنية كشيفرة أو أقسام الوثائق المتقاطعة المراجع.</p>
+    <p>الدرس 3 — توقع خطأ دلاليًا متركزًا متبقيًا: بعد فرض البنية تعيش الأعطال في المحتوى — صيغ/نصوص لا يقيمها المحرك وافتراضات خاطئة بين القطع (5.5)، معظمها في قواعد المعالجة؛ والفحوص الثابتة تصطاد ~1/7، فيجب أن تُنفذ المدققات ما تدققه. الفرضية: التفكيك يقلل الخطأ الدلالي بإتاحة مخططات ضيقة (حكاية 3.2.1، غير مختبرة هنا)؛ والفك المقيد [23–26] يعالج البنية، ويجب أن تنتقل القياسات إلى الاتساق.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الاستنتاجات</h2>
+    <p>أُجيبت الأسئلة الثلاثة: ينكسر الاتساق في ~1/11 توليدات القواعد (مُردَف) مع 36/1269 إشارة ثابتة و174 فشل مرجعي زمن التثبيت؛ وتتركز أعطال المولد في قواعد المعالجة (123/143 مُسندة)؛ ووسائط الكلفة 1012 ثانية عمل وكيلي / 347 ثانية جلسة / $0.57 استدلال ($1.31 لكل تهيئة مثبتة بلا فشل، $0.80 لكل تهيئة بلا عطل مولد).</p>
+    <p>حيث تولد الأعمال السابقة قطعًا مفردة أو تقيس التوليد متعدد القطع مرجعيًا، تُبلغ هذه الدراسة سلوك التهيئة الكاملة إنتاجًا-ثم-تثبيتًا — ومع تثبيت المخططات للبنية، تقع الإخفاقات بين القطع أو بين التهيئة والبيئة، وقياسها يستلزم إسناد التبعيات.</p>
+    <p>القيود: نشر واحد دون استئصال (قواعد عملية لا برهان سببي)؛ ولا قراءة للبيئة (القيد الرئيسي 6.2)؛ وموجهات/مخططات مملوكة؛ ومواد التدقيق والمجاميع مشتركة (ملفات/شيفرة/جداول S1–S3) بينما تبقى سجلات المستوى السجلي خاصة.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Configuring an IoT platform yields interdependent device definitions, relationships, access controls, data-processing rules, alerting rules and dashboards — yet published evidence on production performance of commercial natural-language generators is scarce.</p>
+    <p>Five months of production logs from a deployed system — 84 schema-constrained agents in three levels — show: missing dependencies declared via a backfill channel in 8.7% of rule generations (55% for propagation rules); 1408 completed configurations; of 1376 with an installation attempt, 768 (55.8%) failure-free at every stage; of 1374 with attempt records, 791 (57.6%) failure-free on the first attempt.</p>
+    <p>The dependency rule attributes detected faults to the generator in 10.2% of completed configurations (95% CI 8.7–11.8%); a stratified two-rater audit agrees at 11.5%/12.6% (κ=0.87); faults concentrate in data processing rules.</p>
+    <p>Per-configuration medians: 1012 s cumulative agent processing, 347 s from session start, $0.57 of inference — the first production measurement of multi-artifact IoT configuration cost and consistency.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>LLMs generate structured outputs — code [2], IaC [3], SQL [4], DSLs [5] — but mostly single artifacts in isolation, whereas real configuration (e.g., fleet management: GPS-tracker/device schemas, relationships, derived-metric rules, multi-threshold alerts, manager roles, dashboards) forms a dependency DAG an alerting rule, aggregation rule and widget must jointly respect [6].</p>
+    <p>A single agent for all artifacts faces prompt bloat, heterogeneous schemas and drifting cross-references; frameworks such as AutoGen [7], CrewAI [8], MetaGPT [9] and CAMEL [10] orchestrate teams but are benchmarked on coding/reasoning games, not production structured-output workloads.</p>
+    <p>Three deployment-answerable questions: how often cross-artifact consistency breaks, which artifact types carry installation-detected faults, and what the hierarchy costs to run — answered on the ThingsBoard AI Solution Builder [11,12] where one prompt ('smart parking with occupancy tracking') triggers six schema-constrained JSON artifact types.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>MAS task-decomposition is well surveyed [13,14,15]: CAMEL's role-playing dialogues [10] and AutoGen's flexible conversation patterns [7] use 2–5 general agents; MetaGPT's SOP-encoded five-role pipeline [9] and ChatDev's chat chains [16] target software with structured intermediates — not platform configuration.</p>
+    <p>Dynamic composition (AgentVerse expert generation [17]; DyLAN importance-score team selection, +13% over single-agent [18]) stays small-team; hierarchical OrgAgent's corporate Governance/Execution/Compliance layers beat flat setups by &gt;100% on SQuAD 2.0 at −74% tokens [19], and AgentOrchestra's planner-plus-specialists hits 89.04% on GAIA [20] — but hierarchies organize by cognitive function, whereas this system maps the hierarchy to domain decomposition.</p>
+    <p>Constrained-decoding literature [23,24,25,26] with benchmarks like JSONSchemaBench [28] establishes schema enforcement at generation time; the production question beyond it is cross-artifact consistency and installation-time semantic failure.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Multi-Agent Architecture</h2>
+    <p>Decomposition rests on three considerations: context growth (all artifact types' instructions/reference/schemas make one huge prompt), schema heterogeneity, and specialization narrowing the output contract so tight schemas yield more reliable structured outputs.</p>
+    <p>84 agent definitions ('assistants') in a three-level hierarchy (Fig. 1, Table 2): orchestrators pass outputs down; each domain request routes at runtime via the provider pattern to type-specific agents (Level 3: seven data-processing-rule types with separate generate/modify agents, twenty dashboard widget types, data-source/action/value-strategy families); every call returns exactly one schema-constrained JSON document.</p>
+    <p>Agents see the user request plus solution descriptor only — never the deployment environment; generation emits a document, installation acts on it (Sec. 5.4 consequences, Sec. 6.2 limitation); installed configurations are demonstrations (emulated devices, generator-fed data), with real devices left to users or the conversational assistant (Sec. 6.5).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Evaluation Methodology</h2>
+    <p>Production-behavior evaluation on ThingsBoard Public Cloud (North America, 68% of window traffic), 30 Mar–25 Aug 2026: ~509,868 audit records covering 237,317 invocations plus 35,234 solution-level operations; extracted 3 Nov 2026 over a fixed session list.</p>
+    <p>1408 completed configurations (design phase done, artifacts built); single configured model (Gemini 3 Flash) for every agent, so inter-agent differences are architectural, not model-driven; prompt caching cut token cost 26.2% over post-23-Jun calls.</p>
+    <p>Attribution machinery: dependency rule (Sec. 4.4) tracing installation failures through artifact dependencies to generator vs. cascade vs. platform causes; stratified 60-configuration two-rater audit (Files S1–S2, Tables S1–S3, Code S1); static planned-input reference check (Sec. 5.3).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Results and Analysis</h2>
+    <p>Medians per completed configuration: 3 data-processing rules, 3 alerting rules, 8 dashboard states, 42 widgets, 132 agent calls. Under the dependency rule, 143/1408 (10.2% [8.7–11.8%]) carry generator faults (157/11.2% counting 14 undetermined); raters: 11.5% [9.0–13.9%] / 12.6% [10.5–14.6%]; first-attempt failure-free 791/1374 (57.6% [54.9–60.2%]); 85 configurations reinstalled with little change.</p>
+    <p>Structural validity: 15 failures in 237,317 calls (0.006%; 13 generation + 2 parse) — every agent with ≥100 calls at 99.90–100.00% across all three levels (Table 5): schema-constraining equalizes the hardest and simplest artifact types.</p>
+    <p>Consistency breaks: backfill channel supplied plan-omitted dependencies in 8.7% of rule generations (11.4% counting output-key registrations; 55% for propagation rules); static check flagged 36/1269 reconstructed configurations; installation carried 174 configurations with unresolvable related-entity/profile references, all but 22 tenant-refused; audit found the type judgment wrong in 4/46 rule-decided configurations.</p>
+    <p>Fault concentration (Table 9): naive counts spread across types, but attribution leaves 123/143 generator faults on data processing rules (only replay-exercised type); entity profiles (self-contained) carry none; correction demand (Table 10) tops at entity profiles (11.9% of solutions) then data-processing rules (7.9%, 4.0 steps/corrected solution).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion</h2>
+    <p>Lesson 1 — attribute before counting: naive counting finds faults in 316 configurations vs. 143 under the dependency rule (~162 by the first rater); any install-what-you-generate evaluation must trace failures through dependencies first.</p>
+    <p>Lesson 2 — make cross-artifact integrity an explicit mechanism: one generation in eleven declared a plan-omitted dependency; revised configurations carry more generator faults; the planner's edits to existing artifacts lack the channel (Sec. 5.6) — the same need recurs for IaC resources or cross-referencing document sections.</p>
+    <p>Lesson 3 — expect semantic, concentrated residual error: after structure is enforced, faults live in content — unevaluatable formulas/scripts and wrong inter-artifact assumptions (Sec. 5.5), mostly in data processing rules; static checks catch ~1/7, so validators must execute what they check. Hypothesis: decomposition reduces semantic error by admitting narrow schemas (Sec. 3.2.1 anecdote, untested here); constrained decoding [23–26] handles structure, measurements must move to consistency.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>Three questions answered: consistency breaks in ~1/11 rule generations (backfilled) plus 36/1269 static flags and 174 installation-level reference failures; generator faults concentrate in data processing rules (123/143 attributed); cost medians 1012 s agent work / 347 s session / $0.57 inference ($1.31 per failure-free-installed configuration, $0.80 per generator-fault-free one).</p>
+    <p>Where prior work generates single artifacts or benchmarks multi-artifact generation, this study reports whole-configuration production-then-installation behavior — with schemas fixing structure, failures lie between artifacts or between configuration and environment, and measuring them requires dependency attribution.</p>
+    <p>Limits: single deployment without ablation (working rules, not causal proof); no environment reads (Sec. 6.2 main limitation); proprietary prompts/schemas; audit materials and aggregates shared (Files/Code/Tables S1–S3) while record-level logs stay private.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Shvaika, A. et al. LLM-based multi-agent framework for IoT solution generation in ThingsBoard. <em>Proc. Edge Computing Workshop</em> <strong>2025</strong>.</li>
+      <li>Wu, Q. et al. AutoGen: enabling next-gen LLM applications via multi-agent conversation. <em>Nat. Mach. Intell.</em> <strong>2024</strong>.</li>
+      <li>CrewAI. Multi-agent framework for LLM applications. <strong>2024</strong>.</li>
+      <li>Hong, S. et al. MetaGPT: meta programming for multi-agent collaboration. <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>Li, G. et al. CAMEL: communicative agents for 'mind' exploration of LLM society. <em>Proc. NeurIPS</em> <strong>2023</strong>.</li>
+      <li>ThingsBoard. ThingsBoard IoT Platform. <strong>2016</strong>.</li>
+      <li>Wang, L. et al. A survey on LLM-based autonomous agents. <em>Front. Comput. Sci.</em> <strong>2024</strong>.</li>
+      <li>Qian, C. et al. ChatDev: communicative agents for software development. <em>Proc. IJCAI</em> <strong>2024</strong>.</li>
+      <li>Chen, W. et al. AgentVerse: facilitating multi-agent collaboration. <em>Proc. ICLR</em> <strong>2024</strong>.</li>
+      <li>Liu, Z. et al. A dynamic LLM-powered agent network (DyLAN). <em>Proc. COLM</em> <strong>2024</strong>.</li>
+      <li>Wang, Y. et al. OrgAgent: organize your MAS like a company. arXiv:2604.01020 <strong>2026</strong>.</li>
+      <li>Zhang, W. et al. AgentOrchestra: orchestrating multi-agent intelligence. <em>Proc. ICML</em> <strong>2025</strong>.</li>
+      <li>Geng, S. et al. Grammar-constrained decoding for structured NLP without finetuning. <em>Proc. EMNLP</em> <strong>2023</strong>.</li>
+      <li>Beurer-Kellner, L. et al. Prompting is programming: a query language for LLMs. <em>Proc. ACM OOPSLA</em> <strong>2023</strong>.</li>
+      <li>Geng, S. et al. JSONSchemaBench: rigorous benchmark of structured outputs. <em>Proc. ACL</em> <strong>2025</strong>.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/iot7040101">10.3390/iot7040101</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

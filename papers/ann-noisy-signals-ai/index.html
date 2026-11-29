@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشبكات العصبية الاصطناعية للتنبؤ بالإشارات المشوشة في الدوائر الإلكترونية: نموذج للتنبؤ باتجاه الإشارة في أنظمة التضخيم — DAR</title>
+<meta name="description" content="ANNs Predicting Noisy Signals in Electronic Circuits: A Model Predicting the Signal Trend in Amplification Systems — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/ann-noisy-signals-ai/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">ANNs Predicting Noisy Signals in Electronic Circuits: A Model Predicting the Signal Trend in Amplification Systems</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">الشبكات العصبية الاصطناعية للتنبؤ بالإشارات المشوشة في الدوائر الإلكترونية: نموذج للتنبؤ باتجاه الإشارة في أنظمة التضخيم</h2>
+
+  <div class="paper-meta">
+    <span>👤 Alessandro Massaro</span>
+    <span>📄 AI, 2024, Vol. 5(2), 533–549</span>
+    <span>🔗 <a href="https://doi.org/10.3390/ai5020027">10.3390/ai5020027</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تُطبق خوارزمية شبكة عصبية اصطناعية (ANN) للتنبؤ بمخرجات الجهد للدوائر الإلكترونية في سيناريوهات الصناعة 4.0/5.0 — متنبئةً بالسلوك غير المصحح لدوائر التحكم المتأثرة بضجيج مجهول — عبر منصة اختبار تحاكي أثر الضجيج على تضخيم إشارة جهد جيبية أساسية لأنظمة التصنيع المتحكم بها.</p>
+    <p>تغطي المحاكاة إشارات ضجيج مختلفة باتجاهات زمنية وسلوك ترددي متباين، مثبتةً إمكانية التنبؤ بمخرجات الجهد حتى مع مدخلات معقدة تشمل اضطرابات وضجيجًا جمعيًا [44،45،46،47].</p>
+    <p>تُظهر النتائج إمكانية بناء نموذج تدريب جيد بمعالجة إشارات الجهد المخرجة المسجلة فقط، دون معرفة بصمة الضجيج (المجهولة عادة) — نموذج صندوق أسود يؤتمت ضبط الدوائر والآلات في الصناعة 5.0 [10،11].</p>
+    <p>ومقارنةً بأحدث الشبكات العصبية، تقدم الدراسة حلًا متعدد الاستخدامات يعالج بصمات ضجيج متنوعة دون معرفة مسبقة بخصائصها [14،26].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يُعد التنبؤ بالضجيج والتخفيف منه على الإشارات الإلكترونية أمرًا بالغ الأهمية في الأنظمة الصناعية: فالضجيج يشوه مخرجات المضخمات ويقوض التحكم في العمليات الحرجة. وبرزت الشبكات العصبية أدوات قوية لمعالجة الإشارات [1،2]، وتُستخدم أيضًا لتصنيف ضجيج الصوت [3،4] وتقدير معاملات الصناعة 4.0 [5] والتنبؤ بقدرة الخلايا الشمسية [6] والتشخيص [7] وكشف الأعطال [8].</p>
+    <p>تؤتمت الشبكات العصبية تصميم الدوائر [9] وأنظمة التحكم الإلكترونية [10،11]، وتكشف الأعطال البارامترية/اللينة في الدوائر المتكاملة التناظرية [12،13]، وتمثل الدوائر التناظرية كصناديق سوداء من المدخلات/المخرجات فقط [14]، وتتنبأ بإشارات التيار [15]، وتصنف الضجيج وترشحه [16،17]، وتحسن تصميم الدوائر [18،19] وتصميم مضخمات HEMT [20]، وتتنبأ بمعاملات QoT [21] وسلوك الإشارات الصغيرة والضجيج [22،23،24،25].</p>
+    <p>تُعد المضخمات التشغيلية محورية في التحكم الصناعي — الكسب والقيادة والترشيح — وتناسب نمذجة الضجيج الجمعي بجمع المدخلات بما فيها الضجيج؛ وعنصر «الجامع» يعمل كنموذج للمضخم [27،28].</p>
+    <p>تطور هذه الدراسة نموذج صندوق أسود مستقلًا يتنبأ بإشارات الجهد المشوشة دون معرفة مسبقة بالضجيج — بقراءة جهود الدخل/الخرج فقط لمحاكاة سيناريوهات واقعية مصادر ضجيجها مجهولة أو لا يمكن التنبؤ بها.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. المواد والطرق</h2>
+    <p>يعتبر نموذج الصندوق الأسود (الشكل 1أ) الدخل V1 والخرج Vout فقط، تاركًا للشبكة حساب كل البيانات للتنبؤ باتجاه الخرج ودعم ضبط الدخل/الترشيح كإجراءات تصحيحية؛ ويُترجم إلى دائرة جامع في LTspice (الشكل 1ب، [29]) تجمع V1 مع ضجيجين عبر مضخم تشغيلي [28]: V<sub>OUT</sub> = −(V1+V2+V3) بمقاومات 10 كيلو أوم.</p>
+    <p>المدخلات والضجيج نبضات جيبية مخمدة (المعادلة 2) بتأخير وإزاحة وسعة وطور وتردد وتخميد محددة؛ وخمسة أمثلة ضجيج (أ–هـ) تغطي 1–4 كيلوهرتز بتأخيرات وتخميد متنوعة — بصمات نموذجية لاضطرابات أنظمة القدرة و«التلوث الكهربائي» الكهرومغناطيسي [44،45،46،47].</p>
+    <p>تغذي أربع تركيبات محاكاة (الجدول 1) سير عمل KNIME [30] المنفذ لـANN-MLP: 657 سجلًا × 6 عقد دخل، تدريب RPROP [31]، بحد أقصى 400 تكرار، 7 طبقات خفية × 25 عصبونًا (الملحق ب).</p>
+    <p>يقارن تحليل FFT الترددي (الملحق أ) طيف الدخل مع طيف الخرج المضطرب لكشف الحوامل — خط أنابيب مزدوج زمني/ترددي يمكّن تصنيف الضجيج وقمعه بمرشحات ضيقة كإجراءات تصحيحية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. النتائج</h2>
+    <p>يُظهر تحليل LTspice العابر (زمن توقف 0.02 ثانية) للتركيبات الأربع في الجدول 1 تشوه الحامل الجيبي النقي V1 بالضجيج المزدوج (الشكل 3)؛ وتكشف أطياف FFT (الملحق أ) قمم الاضطراب مقابل طيف الدخل النظيف.</p>
+    <p>تشكل موجات Vout الأربع مع V1 والزمن مجموعة بيانات الشبكة (الشكلان 4–5)؛ وتتنبأ الشبكة المثلى (400 تكرار، 7×25) باتجاه Vout مقابل الخطوة الزمنية (الشكل 6أ)، مع مناظر مكبرة عند أحجام تدريب 70/75/80% تُظهر حساسية الاتجاه لحجم التدريب (الشكل 6ب).</p>
+    <p>ولأن مجموعة الاختبار مأخوذة من القيم الأخيرة للسلسلة — حيث Vout الأشد اضطرابًا — يتركز خطأ التنبؤ هناك، مما يكمم كيف يحكم اختيار نافذة التدريب الدقة على الأذيال شديدة الاضطراب.</p>
+    <p>عمومًا، المخرجات المحسوبة Vout(t) = −(V1+Noise1+Noise2) قابلة للتعلم من إشارات الخرج وحدها، مما يثبت مفهوم التدريب كصندوق أسود عبر تركيبات الضجيج الأربع.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. المناقشة</h2>
+    <p>يُعلم Vout المتنبأ به قرارات التحكم في الآلات: تقدر الطريقة إشارات التحكم عند مخارج المضخمات، ممثلةً تضخيم المدخلات مع الضجيج كصندوق أسود واحد. وتتمحور المزايا/العيوب (الجدول 3) حول التدريب والصيانة التنبؤية تحت الاضطرابات الشديدة وضبط الآلات وحالات الضجيج المضاعف الأصعب [32].</p>
+    <p>القيود والآفاق (الجدول 4): كلفة المعالجة الآنية، وتوافر البيانات، وكفاءة التدريب/الاختبار، وقابلية تصنيف الضجيج — مقابل البيانات المعززة والمنظفة والحوسبة الكمومية والطرفية في سيناريوهات الصناعة 4.0/5.0 المتقدمة [36،37،38].</p>
+    <p>وعيب الصندوق الأسود هو التعتيم: فعدم معرفة كيفية توليد المخرجات يعقد تحديد التحيزات وتصحيح hyper-parameters، مخاطرةً بسوء التفسير والشك في الدقة.</p>
+    <p>الخطوات السبع المتسلسلة بمعايير الاستخدام والإجراءات التصحيحية (الجدول 5) — التخزين، والمعالجة الزمنية، والمطابقة الترددية مع القمع بالمرشحات الضيقة، والتدريب المعزز، واختيار مجموعة الاختبار، وتفسير التنبؤ عبر DSS متعدد المستويات [43]، وضبط الدخل/إزالة الضجيج — ممثلةً بـBPMN (الشكل 7)، مع صياغة التوأم الرقمي كتطبيق عملي [36،38].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الاستنتاجات</h2>
+    <p>تقترح الورقة نهج شبكات عصبية مبتكرًا يتنبأ بإشارات خرج المضخمات المضطربة بالضجيج — عبر مفهوم الصندوق الأسود ودون معرفة نوع الضجيج — مُختبرًا على دائرة «جامع» بمضخم تشغيلي يكسب المدخلات مع الضجيج محاكاةً.</p>
+    <p>يمتد النموذج إلى الضجيج غير المنتظم والفوضوي ويناسب إطار توأم رقمي للصناعة 5.0 بأتمتة ذكية وتحسين لتنظيم الآلات [36،37،38].</p>
+    <p>يجب أن يتحقق العمل المستقبلي عبر تصاميم دوائر أوسع وظروف ضجيج أشمل، ويتكامل مع أنظمة التحكم والضبط الآلي، ويدرس قابلية التوسع والكفاءة الحاسوبية للمراقبة الآنية [42].</p>
+    <p>باختصار: التدريب على المخرجات فقط يتنبأ بالاتجاهات المشوشة بموثوقية — صندوق أسود متعدد الاستخدامات لا يكترث بنوع الضجيج للتحكم التصنيعي.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>An artificial neural network (ANN) algorithm is applied to predict electronic-circuit voltage outputs in Industry 4.0/5.0 scenarios — predicting uncorrected behavior of control circuits affected by unknown noises — via a testbed method simulating noise effects on the amplification of a sinusoidal voltage signal fundamental to controlled manufacturing systems.</p>
+    <p>Simulations cover different noise signals with varying time-domain trends and frequency behavior, proving voltage outputs predictable even with complex inputs including additive disturbs and noises [44,45,46,47].</p>
+    <p>Results show a good ANN training model can be built by processing only registered output voltage signals, without knowing the noise profile (typically unknown) — a black-box model automating circuit and machine tuning in Industry 5.0 manufacturing [10,11].</p>
+    <p>Against the ANN state of the art, the study offers a versatile solution processing various noise profiles with no prior knowledge of noise characteristics [14,26].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Predicting and mitigating noise on electronic signals is paramount in industrial systems: noise distorts amplifier outputs and compromises control of critical operations. ANNs have emerged as powerful signal-processing tools [1,2], also used for sound-noise classification [3,4], Industry 4.0 parameter estimation [5], PV power prediction [6], diagnostics [7] and fault detection [8].</p>
+    <p>ANNs automate circuit design [9] and electronic control systems [10,11], detect parametric/soft faults in analog ICs [12,13], model analog circuits as black boxes from inputs/outputs only [14], predict current signals [15], classify and filter noises [16,17], improve circuit design [18,19] and HEMT amplifier design [20], and predict QoT parameters [21] and small-signal/noise behavior [22,23,24,25].</p>
+    <p>Operational amplifiers are central to industrial control — gain, driving, filtering — and suit additive-noise modelling by summing inputs including noises; the 'Adder' element serves as the amplifier model [27,28].</p>
+    <p>This study develops a standalone black-box model predicting noisy voltage signals with no prior noise knowledge — reading only input/output voltages to emulate real scenarios where noise sources are unknown or unpredictable.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Materials and Methods</h2>
+    <p>The black-box model (Fig. 1a) considers only input V1 and output Vout, letting the ANN compute all data to predict output trend and support input tuning/filtering as corrective actions; it is translated into an LTspice adder circuit (Fig. 1b, [29]) summing V1 plus two noises through an op-amp [28]: V<sub>OUT</sub> = −(V1+V2+V3) with all 10 kΩ resistances.</p>
+    <p>Inputs and noises are damped sinusoidal pulses (Eq. 2) with defined delay, offset, amplitude, phase, frequency and damping; five example noises (a–e) span 1–4 kHz with varied delays and damping — profiles typical of power-system disturbances and electromagnetic 'electrical pollution' [44,45,46,47].</p>
+    <p>Four simulation combinations (Table 1) feed the KNIME workflow [30] implementing the ANN-MLP: 657 records × 6 input nodes, RPROP training [31], max 400 iterations, 7 hidden layers × 25 neurons (Appendix B).</p>
+    <p>FFT frequency analysis (Appendix A) compares input vs. disturbed-output spectra to expose carriers — the dual time/frequency pipeline enabling noise classification and narrow-filter suppression as corrective actions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Results</h2>
+    <p>LTspice transient analysis (0.02 s stop time) of the four Table-1 configurations shows the pure sinusoidal V1 carrier distorted by paired noises (Fig. 3); FFT spectra (Appendix A) reveal disturbance peaks versus the clean input spectrum.</p>
+    <p>The four Vout waveforms plus V1 and time form the ANN dataset (Figs. 4–5); the optimized ANN-MLP (400 iterations, 7×25) predicts the Vout trend versus time-step (Fig. 6a), with zoomed views at 70/75/80% training sizes showing trend sensitivity to training-set size (Fig. 6b).</p>
+    <p>Because the test set draws from the series' last values — where Vout is most disturbed — prediction error concentrates there, quantifying how training-window choice governs accuracy on strongly perturbed tails.</p>
+    <p>Overall, outputs computed as Vout(t) = −(V1+Noise1+Noise2) are learnable from output signals alone, validating the black-box training concept across all four noise combinations.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Discussion</h2>
+    <p>Predicted Vout informs machine-control decisions: the method estimates control signals at op-amp outputs, modelling amplification of inputs plus noises as one black box. Advantages/disadvantages (Table 3) center on training, predictive maintenance under strong disturbances, machine tuning, and harder multiplicative-noise cases [32].</p>
+    <p>Limitations and perspectives (Table 4): real-time processing cost, dataset availability, train/test efficiency, noise classifiability — versus augmented/cleaned data, quantum and edge computing in advanced Industry 4.0/5.0 scenarios [36,37,38].</p>
+    <p>The black box's drawback is opacity: not knowing how outputs were generated complicates bias identification and hyperparameter correction, risking misinterpretation and accuracy uncertainty.</p>
+    <p>Seven sequential steps with use criteria and corrective actions (Table 5) — storage, time-domain processing, frequency matching with narrow-filter suppression, augmented training, test-set selection, prediction interpretation via multi-level DSS [43], input tuning/denoising — are modelled in BPMN (Fig. 7), with digital-twin formulation as the practical application [36,38].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Conclusions</h2>
+    <p>The paper proposes an innovative ANN approach predicting amplifier output signals disturbed by noises — via the black-box concept, without knowing noise typology — tested on an op-amp 'Adder' circuit gaining inputs plus noises in simulation.</p>
+    <p>The model extends to irregular and chaotic noises and suits a digital-twin framework for Industry 5.0 with intelligent automatisms and machine-regulation optimization [36,37,38].</p>
+    <p>Future work should validate across broader circuit designs and noise conditions, integrate with control systems and automated tuning, and study scalability and computational efficiency for real-time monitoring [42].</p>
+    <p>In short: output-only training predicts noisy trends reliably — a versatile, noise-agnostic black box for manufacturing control.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Zhao, H. et al. Multi-step ahead voltage prediction and fault diagnosis based on GRU and incremental training. <em>Energy</em> <strong>2023</strong>, <em>266</em>, 126496.</li>
+      <li>Rahman, M.S. et al. Machine learning and IoT in Industry 4.0: a review. <em>Meas. Sens.</em> <strong>2023</strong>, <em>28</em>, 100822.</li>
+      <li>Rosa, J.P.S. et al. <em>Using ANNs for Analog Integrated Circuit Design Automation</em>; Springer, <strong>2020</strong>.</li>
+      <li>Massaro, A. <em>Electronics in Advanced Research Industries: Industry 4.0 to 5.0</em>; Wiley, <strong>2021</strong>.</li>
+      <li>Zhao, T. et al. A unified black-box macro model for analog circuit based on ANN. <em>Int. J. Circuit Theory Appl.</em> <strong>2022</strong>.</li>
+      <li>Amaral, A. et al. An ANN-based approach to modelling and simulation of analogue circuits. <em>Proc. SMACD</em> <strong>2022</strong>.</li>
+      <li>Cornell University. An active noise canceler to eliminate 60 Hz noise from AC power-line contamination. Online report.</li>
+      <li>LTspice. Analog Devices LTspice simulator. Available online (accessed 13 Apr 2024).</li>
+      <li>KNIME. KNIME Analytics Platform. Available online (accessed 13 Apr 2024).</li>
+      <li>Riedmiller, M.; Braun, H. A direct adaptive method for faster backpropagation learning: the RPROP algorithm. <em>Proc. IEEE ICNN</em> <strong>1993</strong>.</li>
+      <li>Ding, J. et al. When multiplicative noise stymies control. <em>Ann. Appl. Probab.</em> <strong>2019</strong>, <em>29</em>, 1963–1992.</li>
+      <li>Zhou, G. et al. Knowledge-driven digital twin manufacturing cell towards intelligent manufacturing. <em>Int. J. Prod. Res.</em> <strong>2023</strong>.</li>
+      <li>Soori, M. et al. Digital twin for smart manufacturing, a review. <em>Sustain. Manuf. Serv. Econ.</em> <strong>2023</strong>, <em>2</em>, 100017.</li>
+      <li>Lyu, P. et al. A novel model-independent data augmentation method for fault diagnosis in smart manufacturing. <em>Procedia CIRP</em> <strong>2022</strong>.</li>
+      <li>Massaro, A. Multi-level decision support system in production and safety management. <em>Knowledge</em> <strong>2022</strong>, <em>2</em>, 682–701.</li>
+      <li>Lovisolo, L. et al. Modeling of electric disturbance signals using damped sinusoids. <em>IEEE Trans. Power Deliv.</em> <strong>2010</strong>.</li>
+      <li>Monedero, I. et al. Classification of electrical disturbances in real time using neural networks. <em>IEEE Trans. Power Deliv.</em> <strong>2007</strong>.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/ai5020027">10.3390/ai5020027</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

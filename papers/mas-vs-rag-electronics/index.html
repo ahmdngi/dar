@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استراتيجيات التنسيق متعدد الوكلاء مقابل التوليد المعزز بالاسترجاع في النماذج اللغوية: تقييم مقارن — DAR</title>
+<meta name="description" content="Multi-Agent Coordination Strategies vs Retrieval-Augmented Generation in LLMs: A Comparative Evaluation — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/mas-vs-rag-electronics/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Multi-Agent Coordination Strategies vs Retrieval-Augmented Generation in LLMs: A Comparative Evaluation</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">استراتيجيات التنسيق متعدد الوكلاء مقابل التوليد المعزز بالاسترجاع في النماذج اللغوية: تقييم مقارن</h2>
+
+  <div class="paper-meta">
+    <span>👤 Irina Radeva, Ivan Popchev, Lyubka Doukovska, Miroslava Dimitrova</span>
+    <span>📄 Electronics, 2025, Vol. 14(24), 4883</span>
+    <span>🔗 <a href="https://doi.org/10.3390/electronics14244883">10.3390/electronics14244883</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تقارن هذه الورقة أربع استراتيجيات تنسيق متعدد الوكلاء (تعاونية، تسلسلية، تنافسية، هرمية) مقابل التوليد المعزز بالاسترجاع أحادي الوكيل [1] للنماذج اللغوية مفتوحة المصدر. اختُبرت الاستراتيجيات الأربع عبر Mistral 7B [14] وLlama 3.1 8B [15] وGranite 3.2 8B [16]، [17] باستخدام 100 زوج سؤال–جواب متخصص (3100 تقييمًا إجماليًا). وقيس الأداء بدرجة أداء مركبة ودرجة مركبة واعية بالعتبة تجمعان تسعة مقاييس معجمية ودلالية ولغوية [37]–[43]، [46]–[49]. وفي ظل الظروف المختبرة تدهورت التهيئات الثماني والعشرون متعددة الوكلاء كلها مقابل خطوط الأساس أحادية الوكيل (المدى −4.4% إلى −35.3%)؛ وحُددت كلفة التنسيق مساهمًا رئيسيًا [25]–[27].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يعزز التوليد المعزز بالاسترجاع معالجة اللغة الكثيفة المعرفة [1]، لكن هندسة RAG موثوق صعبة: سبع نقاط فشل موثقة [2] وقيود مُقاسة معياريًا [3] وفجوات متانة عالجتها سلسلة الملاحظات [4] وتقييم جودة الاسترجاع [5] ومعايرة عتبات التشابه [6]. وحسنت التطورات السابقة في RAG — الاستدلال عبر CRP-RAG [21] والتحقق التداولي عبر RAG-Star [22] وأسئلة المستندات عبر GraphRAG [22] والتكيف منخفض الرتبة [23] وتخطيط الاسترجاع التكيفي [24] — خط الأساس أحادي الوكيل الذي يجب أن تتفوق عليه الأنظمة متعددة الوكلاء باطراد.</p>
+    <p>لذا تحدد الدراسة أربعة أهداف: تقييم أداء مقارن لاستراتيجيات التنسيق؛ وآثار سياق الاسترجاع (استرجاع مستقل مقابل مشترك)؛ ومنهجية تجميع لمقارنة عادلة (اتخاذ قرار متعدد المعايير على غرار TOPSIS/AHP [41]–[43])؛ ومفاضلات الاتساق–الأداء (نظرية تنوع المجموعات [48]، [49] ومزالق الانحطاط [50] واتباع التعليمات المضبوط بـ RLHF [51]).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>يمتد التعاون اللغوي متعدد الوكلاء من برمجة MetaGPT [7] ومناظرة التفكير المتباين [8] والوكلاء التوليديين [9] وأسس الذكاء الموزع [10] والواقعية عبر المناظرة [11] وتحليل MAgIC للإدراك والتعاون [12] والتعاون الطبي MDAgents [13] ومسوح التقدم والتحديات [25]–[27] بما فيها فرق ChatDev البرمجية [28] ومحادثات AutoGen [29] والتعاون التأملي [30] ووكلاء إدارة الرشاقة [31] وكشف شذوذ الشبكة LEMAD [32] ومعايرة تشابه التضمين [33]. وتستند ممارسة التقييم إلى معايير الاسترجاع MTEB [34] ومعايرة اللعب [35] ومنصات التفضيل [36].</p>
+    <p>ويؤصل عمل RAG الزراعي البلغاري المجال: تطبيق RAG ويب [19] ومراجعة advances وتحديات RAG [20] ومصدر FAO للزراعة الذكية مناخيًا [18] المزود لمجمع 369 سؤالًا، مع تضمينات نصية كثيفة [38]، [39] تدعم الاسترجاع.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية</h2>
+    <p>تستخدم البنية ثلاثة أعمدة مفتوحة 7–8B (Mistral 7B [14] وLlama 3.1 8B [15] وGranite 3.2 8B [16]، [17]) بعتبات تشابه من تقييم 369 سؤالًا الكامل (0.95 لـ Mistral/Granite و0.90 لـ Llama) [6]. وتُختبر أربع استراتيجيات تنسيق: تعاونية (مع تحسين إجماع ثنائي المرحلة) وتسلسلية وتنافسية وهرمية [7]، [8]، [11]، [52]–[55]، في ظل استرجاع مستقل مقابل سياق مشترك، ملخصة في تصميم 31 تهيئة (3 خطوط أساس أحادية؛ 12 متعددة أصلية؛ 4 Granite باسترجاع سياق مشترك؛ 12 محسنة باسترجاع مشترك وإجماع ثنائي المرحلة).</p>
+    <p>ويجمع التقييم تسعة مقاييس في CPS بأوزان معلنة (مثلًا 0.50 للملاءمة الدلالية و0.20 لبيرسون و0.20 للمعجمية/الطلاقة و0.075 لـ ROUGE-L وحدود الحيرة) وT-CPS واعية بالعتبة؛ ويتبع التجميع متعدد المعايير ممارسة TOPSIS/AHP [41]–[43]، مُتحققًا بالتنوع وفق نظرية المجموعات [48]، [49] مع ضبط جودة [46] ووعي مخاطر على غرار أداء الصناديق [47]. وتؤطر ضفيرة maPaSSER [44] وممارسة فحص النماذج بالنماذج اللغوية [45] قابلية التكرار.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج</h2>
+    <p>من بين التهيئات الثماني والعشرين متعددة الوكلاء المقيمة، لم تطابق أي تهيئة خط أساسها أحادي الوكيل: تراوح التدهور من −4.39% (Mistral-Opt الهرمية) إلى −35.31% (Granite التعاونية)، كلها دالة إحصائيًا (p أصغر من 0.01) بأحجام أثر من صغيرة (|d| = 0.28) إلى كبيرة جدًا (|d| = 6.09). وأطاق Llama 3.1 8B التنسيق التسلسلي والهرمي أفضل (−4.9% إلى −5.3%)؛ وكان Mistral 7B مع استرجاع السياق المشترك مماثلًا؛ وتدهور Granite 3.2 8B بنسبة 14–35% عبر كل الاستراتيجيات؛ وكان التنسيق التعاوني الأسوأ في كل نموذج [41]، [48].</p>
+    <p>وعزلت تجارب Granite باسترجاع السياق المشترك العقوبتين: استعاد الاسترجاع المشترك جزءًا من الخسارة، تاركًا كلفة التنسيق محركًا متبقيًا. وأكد التوسط على مستوى الاستراتيجية عدم وجود استراتيجية فضلى شاملة — فالفعالية تعتمد على خصائص النموذج والمهمة — واستراتيجيات التعاون اشترت الاتساق بثمن الجودة [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. المناقشة</h2>
+    <p>يبلغ معدل التقصير الإجمالي 100% اتجاهيًا: فحتى أفضل التهيئات (Mistral-Opt الهرمية وLlama التسلسلية، المرتبتان 1–2) تتدهور بدلالة، وإن بأحجام أثر صغيرة (|d| = 0.28–0.30). ويحذر المؤلفون من افتراض أن الأنظمة متعددة الوكلاء تحسن تلقائيًا أسئلة الحقائق — فالواقعية عبر المناظرة [11] والتعاون التأملي [30] لا ينتقلان بحرية إلى فرق صغيرة متجانسة في مهام الحقائق.</p>
+    <p>وحدود النطاق صريحة: مجال واحد (الزراعة [18]) ونماذج 7–8B [14]–[17] وبنى وكيلة متجانسة. لذا يوصى بـ RAG أحادي الوكيل [1]، [19]–[24] للإجابة عن أسئلة الحقائق في النشر المحلي المقيد حوسبيًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الخاتمة</h2>
+    <p>تجد هذه المقارنة ذات 31 تهيئة و3100 تقييمًا أن لا تهيئة متعددة الوكلاء تتفوق على RAG أحادي الوكيل في أسئلة الحقائق بالنماذج المفتوحة الصغيرة: تدهور −4.4% إلى −35.3% دال بالكامل [41]–[43]، [46]–[49]. وتعيد نتيجة العدم ذات 28 تهيئة تأطير توقعات حددتها نجاحات الوكلاء المتعددين في مهام البرمجة والاستدلال [28]–[30]، [52]–[55].</p>
+    <p>وينبغي للأعمال المستقبلية استكشاف نماذج أكبر وفرق وكيلة غير متجانسة وتوجيه خاص بالأدوار وآليات إجماع متقدمة — مختبرة ما إذا كان الحجم والتنوع يقلبان عقوبة كلفة التنسيق الموثقة هنا [14]، [15].</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>This paper compares four multi-agent coordination strategies (collaborative, sequential, competitive, hierarchical) against single-agent retrieval-augmented generation (RAG) [1] for open-source language models. Four strategies were tested across Mistral 7B [14], Llama 3.1 8B [15], and Granite 3.2 8B [16], [17] using 100 domain-specific question–answer pairs (3100 total evaluations). Performance used a Composite Performance Score (CPS) and Threshold-aware CPS aggregating nine lexical, semantic, and linguistic metrics [37]–[43], [46]–[49]. Under the tested conditions all 28 multi-agent configurations degraded relative to single-agent baselines (range −4.4% to −35.3%); coordination overhead was identified as a primary contributing factor [25]–[27].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Retrieval-augmented generation enhances knowledge-intensive NLP [1], but engineering reliable RAG is hard: seven documented failure points [2], benchmarked limitations [3], robustness gaps addressed by chain-of-note [4], retrieval-quality evaluation [5], and similarity-threshold calibration [6]. Prior RAG advances — CRP-RAG reasoning [21], RAG-Star deliberative verification [22], GraphRAG document QA [22], low-rank adaptation [23], and adaptive retrieval planning [24] — steadily improved the single-agent baseline that multi-agent systems must beat.</p>
+    <p>The study therefore sets four objectives: comparative performance assessment of coordination strategies; retrieval-context effects (independent vs. shared retrieval); aggregation methodology for fair comparison (TOPSIS/AHP-style multi-criteria decision making [41]–[43]); and consistency–performance trade-offs (ensemble-diversity theory [48], [49], degeneration pitfalls [50], and RLHF-tuned instruction following [51]).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Multi-agent LLM collaboration spans MetaGPT programming [7], divergent-thinking debate [8], generative agents [9], distributed-AI foundations [10], factuality-through-debate [11], MAgIC analysis of cognition and collaboration [12], MDAgents medical collaboration [13], and progress-and-challenge surveys [25]–[27] including ChatDev software teams [28], AutoGen conversations [29], reflective collaboration [30], agile-management agents [31], LEMAD grid anomaly detection [32], and embedding-similarity benchmarking [33]. Evaluation practice draws on MTEB retrieval benchmarks [34], game-play benchmarking [35], and preference-driven platforms [36].</p>
+    <p>Bulgarian-agriculture RAG work grounds the domain: a web RAG application [19], RAG advances-and-challenges review [20], and FAO Climate-Smart Agriculture sourcebook [18] supplying the 369-question source pool, with dense text embeddings [38], [39] underpinning retrieval.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methods</h2>
+    <p>Infrastructure uses three 7–8B open backbones (Mistral 7B [14], Llama 3.1 8B [15], Granite 3.2 8B [16], [17]) with similarity thresholds from the full 369-question evaluation (0.95 Mistral/Granite, 0.90 Llama) [6]. Four coordination strategies are tested: collaborative (plus a two-phase-consensus improvement), sequential, competitive, and hierarchical [7], [8], [11], [52]–[55], under independent vs. shared-context retrieval, summarized in a 31-configuration design (3 single-agent baselines; 12 original multi-agent; 4 Granite shared-context-retrieval; 12 optimized with shared retrieval and two-phase consensus).</p>
+    <p>Evaluation aggregates nine metrics into CPS with stated weights (e.g., 0.50 semantic relevance, 0.20 Pearson, 0.20 lexical/fluency, 0.075 ROUGE-L, perplexity terms) and a threshold-aware T-CPS; multi-criteria aggregation follows TOPSIS/AHP practice [41]–[43], diversity-validated per ensemble theory [48], [49] with quality control [46] and fund-performance-style risk awareness [47]. The maPaSSER harness [44] and model-checking-with-LLMs practice [45] frame reproducibility.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results</h2>
+    <p>Of the 28 multi-agent configurations evaluated, none matched its single-agent baseline: degradation ranged from −4.39% (Mistral-Opt Hierarchical) to −35.31% (Granite Collaborative), all statistically significant (p less than 0.01) with effect sizes from small (|d| = 0.28) to very large (|d| = 6.09). Llama 3.1 8B tolerated sequential and hierarchical coordination best (−4.9% to −5.3%); Mistral 7B with shared-context retrieval was comparable; Granite 3.2 8B degraded 14–35% across all strategies; collaborative coordination was worst on every model [41], [48].</p>
+    <p>Granite shared-context-retrieval experiments isolated the two penalties: shared retrieval recovered part of the loss, leaving coordination overhead as the residual driver. Strategy-level averaging confirmed no universal best strategy — effectiveness depends on model and task characteristics — and collaborative strategies bought consistency at the cost of quality [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Discussion</h2>
+    <p>The total underperformance rate reaches 100% directionally: even the best configurations (Mistral-Opt Hierarchical, Llama Sequential, ranks 1–2) degrade significantly, albeit with small effect sizes (|d| = 0.28–0.30). The authors caution against assuming multi-agent systems automatically improve factual QA — debate-driven factuality [11] and reflective collaboration [30] do not transfer freely to small homogeneous teams on factoid tasks.</p>
+    <p>Scope limits are explicit: a single domain (agriculture [18]), 7–8B parameter models [14]–[17], and homogeneous agent architectures. Single-agent RAG [1], [19]–[24] is therefore recommended for factual question-answering under local, compute-constrained deployment.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions</h2>
+    <p>This 31-configuration, 3100-evaluation comparison finds no multi-agent configuration beating single-agent RAG on factual QA with small open models: degradation −4.4% to −35.3%, significant throughout [41]–[43], [46]–[49]. The 28-configuration null result reframes expectations set by multi-agent successes in software and reasoning tasks [28]–[30], [52]–[55].</p>
+    <p>Future work should explore larger models, heterogeneous agent teams, role-specific prompting, and advanced consensus mechanisms — testing whether scale and diversity overturn the coordination-overhead penalty documented here [14], [15].</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.<br><span dir="rtl" lang="ar">قائمة المراجع مختصرة للأعمال المقتبسة في هذا العارض؛ الأرقام مطابقة للورقة الأصلية. انظر المنشور الأصلي للقائمة الكاملة.</span></p>
+    <ol dir="ltr">
+      <li value="1">Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. In Proceedings of NeurIPS 2020, Vancouver, BC, Canada, 6–12 December 2020.</li>
+      <li value="6">Radeva, I.; Popchev, I.; Dimitrova, M. Similarity Thresholds in Retrieval-Augmented Generation. In Proceedings of the 2024 IEEE IS, Varna, Bulgaria, 29–31 August 2024; pp. 1–7.</li>
+      <li value="7">Hong, S.; Zhuge, M.; Chen, J.; et al. MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework. In Proceedings of ICLR, Kigali, Rwanda, 2023.</li>
+      <li value="8">Liang, T.; He, Z.; Jiao, W.; Wang, X.; et al. Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate. In Proceedings of EMNLP 2024, Miami, FL, USA, 12–16 November 2024.</li>
+      <li value="11">Du, Y.; Li, S.; Torralba, A.; Tenenbaum, J.B.; Mordatch, I. Improving Factuality and Reasoning in Language Models through Multiagent Debate. In Proceedings of ICML, Vienna, Austria, 2024.</li>
+      <li value="14">Jiang, A.Q.; Sablayrolles, A.; Mensch, A.; et al. Mistral 7B. arXiv 2023, arXiv:2310.06825.</li>
+      <li value="15">Grattafiori, A.; Dubey, A.; Jauhri, A.; et al. The Llama 3 Herd of Models. arXiv 2024, arXiv:2407.21783.</li>
+      <li value="16">Mishra, M.; Stallone, M.; Zhang, G.; Shen, Y.; et al. Granite Code Models: A Family of Open Foundation Models for Code Intelligence. arXiv 2024.</li>
+      <li value="18">Climate Smart Agriculture Sourcebook; Food and Agriculture Organization of the United Nations. Available online: https://www.fao.org/climate-smart-agriculture-sourcebook/en/ (accessed on 12 November 2025).</li>
+      <li value="19">Radeva, I.; Popchev, I.; Doukovska, L.; Dimitrova, M. Web Application for Retrieval-Augmented Generation: Implementation and Testing. <em>Electronics</em> 2024, <em>13</em>, 1361.</li>
+      <li value="25">Guo, T.; Chen, X.; Wang, Y.; Chang, R.; et al. Large Language Model Based Multi-Agents: A Survey of Progress and Challenges. In Proceedings of IJCAI 2024.</li>
+      <li value="29">Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; et al. AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv 2023, arXiv:2308.08155.</li>
+      <li value="41">Hwang, C.-L.; Yoon, K. <em>Multiple Attribute Decision Making: Methods and Applications</em>; Springer: Berlin/Heidelberg, Germany, 1981.</li>
+      <li value="43">Saaty, R.W. The analytic hierarchy process—What it is and how it is used. <em>Math. Model.</em> 1987, <em>9</em>, 161–176.</li>
+      <li value="48">Kuncheva, L.I.; Whitaker, C.J. Measures of diversity in classifier ensembles and their relationship with the ensemble accuracy. <em>Mach. Learn.</em> 2003, <em>51</em>, 181–207.</li>
+</ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/electronics14244883">10.3390/electronics14244883</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

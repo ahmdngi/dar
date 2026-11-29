@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KA-RAG: دمج الرسوم المعرفية والتوليد المعزز بالاسترجاع الوكيلي لنموذج تعليمي ذكي للإجابة عن الأسئلة — DAR</title>
+<meta name="description" content="KA-RAG: Integrating Knowledge Graphs and Agentic Retrieval-Augmented Generation for an Intelligent Educational Question-Answering Model — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/ka-rag-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">KA-RAG: Integrating Knowledge Graphs and Agentic Retrieval-Augmented Generation for an Intelligent Educational Question-Answering Model</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">KA-RAG: دمج الرسوم المعرفية والتوليد المعزز بالاسترجاع الوكيلي لنموذج تعليمي ذكي للإجابة عن الأسئلة</h2>
+
+  <div class="paper-meta">
+    <span>👤 Fangqun Gao, Shu Xu, Weiyan Hao, Tao Lu</span>
+    <span>📄 Applied Sciences, 2025, Vol. 15(23), 12547</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app152312547">10.3390/app152312547</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يعيد الذكاء الاصطناعي التوليدي والنماذج اللغوية الكبيرة تشكيل أنظمة التعليم الذكية، لكن الحلول القائمة تعاني من تنظيم غير مهيكل للموارد ومحدودية قابلية التفسير ودقة استرجاع دون المثلى. تقدم هذه الدراسة KA-RAG، إطارًا للإجابة عن الأسئلة موجهًا للمقررات يدمج رسمًا معرفيًا (KG) مهيكلًا مع سير عمل RAG وكيلي (متحكم ToolPlanner ورسم معرفي للمقرر واسترجاع متجهي). وفي مقرر التعرف على الأنماط للدراسات العليا حقق النظام دقة استرجاع 91.4% واتساقًا دلاليًا 87.6% وزمن استجابة متوسط 2.8 ثانية، مع مكاسب في كفاءة التعلم والرضا وفق استطلاعات المستخدمين [1]، [2]، [17].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تحل الدروس القائمة على النماذج اللغوية محل الأنظمة القواعدية عبر الاستدلال متعدد الخطوات واستخدام الأدوات [1]–[5]، لكن المعرفة البارامترية تتجمد عند التدريب مسببة هلوسات وإجابات متقادمة عن الاستعلامات التعليمية الكثيفة المعرفة [6]–[8]. يؤسس التوليد المعزز بالاسترجاع التوليد في أدلة خارجية عبر مسترجع R(q) ومولد y = G(q, R(q)) [17]–[20]، لكن الاسترجاع المتجهي وحده يفقد العلاقات على مستوى الكيانات منتجًا تكرارًا وضعف تماسك بين المقاطع.</p>
+    <p>وترمز الرسوم المعرفية الكيانات والعلاقات كثلاثيات بنماذج مثل TransE [23] وR-GCN [24]، [25]، ممثلة التسلسلات الهرمية للمقررات واعتمادياتها [26]–[30]، لكن طوبولوجيا الرسم الساكنة تستجيب بصعوبة للاستعلامات المفتوحة. وتحفز المتحكمات الوكيلية (ReAct وToolformer) التي تخطط لاستدعاءات أدوات متعددة الخطوات [14] توليفة KA-RAG: متحكم لغوي (ToolPlanner) يختار أدوات الاسترجاع ويدمج الأدلة الدلالية الكثيفة مع العلائقية الرمزية [15]، [16]. وتمتد المساهمات من البنية الموحدة ومخطط الرسم البيداغوجي والدمج الهجين الديناميكي إلى التحقق التجريبي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>يوسع FiD [20] وRankRAG [21] خط أنابيب RAG ثنائي المرحلة بانتباه الدمج في فك التشفير وإعادة الترتيب وتحسين السياق الطويل [22]. ويوفر تضمين الرسم المعرفي (TransE [23] وR-GCN [24]، [25]) مع تطبيقاته التعليمية [26]–[30] استدلالًا علائقيًا، بينما تجمع الشبكات العصبية للرسوم دلالات الجوار — وهي نقاط قوة متكاملة يجمعها التصميم الهجين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. الطرق والمواد</h2>
+    <p>يجمع KA-RAG أربعة أنظمة فرعية: واجهة متجاوبة، ومتحكم ToolPlanner الوكيلي لكشف القصد واختيار الأدوات [15]، ورسم معرفي للمقرر بمخططات كيانات بيداغوجية وعلاقات متعددة المستويات، ومسترجع متجهي كثيف. وتوازن آلية الدمج الهجين ديناميكيًا بين الملاءمة العلائقية والدلالية [16]، ويدعم استرجاع الرسم مسارات متعددة القفزات (مقرر ← نقطة معرفية ← موارد كالفيديو والأوراق).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج</h2>
+    <p>قيّم خبيران خمسين سؤالًا خاصًا بالمقرر بإجابات مرجعية (حُسمت الخلافات بالنقاش) على الدقة والاتساق الدلالي ثلاثي المستويات والوضوح التفسيري وزمن الاستجابة ورضا الطلاب. بلغ KA-RAG دقة استرجاع 91.4% واتساقًا دلاليًا 87.6% (تام + جزئي) بزمن متوسط 2.8 ثانية، متفوقًا على متغيري المتجه وحده والرسم وحده في دراسات الاستئصال.</p>
+    <p>وأبلغ الطلاب المستطلعون عن تحسن كبير في كفاءة التعلم والرضا، معزين المكاسب إلى إجابات قابلة للتفسير وواعية بالسياق تتعقب الإجابات إلى نقاط المعرفة والموارد المرتبطة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الأثر العملي والآثار</h2>
+    <p>بتوحيد الاستدلال الرمزي للرسوم مع الاسترجاع الكثيف تحت تنسيق وكيلي [14]–[16]، يقدم KA-RAG مسارًا عمليًا نحو تدريس مؤسس بالمعرفة: مسارات تعلم قابلة للتفسير ورسوم مقررات قابلة لإعادة الاستخدام وإجابة مناسبة للاستخدام الصفي الآني.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الاستنتاجات</h2>
+    <p>يُظهر KA-RAG أن دمج الرسم المعرفي مع RAG الوكيلي يحسن جوهريًا الدقة والاتساق وزمن الاستجابة والرضا للإجابة عن أسئلة المقررات. ويشمل العمل المستقبلي رسومًا متعددة المقررات وتحديثات ديناميكية ودراسات طولية لنتائج التعلم.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Generative AI and large language models are reshaping intelligent educational systems, yet existing solutions suffer from unstructured resource organization, limited interpretability, and suboptimal retrieval precision. This study introduces KA-RAG, a course-oriented question-answering framework integrating a structured knowledge graph (KG) with an Agentic-RAG workflow (ToolPlanner controller, course KG, vector retrieval). On a graduate-level Pattern Recognition course, KA-RAG achieves 91.4% retrieval accuracy, 87.6% semantic consistency, and 2.8 s average latency, with user surveys showing gains in learning efficiency and satisfaction [1], [2], [17].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>LLM-based tutors are displacing rule-driven systems through multi-step reasoning and tool use [1]–[5], but parametric knowledge is frozen at training time, causing hallucinations and outdated answers on knowledge-intensive educational queries [6]–[8]. Retrieval-Augmented Generation grounds generation in external evidence via a retriever R(q) and generator y = G(q, R(q)) [17]–[20], yet vector-only retrieval misses entity-level relations, producing redundancy and weak coherence across passages.</p>
+    <p>Knowledge graphs encode entities and relations as triples with models such as TransE [23] and R-GCN [24], [25], representing course hierarchies and dependencies [26]–[30], but static KG topology responds poorly to open-ended queries. Agentic controllers (ReAct, Toolformer) that plan multi-step tool invocations [14] motivate the KA-RAG synthesis: an LLM controller (ToolPlanner) selecting retrieval tools and fusing dense semantic with symbolic relational evidence [15], [16]. Contributions span the unified architecture, the pedagogical KG schema, dynamic hybrid fusion, and empirical validation.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>RAG's dual-stage pipeline is extended by FiD [20] and RankRAG [21] with fusion-in-decoder attention, re-ranking, and long-context optimization [22]. KG embedding (TransE [23], R-GCN [24], [25]) plus educational KG applications [26]–[30] supply relational reasoning, while message-passing GNNs aggregate neighborhood semantics — complementary strengths the hybrid design combines.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methods and Materials</h2>
+    <p>KA-RAG couples four subsystems: a responsive interface, the ToolPlanner agent controller for intent detection and tool selection [15], a course knowledge graph with pedagogically grounded entity schemas and multi-level relations, and a dense vector retriever. The hybrid fusion mechanism dynamically weights relational versus semantic relevance [16], and KG retrieval supports multi-hop paths (Course → Knowledge Point → Resources such as videos and papers).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results</h2>
+    <p>Fifty course-specific questions with expert reference answers were evaluated by two subject-matter experts (disagreements resolved by discussion) on accuracy, three-level semantic consistency, explanatory clarity, latency, and student satisfaction. KA-RAG reaches 91.4% retrieval accuracy and 87.6% semantic consistency (fully + partially consistent) at 2.8 s mean latency, outperforming vector-only and KG-only variants in ablations.</p>
+    <p>Surveyed students report significant improvements in learning efficiency and satisfaction, attributing gains to interpretable, context-aware responses that trace answers to course knowledge points and linked resources.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Practical Impact and Implications</h2>
+    <p>By uniting symbolic graph reasoning with dense retrieval under agentic orchestration [14]–[16], KA-RAG offers a practical pathway toward knowledge-grounded tutoring: interpretable learning paths, reusable course KGs, and responsive QA suitable for real-time classroom use.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions</h2>
+    <p>KA-RAG demonstrates that KG + Agentic-RAG integration substantially improves accuracy, consistency, latency, and satisfaction for course QA. Future work includes multi-course graphs, dynamic KG updates, and longitudinal learning-outcome studies.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] García-Méndez, S.; et al. A Review on the Use of Large Language Models as Virtual Tutors. <i>Sci. Educ.</i> <b>2025</b>, <i>34</i>, 877–892.</li>
+      <li>[2] Shen, S. Application of Large Language Models in the Field of Education. <i>Theor. Nat. Sci.</i> <b>2024</b>, <i>34</i>, 1163.</li>
+      <li>[6] Wang, T.; et al. LLM-Powered Multi-Agent Framework for Goal-Oriented Learning in Intelligent Tutoring Systems. <i>arXiv</i> <b>2025</b>, arXiv:2501.15749.</li>
+      <li>[14] Agentic reasoning frameworks (ReAct, Toolformer): LLM controllers planning multi-step tool invocations.</li>
+      <li>[15] ToolPlanner: LLM-based controller for query-intent detection, retrieval-tool selection, and evidence fusion.</li>
+      <li>[16] Hybrid fusion strategy integrating dense semantic retrieval with symbolic relational cues.</li>
+      <li>[17] RAG architecture: dual-stage retrieve-then-generate pipeline grounding LLM outputs in external evidence.</li>
+      <li>[20] FiD: fusion-in-decoder attention for evidence aggregation.</li>
+      <li>[21] RankRAG: contextual re-ranking for retrieval-augmented generation.</li>
+      <li>[23] TransE: translating embeddings for knowledge-graph representation.</li>
+      <li>[24] R-GCN: relational graph convolutional networks for symbolic structures.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app152312547">10.3390/app152312547</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ما وراء مساعدة المقتطفات: إطار متمركز حول سير العمل لتوليد الشيفرة الشامل بالذكاء الاصطناعي — DAR</title>
+<meta name="description" content="Beyond Snippet Assistance: A Workflow-Centric Framework for End-to-End AI-Driven Code Generation — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/beyond-snippet-computers/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Beyond Snippet Assistance: A Workflow-Centric Framework for End-to-End AI-Driven Code Generation</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">ما وراء مساعدة المقتطفات: إطار متمركز حول سير العمل لتوليد الشيفرة الشامل بالذكاء الاصطناعي</h2>
+
+  <div class="paper-meta">
+    <span>👤 Vladimir Sonkin, Cătălin Tudose</span>
+    <span>📄 Computers 2025, Vol. 14(3), 94</span>
+    <span>🔗 <a href="https://doi.org/10.3390/computers14030094">10.3390/computers14030094</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>رفعت أدوات مثل GitHub Copilot وCursor الإنتاجية باقتراحات المقتطفات الفورية [1]، [2]، لكنها تساعد في مهام معزولة دون أتمتة سيرورات معقدة متعددة الخطوات. تقدم هذه الورقة إطار ذكاء متمركزًا حول سير العمل يمتد من جمع المتطلبات إلى توليد الشيفرة والتحقق والدمج بإشراف المطور. والابتكارات الرئيسية: اكتشاف السياق الآلي الذي يختار عناصر قاعدة الشيفرة ذات الصلة لدقة النموذج؛ وخط تنفيذ منظم بلغة خط أنابيب الموجهات (PPL) للتحسين التكراري؛ وآليات شفاء ذاتي تولد الاختبارات وتكشف الأخطاء وتطلق التراجع وتعيد توليد الشيفرة المعيبة؛ ودمج بمساعدة الذكاء يحفظ التعديلات اليدوية. وتفيد دراسة مقارنة مع JAIG، وهو تطبيق مرجعي بجافا، بمراجعات أسرع 92% وإنشاء اختبارات أسرع 96% وتوثيق مؤتمت بالكامل وخفض أخطاء الترجمة من 8% إلى 2% واتساق مخرجات 96%.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تقدم أدوات الترميز بمساعدة الذكاء اقتراحات واعية بالسياق تعزز الإنتاجية، لكنها تظل محصورة في إكمالات معزولة [1]، [2]. وتخفف التقييمات التجريبية من الحماس: ولّد Copilot شيفرة صالحة بنسبة نجاح 91.5% في أحد التقييمات [16]، بينما وجدت دراسات توليد الاختبارات 45.28% فقط من الاختبارات ناجحة ضمن مجموعة قائمة — و92.45% فاشلة أو معطوبة أو غير صالحة دونها [19]. وترسم مراجعات مكملة دور الذكاء المتوسع عبر دورة الحياة [22] وتجادل بأن الحدود التالية عمليات تطوير معززة بالذكاء لا إكمال تلقائي أذكى [24]. والقطعة المفقودة إطار منظم يسلسل الموجهات ويتحقق من المخرجات ويدمج النتائج في قواعد شيفرة متطورة بأدنى تدخل بشري.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>تؤطر دراسات البرمجة الثنائية Copilot كمتعاون لا كمرجع معصوم [13]، وتفهرس دراسات الاستخدام توقعات الممارسين ونقاط الاحتكاك [16]. وتكشف أبحاث توليد الاختبارات اعتماد اختبارات الذكاء على المجموعة القائمة [19]. ويبني الإطار على أفكار هندسة التدفق التي تعامل تسلسل الموجهات تخصصًا هندسيًا، كما يمثلها AlphaCodium [21]، وعلى نماذج التطوير الذاتية مثل AutoDev التي تخطط وتنفذ وتتحقق من مهام متعددة الخطوات [20]. وتتأصل مفاهيم الشفاء الذاتي في أدبيات تخليق الأنظمة ذاتية الشفاء [36]، بينما يتموضع العمل طبقة عمليات فوق سيرورات معززة بالذكاء متصورة للمجال [24].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. الإطار: اللبنات وPPL وJAIG</h2>
+    <p>تمكّن أربع لبنات أساسية كل ما فوقها: تضمين الملفات/المجلدات في الموجهات، والتحليل الآلي للاستجابات وتنظيم الملفات، والتراجع الآلي، واكتشاف السياق الآلي. ولغة خط أنابيب الموجهات (PPL) صيغة نصية تصريحية لأتمتة متعددة الخطوات يُغذي فيها مخرج موجه المدخل التالي، بتوجيهات مثل ‎#repeat-if‎ لشروط الإعادة و‎#save-to‎ لوجهات المخرجات، مع عناصر نائبة وقوالب قابلة لإعادة الاستخدام. وأما JAIG، التطبيق المرجعي بجافا، فيؤتمت التوليد وتنفيذ سيرورات PPL والتحقق مع التراجع وتوليد الاختبارات وتنفيذها والدمج القائم على الفروق الذي لا يكتب فوق التعديلات اليدوية أبدًا؛ بينما يظل اكتشاف السياق وتخليق سيرورات العمل قيد التطوير.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. الخوارزميات الأساسية</h2>
+    <p>يعمل اكتشاف السياق الآلي بخطوتين: أولًا يولد فهرس مشروع — جدول محتويات الأصناف والواجهات والواجهات البرمجية ووحدات منطق الأعمال والمخططات والاعتماديات — ثم يحلل الطلب ويتتبع اعتماديات الأصناف والدوال ويجمع الحد الأدنى الكافي من السياق (مثلًا لدعم المصادقة متعددة العوامل: UserService مع UserRepository وAuthController وSecurityConfig، مستبعدًا الباقي). وتأخذ خوارزمية التراجع لقطة للشيفرة قبل تطبيق تعديلات الذكاء، وتعيد التوليد عند فشل التحقق، وتعيد الفحص عبر الترجمة والتحليل الساكن والاختبارات حتى النجاح أو التصعيد للبشري. ويسلسل التنفيذ متعدد الخطوات هذه الأوليات ليصبح مخرج كل مرحلة المتحقق منه مدخل المرحلة التالية المؤسس.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. نتائج التقييم</h2>
+    <p>وجدت دراسة مقارنة بين مطورين موثقة في JIRA أن المهام المنظمة عالية القابلية للأتمتة: توليد التوثيق مؤتمت بالكامل 100%، وتوليد اختبارات الوحدة 95%، وإنشاء نقاط النهاية API ‏90%، ومراجعة الشيفرة 80%، بينما ما يزال تطبيق منطق الأعمال (30%) وإصلاحات الأخطاء البسيطة (20%) والمعقدة (0%) يحتاج البشر. وبلغ توفير الزمن 92% في مراجعة الشيفرة و96% في إنشاء الاختبارات وأتمتة كاملة لتحديثات التوثيق. وخفض الشفاء الذاتي أخطاء الترجمة من 8% إلى 2%، ورفع معدلات التطبيق الصحيح من 87% إلى 97%، وحافظ JAIG على اتساق وظيفي 96% عبر التشغيلات. وحلت تعديلات سير العمل — ضبط القواعد أو إضافة خطوات كالتوثيق الآلي للنقاط الجديدة — محل إعادة الهيكلة اليدوية، مع ترحيل أسرع 80%.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة والخاتمة</h2>
+    <p>تتركز الأتمتة حيث المهام متكررة وقابلة للتحقق؛ وما يزال العمل المعقد المعتمد على السياق يفضل المحادثة التقليدية مع الذكاء على الخطوط الصارمة، ومن المتوقع اتساع المكاسب مع تحسن النماذج. وتخلص الدراسة إلى أن النهج المتمركز حول سير العمل ذاتي الشفاء والقائم على PPL يحقق مكاسب مقاسة في الكفاءة والموثوقية وقابلية التوسع — بنجاح ترجمة 99% بعد التحسين — مع إبقاء المطورين مشرفين لا منفذين. وتستهدف الأعمال المستقبلية اكتشاف السياق الكامل والتخليق الآلي لسيرورات العمل والتقدم نحو تطوير بالذكاء مستقل متزايد وقابل للتحقق [20]، [21]، [24].</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Tools such as GitHub Copilot and Cursor raised productivity through real-time snippet suggestions [1], [2], but they assist isolated tasks without automating complex multi-step workflows. This paper introduces a workflow-centric AI framework spanning requirements gathering, code generation, validation, and integration under developer oversight. Key innovations are automatic context discovery selecting the relevant codebase elements for LLM accuracy; a structured execution pipeline in Prompt Pipeline Language (PPL) for iterative refinement; self-healing mechanisms that generate tests, detect errors, trigger rollbacks, and regenerate faulty code; and AI-assisted merging that preserves manual modifications. A comparative study with JAIG, a Java reference implementation, reports 92% faster reviews, 96% faster test creation, fully automated documentation, compilation errors cut from 8% to 2%, and 96% output consistency.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>AI-assisted coding tools provide context-aware suggestions that boost productivity, yet they remain confined to isolated completions [1], [2]. Empirical assessments temper the hype: Copilot generated valid code with 91.5% success in one assessment [16], while test-generation studies found only 45.28% of tests passing within an existing suite &mdash; and 92.45% failing, broken, or unusable without one [19]. Complementary reviews chart AI&rsquo;s expanding role across the lifecycle [22] and argue the next frontier is AI-augmented development processes rather than smarter autocomplete [24]. The missing piece is a structured framework that chains prompts, validates outputs, and merges results into evolving codebases with minimal human intervention.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Pair-programming studies frame Copilot as a collaborator rather than an oracle [13], and usage studies catalog practitioner expectations and friction points [16]. Test-generation research exposes the suite-dependence of AI tests [19]. The framework builds on flow-engineering ideas that treat prompt chaining as an engineering discipline, exemplified by AlphaCodium [21], and on autonomous-development prototypes such as AutoDev that plan, execute, and validate multi-step tasks [20]. Self-healing concepts are grounded in synthesis literature on self-healing systems [36], while the work positions itself as the process layer above AI-augmented workflows envisioned for the field [24].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Framework: Blocks, PPL, and JAIG</h2>
+    <p>Four basic building blocks enable everything above them: file/folder inclusion in prompts, automated response parsing and file organization, automatic rollbacks, and automatic context discovery. The Prompt Pipeline Language (PPL) is a declarative scripting format for multi-step automation in which one prompt&rsquo;s output feeds the next, with directives such as #repeat-if for retry conditions and #save-to for output destinations, plus placeholders and reusable templates. JAIG, the Java reference implementation, automates generation, PPL-driven workflow execution, validation with rollback, test generation and execution, and diff-based merging that never overwrites manual edits; context discovery and workflow synthesis remain under development.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Core Algorithms</h2>
+    <p>Automatic context discovery works in two steps: first it generates a project index &mdash; a table of contents of classes, interfaces, APIs, business-logic modules, schemas, and dependencies &mdash; then it parses the request, traces class and function dependencies, and assembles the minimal sufficient context (e.g., for multi-factor-authentication support: UserService plus UserRepository, AuthController, and SecurityConfig, excluding the rest). The rollback algorithm snapshots code before applying AI edits, regenerates on validation failure, and re-checks through compilation, static analysis, and tests until success or human escalation. Multi-step execution chains these primitives so each stage&rsquo;s verified output becomes the next stage&rsquo;s grounded input.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Evaluation Results</h2>
+    <p>A two-developer comparative study logged in JIRA found structured tasks highly automatable: documentation generation 100% fully automated, unit test generation 95%, API endpoint creation 90%, and code review 80%, while business-logic implementation (30%), simple bug fixes (20%), and complex bug fixes (0%) still need humans. Time savings reached 92% in code review, 96% in test creation, and full automation of documentation updates. Self-healing cut compilation errors from 8% to 2%, raised correct-implementation rates from 87% to 97%, and JAIG held 96% functional consistency across runs. Workflow edits &mdash; adjusting rules or adding steps such as auto-documenting new endpoints &mdash; replaced manual refactoring, with one migration running 80% faster.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion and Conclusions</h2>
+    <p>Automation concentrates where tasks are repetitive and verifiable; complex, context-dependent work still favors conventional AI chat over rigid pipelines, and gains are expected to widen as models improve. The study concludes that a workflow-centric, self-healing, PPL-driven approach delivers measured efficiency, reliability, and scalability gains &mdash; 99% compilation success after refinement &mdash; while keeping developers as overseers rather than executors. Future work targets full context discovery, automatic workflow synthesis, and progression toward increasingly autonomous yet verifiable AI-driven development [20], [21], [24].</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>[1] GitHub Copilot. Available online: https://github.com/features/copilot (accessed on 1 March 2025).</li>
+      <li>[2] Cursor, the AI Code Editor. Available online: https://www.cursor.com/ (accessed on 1 March 2025).</li>
+      <li>[13] Imai, S. Is GitHub Copilot a Substitute for Human Pair-programming? In An Empirical Study. In Proceedings of the ACM/IEEE 44th International Conference on Software Engineering: Companion Proceedings, Pittsburgh, PA, USA, 22&ndash;24 May 2022; pp. 319&ndash;321.</li>
+      <li>[16] Yetistiren, B.; Ozsoy, I.; Tuzun, E. Assessing the Quality of GitHub Copilot&rsquo;s Code Generation. In Proceedings of the 18th International Conference on Predictive Models and Data Analytics in Software Engineering, Singapore, 17 November 2022; pp. 62&ndash;71.</li>
+      <li>[19] El Haji, K.; Brandt, C.; Zaidman, A. Using GitHub Copilot for Test Generation in Python: An Empirical Study. In Proceedings of the 2024 IEEE/ACM International Conference on Automation of Software Test, Lisbon, Portugal, 15&ndash;16 April 2024; pp. 45&ndash;55.</li>
+      <li>[20] Tufano, M.; Agarwal, A.; Jang, J.; Moghaddam, R.Z.; Sundaresan, N. AutoDev: Automated AI-Driven Development. arXiv 2024, arXiv:2403.08299.</li>
+      <li>[21] Ridnik, T.; Kredo, D.; Friedman, I. Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering. arXiv 2024, arXiv:2401.08500.</li>
+      <li>[22] Alenezi, M.; Akour, M. AI-Driven Innovations in Software Engineering: A Review of Current Practices and Future Directions. <em>Appl. Sci.</em> 2025, 15, 1344.</li>
+      <li>[24] Ozkaya, I. The Next Frontier in Software Development: AI-Augmented Software Development Processes. <em>IEEE Softw.</em> 2023, 40, 4&ndash;9.</li>
+      <li>[36] Ghosh, D.; Sharman, R.; Rao, H.R.; Upadhyaya, S. Self-healing systems&mdash;Survey and synthesis. <em>Decis. Support Syst.</em> 2007, 42, 2164&ndash;2185.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/computers14030094">10.3390/computers14030094</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>
