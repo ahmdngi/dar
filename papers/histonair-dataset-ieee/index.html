@@ -147,18 +147,19 @@ body[dir="rtl"] .class-list { justify-content: flex-start; }
 <div class="lang-content ar active">
   <section>
     <h2>ملخص المجموعة</h2>
-    <p>مجموعة بيانات HISTonAIR هي معيار واسع النطاق للتجزئة الدلالية للصور الجوية التاريخية. بُنيت من أرشيف Norge i Bilder وخرائط الغطاء الأرضي المُعتمدة سابقًا، وتحتوي على ما يقرب من 3.46 مليون صورة مقطعية (باتش) مطابقة جيولوجيًا بحجم 512×512 بكسل بتدرج الرمادي مع تعليقات توضيحية على مستوى البكسل. يتم توزيع كل عينة كزوج من tensors بايثون (الصورة وقناع التسمية)، مما يتيح الاستخدام المباشر في سير عمل التعلم العميق. تغطي المجموعة ست فئات للغطاء الأرضي: المناطق الحضرية، الغطاء النباتي، المسطحات المائية، الأراضي الرطبة، الأراضي الزراعية، والأراضي الجرداء.</p>
+    <p>تُعد مجموعة الصور الجوية التاريخية النرويجية للغطاء الأرضي معيارًا واسع النطاق للتجزئة الدلالية للصور الجوية الأرشيفية. بُنيت من أرشيف Norge i Bilder وخرائط الغطاء الأرضي المُتحقق منها سابقًا، وتحتوي على ما يقرب من 3.46 مليون رقعة صور رمادية مُصححة تقويميًا (أورثو) بمقاس 512×512 مع تعليقات توضيحية على مستوى البكسل. تُوزَّع كل عينة كزوج من موترات PyTorch (الصورة وقناع التسمية)، مما يتيح الاستخدام المباشر في سير عمل التعلم العميق. تغطي المجموعة ست فئات للغطاء الأرضي: المناطق الحضرية، والغطاء النباتي، والمياه، والأراضي الرطبة، والأراضي الزراعية، والأراضي الجرداء. ومن خلال التركيز على الصور التاريخية أحادية اللون، تعالج المجموعة فجوة حرجة بين معايير RGB الحديثة وبيانات الأرشيف الواقعية، حيث تجعل التباينات الإشعاعية واختلافات الاقتناء ومحدودية البيانات الوصفية عملية النمذجة أكثر تحديًا. تدعم المجموعة مهام مثل رسم خرائط الغطاء الأرضي، وتحليل التغير البيئي، وإعادة بناء المشهد على المدى الطويل. وهي مناسبة لتطوير وتقييم نماذج التجزئة، واستراتيجيات التعلم الانتقالي، وطرق معالجة اختلال التوازن بين الفئات، وتوفر أساسًا متينًا لأبحاث الاستشعار عن بُعد القابلة للتكرار على الصور الجوية التاريخية.</p>
   </section>
 
   <section>
     <h2>المواصفات الرئيسية</h2>
     <table class="specs-table">
-      <tr><th>الحجم</th><td>~3.46 مليون صورة مقطعية</td></tr>
+      <tr><th>الحجم</th><td>~3.46 مليون رقعة صور؛ أرشيف HISTonAIR.7z (الحجم: 374.15 غيغابايت)</td></tr>
       <tr><th>أبعاد الصورة</th><td>512×512 بكسل، تدرج رمادي (3 قنوات)</td></tr>
-      <tr><th>التنسيق</th><td>PyTorch tensors (.pt)</td></tr>
+      <tr><th>التنسيق</th><td>موترات PyTorch (.pt): قاموس بمفاتيح image بشكل [3, 512, 512]، وlabel بشكل [512, 512] (معرفات فئات صحيحة 0–5)، وsource_id (معرف الصورة الأصلية)</td></tr>
       <tr><th>مستوى التعليق</th><td>بكسل (6 فئات)</td></tr>
       <tr><th>المصدر</th><td>أرشيف Norge i Bilder</td></tr>
-      <tr><th>الترخيص</th><td>وصول مفتوح — IEEE DataPort</td></tr>
+      <tr><th>الترخيص</th><td>المشاع الإبداعي — نَسب المصنّف (CC BY 4.0)</td></tr>
+      <tr><th>التمويل</th><td>مجلس أبحاث النرويج (RCN)، رقم المنحة 319925</td></tr>
     </table>
   </section>
 
@@ -175,8 +176,62 @@ body[dir="rtl"] .class-list { justify-content: flex-start; }
   </section>
 
   <section>
+    <h2>استخدام المجموعة</h2>
+    <h3>إشعار تحديث (21.03.2026)</h3>
+    <p>حُدِّثت حزمة المجموعة بتاريخ 21.03.2026. أُزيلت طبقة الأرشيف المتداخلة الإضافية (.tar) لتبسيط الاستخراج. تُقدَّم النسخة الحالية كحزمة أرشيف مباشرة لتسهيل الاستخدام. هام: أُنشئ هذا الأرشيف باستخدام 7z ZS (بنية تدعم Zstandard). يُرجى استخدام 7z ZS للاستخراج لتجنب مشكلات التوافق.</p>
+    <h3>1. متطلبات المجموعة</h3>
+    <p>PyTorch 1.8 أو أحدث؛ Python 3.7 أو أحدث؛ يُوصى بوحدة معالجة رسومات (GPU) تدعم CUDA للتدريب.</p>
+    <h3>2. تحميل عينة واحدة</h3>
+    <p>يحتوي كل ملف .pt على قاموس بثلاثة مفاتيح: image بشكل [3, 512, 512] (تدرج رمادي مُكرر إلى 3 قنوات)، وlabel بشكل [512, 512] (معرفات فئات صحيحة 0–5)، وsource_id (معرف الصورة الأصلية كنص).</p>
+    <pre dir="ltr">import torch
+
+sample = torch.load("path/to/sample.pt")
+image = sample["image"]        # Shape: [3, 512, 512] - grayscale replicated to 3 channels
+label = sample["label"]        # Shape: [512, 512] - integer class IDs (0-5)
+source_id = sample["source_id"] # String - original image identifier</pre>
+    <h3>3. تسميات الفئات</h3>
+    <p>0 = مناطق حضرية؛ 1 = غطاء نباتي؛ 2 = مياه؛ 3 = أراضٍ رطبة؛ 4 = زراعة؛ 5 = أراضٍ جرداء.</p>
+    <h3>4. إنشاء محمّل بيانات بسيط</h3>
+    <p>تُرتَّب المسارات، ويُطبَّع كل مسار إلى (x, y) حيث تُطبَّع الصورة إلى [0,1] بالقسمة على 255.0، ثم تُنشأ كائنات DataLoader بحجم دفعة 16 مع الخلط وأربعة عمال تحميل.</p>
+    <pre dir="ltr">from torch.utils.data import Dataset, DataLoader
+import glob
+
+class SimpleDataset(Dataset):
+    def __init__(self, data_root):
+        self.paths = sorted(glob.glob(f"{data_root}/**/*.pt", recursive=True))
+    def __len__(self):
+        return len(self.paths)
+    def __getitem__(self, idx):
+        data = torch.load(self.paths[idx])
+        x = data['image'].float() / 255.0  # Normalize to [0,1]
+        y = data['label'].long()
+        return x, y
+
+dataset = SimpleDataset("path/to/tensors/")
+loader = DataLoader(dataset, batch_size=16, shuffle=True, num_workers=4)</pre>
+    <h3>5. تقسيم التدريب/التحقق/الاختبار</h3>
+    <p>لا تتضمن المجموعة تقسيمات مُعرَّفة مسبقًا. ينبغي للمستخدمين إنشاء التقسيمات حسب احتياجاتهم: يُوصى بنسبة 70% للتدريب و15% للتحقق و15% للاختبار. استخدم source_id لضمان بقاء الرقع المأخوذة من الصورة الأصلية نفسها ضمن التقسيم نفسه. وبدلًا من ذلك، قسِّم الملفات تسلسليًا للتبسيط.</p>
+    <h3>6. معالجة اختلال توازن الفئات</h3>
+    <p>تعكس المجموعة التوزيع الطبيعي للفئات مع اختلال كبير. يُنصح باستخدام: دالة خسارة مرجحة (CrossEntropyLoss مع أوزان عكس تكرارات الفئات)، أو أخذ عينات عشوائية مرجحة لدفعات متوازنة، أو الخسارة البؤرية (focal loss) للتنقيب عن الأمثلة الصعبة.</p>
+    <pre dir="ltr">weights = [w0, w1, w2, w3, w4, w5]  # Inverse of class frequencies
+criterion = nn.CrossEntropyLoss(weight=torch.tensor(weights))</pre>
+    <h3>7. اعتبارات الذاكرة</h3>
+    <p>قد تكون المجموعة الكاملة كبيرة (تحقق من إجمالي عدد الملفات). للتدريب واسع النطاق، استخدم IterableDataset لتحميل العينات أثناء التشغيل. اضبط num_workers في DataLoader حسب أنوية المعالج وذاكرة الوصول العشوائي المتاحة. استخدم pin_memory=True لنقل أسرع إلى GPU.</p>
+    <h3>8. التطبيع</h3>
+    <p>تُخزَّن الصور كقيم uint8 (0–255). اقسم على 255.0 للتطبيع إلى النطاق [0, 1]. الصور رمادية لكنها مخزنة كموترات ثلاثية القنوات للتوافق مع النماذج مُدرَّبة مسبقًا.</p>
+    <h3>9. استخدام البيانات الوصفية</h3>
+    <p>تحقق من ملفات .txt للبيانات الوصفية لفهم أصول الرقع. استخدم source_id لتجميع الرقع المأخوذة من الصورة الجوية التقويمية نفسها. مفيد للتحقق المتقاطع المكاني أو تجارب التكيف مع المجال.</p>
+    <h3>10. مثال لسير عمل التدريب</h3>
+    <p>أ. حمّل المجموعة مع تقسيم تدريب/تحقق؛ ب. أنشئ كائنات DataLoader بحجم دفعة مناسب؛ ج. عرِّف نموذج التجزئة (U-Net أو DeepLab وغيرهما)؛ د. استخدم CrossEntropyLoss مع أوزان الفئات؛ هـ. درِّب بمُحسِّن Adam ومعدل تعلم من 1e-3 إلى 1e-4؛ و. راقب IoU ودرجة F1 للتحقق؛ ز. طبِّق الإيقاف المبكر بناءً على خسارة التحقق.</p>
+    <h3>11. المشكلات الشائعة</h3>
+    <p>نفاد الذاكرة: قلِّل حجم الدفعة أو استخدم تراكم التدرج. بطء التحميل: زد num_workers أو استخدم IterableDataset. ضعف الأداء على الفئات الأقلية: استخدم الخسارة المرجحة أو فرط أخذ العينات (oversampling).</p>
+    <h3>12. الاتصال والدعم</h3>
+    <p>للأسئلة حول بنية المجموعة أو محتواها، راجع ملف README.md أو تواصل مع مؤلفي المجموعة عبر IEEE DataPort.</p>
+  </section>
+
+  <section>
     <h2>الوصول إلى المجموعة</h2>
-    <p>المجموعة متاحة للتحميل على IEEE DataPort. تتضمن التعليمات الكاملة لتحميل واستخدام البيانات في PyTorch.</p>
+    <p>نظرًا لحجم البيانات، يُوصى بالوصول إليها عبر سحابة AWS لتحسين الكفاءة. يلزم تسجيل الدخول للوصول إلى ملفات المجموعة (HISTonAIR.7z).</p>
     <a href="https://ieee-dataport.org/documents/histonair-historical-norwegian-aerial-imagery-land-cover-dataset" class="dataset-link" target="_blank">📥 تحميل من IEEE DataPort</a>
   </section>
 </div>
@@ -185,18 +240,19 @@ body[dir="rtl"] .class-list { justify-content: flex-start; }
 <div class="lang-content en">
   <section>
     <h2>Dataset Summary</h2>
-    <p>HISTonAIR is a large-scale benchmark for semantic segmentation of archival aerial photographs. Built from the Norge i Bilder archive and previously validated land-cover rasters, it contains approximately 3.46 million orthorectified 512×512 grayscale image patches with pixel-level annotations. Each sample is distributed as a PyTorch tensor pair (image and label mask), enabling direct use in deep learning workflows. The dataset covers six land-cover classes: Urban, Vegetation, Water, Wetland, Agriculture, and Bare Land.</p>
+    <p>The Historical Norwegian Aerial Imagery Land-Cover Dataset is a large-scale benchmark for semantic segmentation of archival aerial photographs. Built from the Norge i Bilder archive and previously validated land-cover rasters, it contains approximately 3.46 million orthorectified 512x512 grayscale image patches with pixel-level annotations. Each sample is distributed as a PyTorch tensor pair (image and label mask), enabling direct use in deep learning workflows. The dataset covers six land-cover classes: Urban, Vegetation, Water, Wetland, Agriculture, and Bare Land. By focusing on monochromatic historical imagery, it addresses a critical gap between modern RGB benchmarks and real-world archival data, where radiometric variability, acquisition differences, and limited metadata make modeling more challenging. The dataset supports tasks such as land-cover mapping, environmental change analysis, and long-term landscape reconstruction. It is suitable for developing and evaluating segmentation models, transfer-learning strategies, and class-imbalance handling methods, and provides a strong foundation for reproducible remote sensing research on historical aerial imagery.</p>
   </section>
 
   <section>
     <h2>Key Specifications</h2>
     <table class="specs-table">
-      <tr><th>Size</th><td>~3.46 million image patches</td></tr>
-      <tr><th>Image Dimensions</th><td>512×512 px, grayscale (3 channels)</td></tr>
-      <tr><th>Format</th><td>PyTorch tensors (.pt)</td></tr>
+      <tr><th>Size</th><td>~3.46 million image patches; HISTonAIR.7z archive (Size: 374.15 GB)</td></tr>
+      <tr><th>Image Dimensions</th><td>512x512 px, grayscale (3 channels)</td></tr>
+      <tr><th>Format</th><td>PyTorch tensors (.pt): dictionary with keys image of shape [3, 512, 512], label of shape [512, 512] (integer class IDs 0-5), and source_id (original image identifier)</td></tr>
       <tr><th>Annotation Level</th><td>Pixel-level (6 classes)</td></tr>
       <tr><th>Source</th><td>Norge i Bilder archive</td></tr>
-      <tr><th>License</th><td>Open Access — IEEE DataPort</td></tr>
+      <tr><th>License</th><td>Creative Commons Attribution (CC BY 4.0)</td></tr>
+      <tr><th>Funding</th><td>Research Council of Norway (RCN), Grant Number 319925</td></tr>
     </table>
   </section>
 
@@ -213,8 +269,62 @@ body[dir="rtl"] .class-list { justify-content: flex-start; }
   </section>
 
   <section>
+    <h2>Using the Dataset</h2>
+    <h3>Update Notice (21.03.2026)</h3>
+    <p>The dataset package was updated on 21.03.2026. The previous extra nested .tar layer was removed to simplify extraction. The current release is provided as a direct archive package for easier use. Important: This archive was created with 7z ZS (Zstandard-enabled build). Please use 7z ZS for extraction to avoid compatibility issues.</p>
+    <h3>1. Dataset Requirements</h3>
+    <p>PyTorch 1.8 or higher; Python 3.7 or higher; Recommended: CUDA-capable GPU for training.</p>
+    <h3>2. Loading a Single Sample</h3>
+    <p>Each .pt file contains a dictionary with three keys: image of shape [3, 512, 512] (grayscale replicated to 3 channels), label of shape [512, 512] (integer class IDs 0-5), and source_id (original image identifier as a string).</p>
+    <pre dir="ltr">import torch
+
+sample = torch.load("path/to/sample.pt")
+image = sample["image"]        # Shape: [3, 512, 512] - grayscale replicated to 3 channels
+label = sample["label"]        # Shape: [512, 512] - integer class IDs (0-5)
+source_id = sample["source_id"] # String - original image identifier</pre>
+    <h3>3. Class Labels</h3>
+    <p>0 = Urban; 1 = Vegetation; 2 = Water; 3 = Wetland; 4 = Agriculture; 5 = Bare Land.</p>
+    <h3>4. Creating a Simple DataLoader</h3>
+    <p>Paths are sorted, and each path maps to (x, y) where the image is normalized to [0,1] by dividing by 255.0. DataLoader objects are then created with batch size 16, shuffling, and four loading workers.</p>
+    <pre dir="ltr">from torch.utils.data import Dataset, DataLoader
+import glob
+
+class SimpleDataset(Dataset):
+    def __init__(self, data_root):
+        self.paths = sorted(glob.glob(f"{data_root}/**/*.pt", recursive=True))
+    def __len__(self):
+        return len(self.paths)
+    def __getitem__(self, idx):
+        data = torch.load(self.paths[idx])
+        x = data['image'].float() / 255.0  # Normalize to [0,1]
+        y = data['label'].long()
+        return x, y
+
+dataset = SimpleDataset("path/to/tensors/")
+loader = DataLoader(dataset, batch_size=16, shuffle=True, num_workers=4)</pre>
+    <h3>5. Train/Validation/Test Split</h3>
+    <p>The dataset does not include predefined splits. Users should create splits based on their needs: Recommended: 70% train, 15% validation, 15% test. Use source_id to ensure patches from the same original image stay in the same split. Alternatively, split files sequentially for simplicity.</p>
+    <h3>6. Handling Class Imbalance</h3>
+    <p>The dataset reflects natural class distribution with significant imbalance. Consider using: weighted loss function (CrossEntropyLoss with weights set to the inverse of class frequencies), weighted random sampler for balanced batches, or focal loss for hard example mining.</p>
+    <pre dir="ltr">weights = [w0, w1, w2, w3, w4, w5]  # Inverse of class frequencies
+criterion = nn.CrossEntropyLoss(weight=torch.tensor(weights))</pre>
+    <h3>7. Memory Considerations</h3>
+    <p>Full dataset may be large (check total file count). For large-scale training, use IterableDataset to load samples on-the-fly. Adjust num_workers in DataLoader based on available CPU cores and RAM. Use pin_memory=True for faster GPU transfer.</p>
+    <h3>8. Normalization</h3>
+    <p>Images are stored as uint8 values (0-255). Divide by 255.0 to normalize to [0, 1] range. Images are grayscale but stored as 3-channel tensors for compatibility with pretrained models.</p>
+    <h3>9. Metadata Usage</h3>
+    <p>Check metadata .txt files to understand patch origins. Use source_id to group patches from the same orthophoto. Useful for spatial cross-validation or domain adaptation experiments.</p>
+    <h3>10. Example Training Workflow</h3>
+    <p>a. Load dataset with train/val split; b. Create DataLoaders with appropriate batch size; c. Define segmentation model (U-Net, DeepLab, etc.); d. Use CrossEntropyLoss with class weights; e. Train with Adam optimizer, learning rate 1e-3 to 1e-4; f. Monitor validation IoU and F1 score; g. Apply early stopping based on validation loss.</p>
+    <h3>11. Common Issues</h3>
+    <p>Out of memory: Reduce batch size or use gradient accumulation. Slow loading: Increase num_workers or use IterableDataset. Poor performance on minority classes: Use weighted loss or oversampling.</p>
+    <h3>12. Contact and Support</h3>
+    <p>For questions about the dataset structure or content, refer to the README.md file or contact the dataset authors through IEEE DataPort.</p>
+  </section>
+
+  <section>
     <h2>Access the Dataset</h2>
-    <p>The dataset is available for download on IEEE DataPort. Full instructions for loading and using the data in PyTorch are included.</p>
+    <p>Due to the size of the data, accessing it via the AWS cloud is recommended for improved efficiency. Login is required to access the dataset files (HISTonAIR.7z).</p>
     <a href="https://ieee-dataport.org/documents/histonair-historical-norwegian-aerial-imagery-land-cover-dataset" class="dataset-link" target="_blank">📥 Download from IEEE DataPort</a>
   </section>
 </div>
