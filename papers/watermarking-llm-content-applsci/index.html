@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العلامة المائية الخفية: دراسة استطلاعية عن فجوة قابلية التحقق في العلامات المائية لنصوص الذكاء الاصطناعي — DAR</title>
+<meta name="description" content="The Invisible Watermark: A Pilot Study on the Verifiability Gap in AI Text Watermarking — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/watermarking-llm-content-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">The Invisible Watermark: A Pilot Study on the Verifiability Gap in AI Text Watermarking</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">العلامة المائية الخفية: دراسة استطلاعية عن فجوة قابلية التحقق في العلامات المائية لنصوص الذكاء الاصطناعي</h2>
+
+  <div class="paper-meta">
+    <span>👤 Selma Bulut, Adem Korkmaz, Selahattin Kosunalp, Vedat Tümen, Erdal Akin</span>
+    <span>📄 Applied Sciences, 2026, Vol. 16(20), 10335</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app162010335">10.3390/app162010335</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تُلزم المادة 50 من قانون الذكاء الاصطناعي الأوروبي مقدمي الذكاء التوليدي بوسم المحتوى التركيبي بصيغة قابلة للكشف. ويُنفَّذ هذا الالتزام عبر آلية خفية عن المستخدمين النهائيين. وتترك الفجوة الناتجة المساءلة حول التضليل وانتهاك حقوق النشر والثقة العامة دون معالجة تُذكر. تقدم هذه الورقة دراسة استطلاعية تسبر فجوة الشفافية–قابلية التحقق عبر تحليل وثائقي مقارن لخمسة مقدمين رئيسيين (Anthropic وOpenAI وGoogle وMeta وxAI) مقترنًا بتجربة استطلاعية تجريبية صغيرة لمتانة طريقة SynthID-Text مفتوحة المصدر على GPT-2. ويُظهر تحليل الوثائق أن الإفصاح التنظيمي لا يعادل آلية كشف قابلة للتحقق المستقل من أطراف ثالثة. وفي هذه التجربة الاستطلاعية، سجلت النصوص الموسومة درجات أعلى جوهريًا من النصوص غير الموسومة (t(38) = 15.94، p &lt; 0.001، d لكوهين = 5.04، ROC-AUC = 1.000؛ وعتبة يودن J المثلى = 0.533، محققة حساسية 100% وخصوصية 100% على هذه العينة السليمة غير المفسدة؛ وكان التصميم متمتعًا بقوة كافية (80%) فقط لآثار d بعتبة 0.91 أو أكبر. وأكد تحقق معايرة/اختبار منفصل على بيانات مستقلة محتجزة (n = 320) هذا التمييز ضمن إعداد التجربة (TPR عند FPR بحد أقصى 1% = 98.75%)، دون أن يعني التعميم خارجها. وتدهورت هذه الإشارة، المقاسة بكاشف غير مدرَّب، جوهريًا تحت اختبار إجهاد شديد مُصمَّم عمدًا (فساد 50% على مستوى الكلمات)، وهو تراجع أكدته مقارنات ثنائية مصححة بهولم عبر تسعة من أزواج مستويات الفساد العشرة (F(4, 56) = 98.39، p &lt; 0.001). وهذه نتائج أولية على نطاق استطلاعي؛ وتشير إلى أن توجيهات المادة 50 ينبغي أن تتطلب إبلاغًا معياريًا عن معدلات الخطأ ووصول كشف قابلًا للتدقيق المستقل، لا الإفصاح وحده. ونظرًا لصغر النماذج المفتوحة المصدر (GPT-2 مع استنساخ على Pythia-410M) والكاشف غير المدرَّب أساسًا (كاشف بايزي مدرَّب صغير النطاق لم يتفوق عليه على النص السليم) ومخطط العلامة الواحد ونوع الفساد التركيبي غالبًا (اختُبر شرط إعادة صياغة واحد قائم على نموذج)، تبقى هذه النتائج دليلًا أوليًا على نطاق استطلاعي يتطلب تعميمه على الأنظمة التجارية والكواشف المدرَّبة واسعة النطاق وعائلات العلامات الأخرى ومدى أوسع من هجمات إعادة الصياغة والترجمة الواقعية أبحاثًا مستقبلية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تطورت أخلاقيات الذكاء الاصطناعي إلى ميدان علمي كبير خلال العقد الماضي. فقد جادل باحثون بضرورة بناء القيود الأخلاقية داخل أنظمة الذكاء مباشرة بدل فرضها بعد النشر فقط [1]، ورسمت عدة مراجعات الشواغل المحورية للميدان من المساءلة إلى قابلية التفسير [2،3،4]. ويفهرس كاميلا وجاسروتيا المخاطر المحددة الناشئة عبر دورة تطوير الذكاء [8]، ويعامل رايان الثقة ذاتها متغيرًا أخلاقيًا محوريًا مرتبطًا مباشرة بموثوقية النظام [9].</p>
+    <p>والعلامة المائية استجابة تقنية ملموسة لشواغل الشفافية والمساءلة التي تثيرها هذه الأدبيات مرارًا. ففي أبسط صورها، تُضمِّن العلامة إشارة في المحتوى المولَّد بالذكاء لا تُدرَك في الاستخدام العادي لكن يمكن استرجاعها لاحقًا بكاشف مخصص، مما يتيح التحقق لاحقًا من الأصل التركيبي للمحتوى. ويتبنى المقدمون العلامات المائية لثلاثة أسباب متداخلة: تلبية متطلبات الإفصاح التنظيمية الناشئة، ومساعدة المنصات والباحثين على تحديد المحتوى التركيبي على نطاق واسع، والحفاظ على ثقة الجمهور في أصالة المحتوى المصادَف على الإنترنت.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>تؤكد أدبيات أخلاقيات الذكاء أن مبادئ كالشفافية والمساءلة وقابلية التفسير والعدالة أبعاد متميزة لكن مترابطة، وأن المبادئ عالية المستوى لا تحمل قوة إلزام حتى تُجرى عمليًا [32،33]. ويجادل متلشتات [33] بأن المبادئ وحدها غير كافية ويجب ترجمتها إلى معايير قابلة للقياس والتدقيق.</p>
+    <p>وتعتمد معظم طرق العلامات المائية النصية الحديثة على مبدأ توجيه احتمالات اختيار الرموز أثناء التوليد بناء على مفتاح خفي. فطريقة KGW التي اقترحها كيرشنباور وآخرون [12] تقسم المفردات إلى قائمتين خضراء وحمراء في كل خطوة توليد باستخدام دالة تجزئة مبنية على الرموز السابقة، معززة قليلًا احتمال الرموز الخضراء وتاركة نمطًا قابلًا للكشف إحصائيًا. وتوسع طريقة SynthID-Text من Google DeepMind [13] هذا المبدأ عبر آلية متعددة الطبقات تسمى أخذ العينات بالبطولة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية</h2>
+    <p>تتكون الدراسة من مكونين، أحدهما وثائقي/مقارن والآخر تجريبي. وكما سيُبرر أدناه، صُمم المكون التجريبي كدراسة استطلاعية لا يُقصد بها التعميم المباشر على الأنظمة التجارية.</p>
+    <p>وتتكون العينة من خمسة مقدمين رئيسيين للنماذج اللغوية: Anthropic/Claude وOpenAI/ChatGPT وGoogle/Gemini وMeta/Llama وxAI/Grok. وكانت معايير الاختيار الحصة السوقية والظهور العام وموقف كل مقدم تجاه مدونة الشفافية الأوروبية. ورُمز لكل مقدم: (أ) هل العلامة المائية النصية منفذة تقنيًا، (ب) كيف أُعلن الإفصاح، (ج) هل تُعرض آلية كشف متاحة لأطراف ثالثة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. النتائج</h2>
+    <p>حظي إعلان Anthropic في أغسطس 2026 بتغطية واسعة من كبريات الصحف. وتؤكد صفحة أخبار Anthropic ذاتها هذا الإعلان وتُظهر أن الطريقة مبنية على SynthID-Text. وتُظهر صفحات الإفصاح الخاصة بالمقدم أنه لم تُطلق أداة كشف لعموم الجمهور، لكن المقدم أطلق API للكشف في معاينة خاصة، مقصورًا على منظمات يصنفها مؤهلة بموجب قانون الاتحاد الأوروبي (المنظمون وإنفاذ القانون والإعلام ومدققو الحقائق والباحثون المستقلون والمنظمات التعليمية وجماعات المجتمع المدني الأوروبية)، مع وصف الوصول الأوسع بأنه مزمع توسيعه مع الوقت. فالكاشف موجود الآن (توافر الكاشف، متحقق لفئات المنظمات المؤهلة المسماة تحديدًا)، لكنه غير قابل للتدقيق المستقل من طرف ثالث عادي أو باحث أو صحفي غير منتسب أو مستخدم نهائي، لا يستطيع أي منهم كشف العلامة أو الطعن فيها أو التحقق منها مستقلًا عبر هذه القناة.</p>
+    <p>وفي هذه التجربة الاستطلاعية، سجلت النصوص الموسومة (M = 0.591، SD = 0.021) درجات أعلى جوهريًا إحصائيًا من النصوص غير الموسومة (M = 0.499، SD = 0.015)، t(38) = 15.94، p &lt; 0.001. وحجم الأثر كبير جدًا (d لكوهين = 5.04). ولإضفاء معنى عملي على اختبار فرق المتوسط، أُجري تحليل عتبة على بيانات العينة الأربعين نفسها (20 موسومًا و20 غير موسوم). فكانت ROC-AUC = 1.000. وعتبة التمييز المثلى J ليودن، المحسوبة مباشرة من منحنى ROC، هي 0.533؛ وعند هذه العتبة تكون الحساسية والخصوصية 100% (J = 1.00). وبعبارة أخرى، يستطيع حتى كاشف غير مدرَّب تمييز المجموعتين بدقة عالية في إعداد GPT-2 صغير النطاق هذا بمفتاح معلوم؛ لكن لا يمكن تعميم ذلك مباشرة على مجمعات النصوص الأكبر والأكثر تنوعًا في بيئات الإنتاج.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. المناقشة</h2>
+    <p>ويُسفر مكونا الدراسة معًا عن نتيجتين متعاضدتين. فعلى مستوى تحليل الوثائق، يُلاحَظ تباين منهجي بين الامتثال التنظيمي الظاهري (تقديم إفصاح) وقابلية التحقق الحقيقية على مستوى المستخدم (تقديم وسيلة كشف مستقلة). وعلى مستوى التجربة الاستطلاعية، فإن قابلية الكشف المقاسة بمفتاح معلوم معيار أضيق من التحقق المستقل الذي يمكن لطرف ثالث إجراؤه دون المفتاح. وتحت الفساد، تراجع ذلك لكنه بقي أعلى جوهريًا من المرجع غير الموسوم حتى فساد 30% (AUC = 0.917). ولم يقترب من مستوى المرجع إلا تحت اختبار الإجهاد الشديد المُصمَّم عمدًا بحذف 50% من الكلمات (AUC = 0.637).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المحددات</h2>
+    <p>وينبغي قراءة النتائج المبلغة في هذه الورقة على مستويين متميزين. فضمن إعداد التجربة ذاته (SynthID-Text مفتوح المصدر، ونماذج مفتوحة صغيرة، وكاشف المتوسط الموزون غير المدرَّب، ونص إنجليزي سليم)، تأكدت نتيجة قابلية الكشف المحورية على بيانات محتجزة: إذ طُبقت عتبة مختارة من مجموعة معايرة مستقلة مرة واحدة، دون تعديل، على مجموعة اختبار منفصلة. وهذا هو المعنى الوحيد الذي توصف فيه أي نتيجة في هذه الورقة بأنها تأكيدية. وخارج ذلك الإعداد، تبقى كل النتائج أولية على نطاق استطلاعي. حجم النموذج: أُجريت التجربة على نماذج مفتوحة المصدر صغيرة النطاق (GPT-2 بـ 124M معامل، وPythia-410M) لا على نماذج تجارية (Claude وGemini وعائلة GPT). والنتائج إثبات مفهوم بطبيعتها؛ ولم تُختبر قابلية التعميم على الأنظمة التجارية مباشرة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الاستنتاجات</h2>
+    <p>وبوصفه دراسة استطلاعية، يقدم هذا العمل دليلًا أوليًا لا قاطعًا عن قابلية التحقق من العلامات المائية في البيئات التجارية؛ وضمن إعدادها الاستطلاعي ذاته، تأكدت نتيجة قابلية الكشف المحورية على بيانات محتجزة. وقد فحصت هذه الدراسة التزام العلامات المائية النصية بموجب المادة 50 من قانون الذكاء الأوروبي عبر مكونين. ويُظهر المكونان معًا أن الامتثال التنظيمي على مستوى الإفصاح ليس الشيء ذاته كقابلية التحقق الحقيقية على مستوى المستخدم.</p>
+    <p>ونتائج تحليل الوثائق واضحة. فقد وقع أربعة مقدمين رئيسيين (Anthropic وOpenAI وGoogle وMeta) مدونة الاتحاد الأوروبي؛ وxAI هو المقدم الرئيسي الوحيد الذي لم يوقع. ولا تضمن المشاركة الطوعية في المدونة وجود أداة كشف مستقلة. وحتى تاريخ جمع البيانات، لا يقدم أي مقدم API كشف متاحًا بحرية لأطراف ثالثة. وGoogle هي الأقرب إلى قابلية التحقق العلمية، بشيفرة مفتوحة المصدر ومنشور محكَّم. وتحتل Anthropic وOpenAI موقعًا قويًا على مستوى الإفصاح لكن محدودًا في إتاحة الوصول التقني.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Article 50 of the EU AI Act requires generative AI providers to mark synthetic content in a detectable format. This obligation is carried out through a mechanism invisible to end users. The resulting gap leaves accountability around disinformation, copyright infringement, and public trust largely unaddressed. This paper reports a pilot study that probes this transparency–verifiability gap through a comparative document analysis of five major providers (Anthropic, OpenAI, Google, Meta, xAI) combined with a small-scale empirical robustness pilot of the open-source SynthID-Text method on GPT-2. The document analysis shows that regulatory disclosure does not equate to an independently verifiable detection mechanism for third parties. In this pilot experiment, watermarked texts scored significantly higher than unwatermarked texts (t(38) = 15.94, p &lt; 0.001, Cohen's d = 5.04, ROC-AUC = 1.000; Youden's J-optimal threshold = 0.533, yielding 100% sensitivity and 100% specificity on this intact (uncorrupted) sample; the design was adequately powered (80%) only for effects of d at least 0.91 or larger. A calibration/test-separated validation on independent held-out data (n = 320) confirmed this discrimination within the pilot setup (TPR at FPR at most 1% = 98.75%), without implying generalization beyond it. This signal, measured with an untrained detector, degraded substantially under a deliberately engineered high-severity stress test (50% word-level corruption), a decline confirmed by Holm-corrected pairwise comparisons across nine of the ten corruption-level pairs (F(4, 56) = 98.39, p &lt; 0.001). These are preliminary, pilot-scale findings; they indicate that Article 50 guidance should require standardized error-rate reporting and independently auditable detection access, not disclosure alone. Given the small open-source backbones (GPT-2, with a replication on Pythia-410M), the primarily untrained detector (a small-scale trained Bayesian detector did not outperform it on intact text), the single watermarking scheme, and the largely synthetic corruption type (only one model-based paraphrase condition was tested), these results remain preliminary, pilot-scale evidence whose generalization to commercial systems, large-scale trained detectors, other watermarking families, and a broader range of realistic paraphrase and translation attacks requires future research.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Artificial intelligence ethics has developed into a substantial field of scholarship over the past decade. Researchers have argued that ethical constraints should be built directly into AI systems rather than imposed only after deployment [1], and several overviews have mapped the field's central concerns, from accountability to explainability [2,3,4]. Kamila and Jasrotia catalog the specific risks that arise across the AI development lifecycle [8], and Ryan treats trust itself as a central ethical variable tied directly to a system's reliability [9].</p>
+    <p>Watermarking is one concrete technical response to the transparency and accountability concerns this literature repeatedly raises. In its simplest form, a watermark embeds a signal into AI-generated content that is imperceptible under ordinary use but can later be recovered by a dedicated detector, allowing the content's synthetic origin to be verified after the fact. Providers adopt watermarking for three overlapping reasons: to satisfy emerging regulatory disclosure requirements, to help platforms and researchers identify synthetic content at scale, and to preserve public trust in the authenticity of content encountered online.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>The AI ethics literature emphasizes that principles such as transparency, accountability, explainability, and fairness are distinct yet related dimensions, and that high-level principles carry no enforcement power until they are operationalized [32,33]. Mittelstadt [33] argues that principles alone are not sufficient and must be translated into measurable, auditable criteria.</p>
+    <p>Most modern text watermarking methods rely on the principle of steering token-selection probabilities during generation based on a hidden key. The KGW method proposed by Kirchenbauer et al. [12] splits the vocabulary into green and red lists at each generation step using a hash function based on prior tokens, slightly boosting the probability of green-list tokens and leaving a statistically detectable pattern. Google DeepMind's SynthID-Text method [13] extends this principle through a multi-layer mechanism called tournament sampling.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Method</h2>
+    <p>The study consists of two components, one documentary/comparative and the other experimental. As justified below, the experimental component is designed as a pilot study not intended to generalize directly to commercial systems.</p>
+    <p>The sample consists of five major LLM providers: Anthropic/Claude, OpenAI/ChatGPT, Google/Gemini, Meta/Llama, and xAI/Grok. The selection criteria were market share, public visibility, and each provider's stance toward the EU Transparency Code of Practice. For each provider, (a) whether text watermarking is technically implemented, (b) how the disclosure was made public, and (c) whether a detection mechanism accessible to third parties is offered were coded.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Results</h2>
+    <p>Anthropic's August 2026 announcement was widely reported by major press outlets. Anthropic's own news page confirms this announcement and shows that the method is based on SynthID-Text. Anthropic's own disclosure pages show that a general-public detection tool has not been released, but that the provider has released a detection API in private preview, restricted to organizations it categorizes as eligible under EU law (regulators, law enforcement, media, fact-checkers, independent researchers, educational organizations, and EU civil-society groups), with broader access described as planned to expand over time. A detector now exists (detector availability, satisfied for the specific eligible-organization categories named), but it is not independently auditable by an ordinary third party, an unaffiliated researcher or journalist, or an end user, none of whom can detect, contest, or independently verify the watermark themselves through this channel.</p>
+    <p>In this pilot experiment, watermarked texts (M = 0.591, SD = 0.021) scored statistically significantly higher than unwatermarked texts (M = 0.499, SD = 0.015), t(38) = 15.94, p &lt; 0.001. The effect size is very large (Cohen's d = 5.04). To give practical meaning to the mean-difference test, a threshold analysis was conducted on the same 40-sample data (20 watermarked, 20 unwatermarked). ROC-AUC was found to be 1.000. The Youden's J-optimal discrimination threshold, computed directly from the ROC curve, is 0.533; at this threshold, both sensitivity and specificity are 100% (J = 1.00). Even an untrained detector, in other words, can distinguish the two groups with high accuracy in this small-scale GPT-2 setup with a known key; this cannot be directly generalized, however, to the larger and more diverse text pools of production environments.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Discussion</h2>
+    <p>Taken together, the study's two components yield two mutually reinforcing findings. At the document-analysis level, a systematic divergence is observed between apparent regulatory compliance (making a disclosure) and genuine verifiability at the user level (offering an independent means of detection). At the empirical pilot level, detectability measured with a known key is a narrower criterion than the independent verification a third party could perform without the key. Under corruption, this declined but remained substantially above the unwatermarked reference through 30% corruption (AUC = 0.917). It approached the reference level only under the deliberately engineered high-severity stress test of 50% word deletion (AUC = 0.637).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Limitations</h2>
+    <p>The findings reported throughout this paper should be read at two distinct levels. Within the pilot setup itself (open-source SynthID-Text, small open-source backbones, an untrained Weighted Mean detector, intact English text), the central detectability result was confirmed on held-out data: a threshold selected on an independent calibration set was applied once, without adjustment, to a separate test set. This is the only sense in which any result in this paper is described as confirmatory. Beyond that setup, all findings remain preliminary and pilot-scale in nature. Model scale: the experiment was conducted on small-scale open-source models (GPT-2, 124M parameters, and Pythia-410M) rather than commercial models (Claude, Gemini, the GPT family). The findings are proof-of-concept in nature; generalizability to commercial systems was not directly tested.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>As a pilot study, this work offers preliminary rather than conclusive evidence about watermark verifiability in commercial settings; within its own pilot-scale setup, the central detectability result was confirmed on held-out data. This study examined the text watermarking obligation under Article 50 of the EU AI Act through two components. Together, the two components show that disclosure-level regulatory compliance is not the same thing as genuine user-level verifiability.</p>
+    <p>The document-analysis findings are clear. Four major providers (Anthropic, OpenAI, Google, Meta) have signed the EU Code of Practice; xAI is the only major provider that has not. Voluntary code participation does not guarantee the existence of an independent detection tool. As of the data-collection date, no provider offers a detection API freely accessible to third parties. Google is closest to scientific verifiability, with open-source code and a peer-reviewed publication. Anthropic and OpenAI occupy a position that is strong at the disclosure level but limited in technical accessibility.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Etzioni, A.; Etzioni, O. Incorporating ethics into artificial intelligence. <em>J. Ethics</em> 2017, 21, 403–418.</li>
+      <li>Kamila, M.; Jasrotia, S. Ethical issues in the development of artificial intelligence: Recognizing the risks. <em>Int. J. Ethics Syst.</em> 2023, 41, 45–63.</li>
+      <li>Ryan, M. In AI we trust: Ethics, artificial intelligence, and reliability. <em>Sci. Eng. Ethics</em> 2020, 26, 2749–2767.</li>
+      <li>Kirchenbauer, J.; Geiping, J.; Wen, Y.; Katz, J.; Miers, I.; Goldstein, T. A watermark for large language models. In Proceedings of the 40th International Conference on Machine Learning; PMLR: London, UK, 2023; Volume 202, pp. 17061–17084.</li>
+      <li>Dathathri, S.; See, A.; Ghaisas, S.; Huang, P.-S.; McAdam, R.; Welbl, J.; Bachani, V.; Kaskasoli, A.; Stanforth, R.; Matejovicova, T.; et al. Scalable watermarking for identifying large language model outputs. <em>Nature</em> 2024, 634, 818–823.</li>
+      <li>European Parliament and Council: Regulation (EU) 2024/1689 of 13 June 2024 Laying Down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act). <em>Official Journal of the European Union</em>. 2024.</li>
+      <li>European Commission. Code of Practice on Transparency of AI-Generated Content; Directorate-General for Communications Networks, Content and Technology: Brussels, Belgium, 2026.</li>
+      <li>Block, M.J. Transparency in human-AI interaction: An analysis of Article 50(1) AI Act. <em>Comput. Law Secur. Rev.</em> 2026, 61, 106327.</li>
+      <li>Floridi, L.; Cowls, J.; Beltrametti, M.; Chatila, R.; Chazerand, P.; Dignum, V.; Luetge, C.; Madelin, R.; Pagallo, U.; Rossi, F.; et al. AI4People—An ethical framework for a good AI society. <em>Minds Mach.</em> 2018, 28, 689–707.</li>
+      <li>Mittelstadt, B. Principles alone cannot guarantee ethical AI. <em>Nat. Mach. Intell.</em> 2019, 1, 501–507.</li>
+      <li>Grinbaum, A.; Adomaitis, L. The ethical need for watermarks in machine-generated language. arXiv 2022, arXiv:2209.03118.</li>
+      <li>Liu, A.; Pan, L.; Lu, Y.; Li, J.; Hu, X.; Wen, L.; King, I.; Yu, P.S. A survey of text watermarking in the era of large language models. <em>ACM Comput. Surv.</em> 2024, 57, 1–36.</li>
+      <li>Zhao, X.; Gunn, S.; Christ, M.; Fairoze, J.; Fabrega, A.; Carlini, N.; Garg, S.; Hong, S.; Nasr, M.; Tramer, F.; et al. SoK: Watermarking for AI-generated content. In Proceedings of the 2025 IEEE Symposium on Security and Privacy (SP); IEEE: Piscataway, NJ, USA, 2024; pp. 2621–2639.</li>
+      <li>Kirchenbauer, J.; Geiping, J.; Wen, Y.; Shu, M.; Saifullah, K.; Kong, K.; Fernando, K.; Saha, A.; Goldblum, M.; Goldstein, T. On the reliability of watermarks for large language models. In Proceedings of ICLR 2024, Vienna, Austria, 7–11 May 2024.</li>
+      <li>Krishna, K.; Song, Y.; Karpinska, M.; Wieting, J.; Iyyer, M. Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense. arXiv 2023, arXiv:2303.13408.</li>
+      <li>Han, X.; Li, Q.; Ni, J.; Zulkernine, M. Robustness assessment and enhancement of text watermarking for Google's SynthID. In Proceedings of TrustCom 2025; IEEE: Piscataway, NJ, USA, 2025; pp. 942–949.</li>
+      <li>Liang, Y.; Xiao, J.; Gan, W.; Yu, P.S. Watermarking techniques for large language models: A survey. <em>Artif. Intell. Rev.</em> 2024, 59, 74.</li>
+      <li>Anthropic. How Claude Marks AI-Generated Content. Anthropic Help Center. 2026.</li>
+      <li>Anthropic. How Claude's Text Watermark Works. 2026.</li>
+      <li>Pang, Q.; Hu, S.; Zheng, W.; Smith, V. No free lunch in LLM watermarking: Trade-offs in watermarking design choices. arXiv 2024, arXiv:2402.1618.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app162010335">10.3390/app162010335</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

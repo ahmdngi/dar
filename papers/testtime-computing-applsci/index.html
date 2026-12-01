@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التوجيه الديناميكي مغلق الحلقة لاستدلال النظام-2 التكيفي المحافظ على الهندسة — DAR</title>
+<meta name="description" content="Dynamic Closed-Loop Steering for Adaptive and Geometry-Preserving System-2 Reasoning — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/testtime-computing-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Dynamic Closed-Loop Steering for Adaptive and Geometry-Preserving System-2 Reasoning</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">التوجيه الديناميكي مغلق الحلقة لاستدلال النظام-2 التكيفي المحافظ على الهندسة</h2>
+
+  <div class="paper-meta">
+    <span>👤 Deyu Meng, Tongchuan Xia, Yuanxin Cai</span>
+    <span>📄 Applied Sciences, 2026, Vol. 16(13), 6423</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app16136423">10.3390/app16136423</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تشهد النماذج اللغوية الكبيرة (LLMs) تحولًا نموذجيًا من التوليد السريع إلى استدلال النظام-2 المتأني، حيث يُعد توسيع الحوسبة زمن الاختبار حاسمًا لإطلاق قدرات الاستدلال المعقدة. لكن مزيدًا من الحوسبة لا يضمن استدلالًا أفضل: ففي ظل توسيع غير مقيد زمن الاختبار، تقع النماذج كثيرًا في شراك الإفراط في التفكير، مسهبة مرارًا في مسارات خاطئة مع هدر ميزانيات الرموز. نقترح التوجيه الديناميكي مغلق الحلقة، وهو إطار لا يحتاج تدريبًا يعامل الاستدلال كعملية تحكم مراقبة لا كتشغيل فك ترميز ساكن. ويتبع الإطار تصميم استشعار–قرار–فعل: إشارات كامنة خفيفة تستشعر تباعد المسار، ومنظم تغذية راجعة يحدد توقيت التدخل التكيفي وشدته، وخطوة تفعيل محافظة على الهندسة تعيد توجيه الحالات الخفية مع الحفاظ على بنية معيارها. وعبر معايير الاستدلال الرياضية، يحسن التوجيه الديناميكي مغلق الحلقة دقة الإجابة النهائية مع كبح استهلاك الرموز الزائد، محققًا مفاضلات مواتية لباريتو عبر الغالبية العظمى من الإعدادات المقيَّمة، مع تدهور رشيق قرب الحد الأدنى لقدرة النموذج. ويؤكد تحليل المسارات أن الطريقة تقمع بفعالية التبرير الذاتي التكراري وتسرع التعافي من الحلقات الخاطئة. وتؤسس هذه النتائج التدخل مغلق الحلقة المحافظ على الهندسة كأساس عملي لاستدلال نظام-2 متين.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>تشهد النماذج اللغوية الكبيرة انتقالًا من توليد النظام-1 السريع إلى استدلال النظام-2 الأكثر تأنيًا، حيث أصبح توسيع الحوسبة زمن الاختبار طريقًا مهمًا لتحسين الأداء في المهام الرياضية والمنطقية الصعبة. ومع تزايد النظر في نشر هذه القدرات الاستدلالية في بيئات عالية المخاطر وحساسة للثقة، تغدو متانتها وقابليتها للتفسير وموثوقية توليدها شواغل محورية. ومن منظور الذكاء الجدير بالثقة، من المهم إذن ليس فقط تحسين دقة الاستدلال، بل فهم وضبط كيفية تطور مسارات الاستدلال طويلة الأفق تحت الاستدلال الممتد.</p>
+    <p>وتُظهر دراسات تجريبية حديثة أن توسيع الحوسبة زمن الاختبار غير المقيد قد يُدخل أيضًا نمط فشل متكرر يوصف غالبًا بالإفراط في التفكير، حيث يواصل النموذج الإسهاب في فرضية وسيطة خاطئة مستهلكًا ميزانيات رموز ضخمة [1،2]. وعمليًا، قد يظهر هذا السلوك كمسارات تائهة مطولة وتكرار وإجابات نهائية غير مستقرة. ولا تعني هذه الظواهر أن الحوسبة الإضافية غير فعالة؛ بل توحي بأن أداء الاستدلال الأقوى يتطلب آليات أقوى بالمقابل لمراقبة الاستقرار وتوجيه عملية الاستدلال.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. الأعمال ذات الصلة</h2>
+    <p>أصبح توسيع الحوسبة زمن الاختبار نموذجًا محوريًا لتحسين الاستدلال في النماذج اللغوية الكبيرة، خاصة في المهام التي تتطلب استنباطًا متعدد الخطوات وتخطيطًا وتصحيحًا ذاتيًا [3،9،10،11]. وعلى مستوى عالٍ، تدرس هذه السلالة كيف يمكن تحويل ميزانية زمن الاستدلال الإضافية إلى حل أفضل للمسائل عبر التأني الصريح لا عبر التنبؤ المباشر بالرمز التالي. ومفاهيميًا، يرتبط هذا التحول غالبًا بالتمييز بين سلوك النظام 1 الإرشادي السريع واستدلال النظام 2 الأبطأ والأكثر تأنيًا [12]، حيث يعتمد الأخير على آثار استدلال وسيطة وبحث وتحقق للتغلب على هشاشة التوليد اليسار-إلى-اليمين المحض.</p>
+    <p>وعلى هذا المسار، تطور الميدان من الاستنباط التسلسلي البسيط إلى آليات استدلال متزايدة البنية. فيُظهر التوجيه بسلسلة الفكر أن توليد مبررات وسيطة يمكن أن يطلق قدرة استدلال كامنة في النماذج الكفوءة بما يكفي، بينما يقلل سلسلة الفكر صفرية الأمثلة وتوليد المبررات التركيبية الاعتماد على العروض المصنوعة يدويًا [13،14،15]. وخارج مسار استدلال واحد، يحسن الاتساق الذاتي المتانة بأخذ عينات من مسارات متعددة وتجميع استنتاجاتها، مستخدمًا بذلك الاتفاق عبر المسارات كاستراتيجية فك ترميز وكإشارة عدم يقين ضعيفة [16]. وترسخ نماذج الاستدلال الإنتاجية كـ OpenAI o1 وDeepSeek-R1 هذا الاتجاه، مظهرة أن الأداء في الرياضيات والترميز والاستدلال العلمي يمكن أن يواصل التحسن مع تخصيص مزيد من حوسبة زمن الاستدلال [9،10،18].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية</h2>
+    <p>يحوِّل التحول من توليد النظام-1 إلى استدلال النظام-2 فك الترميز الانحداري إلى عملية تحكم أطول أفقًا: إذ يجب على النموذج استكشاف فرضيات وسيطة وتصحيح الفروع الخاطئة ومع ذلك التقارب ضمن ميزانية اختبار محدودة. ونمط الفشل الجوهري هو الإفراط في التفكير، حيث تبقى المسارات الخفية محاصرة في جذابات محلية عالية الإنتروبيا وتسهب مرارًا في فرضية كامنة خاطئة بدل التقدم نحو حل صحيح.</p>
+    <p>وبدافع هذه المحددات المقترنة، نعيد صياغة التدخل زمن الاستدلال كمشكلة تحكم مغلقة الحلقة مقيدة هندسيًا على المسارات الكامنة. فبدل معاملة الاستشعار واختيار الشدة وتحرير الحالة الخفية كحيل منفصلة، ندمجها في خط أنابيب سببي واحد يراقب حالة الاستدلال لحظيًا، ويحسب مقدار توجيه تكيفيًا، وينقي اتجاه التوجيه، ويطبق حركة متعددة مستقرة المعيار فقط عندما يكون التدخل مفيدًا حقًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. التجارب والنتائج</h2>
+    <p>نقيِّم التوجيه الديناميكي مغلق الحلقة على معايير الاستدلال الرياضي واستدلال المسابقات ومنطق الشيفرة والمنطق الرمزي البسيط. وتشمل حزمة المعايير الرئيسية MATH500 [35] وAIME2024 [36] وAIME2025 [37] والتنبؤ بمخرجات الشيفرة CRUXEval وتعبيرات BBH البوليانية. وما لم يُذكر خلاف ذلك، فإن Qwen3-8B في وضع التفكير [38] هو النموذج الأولي لتحليلات MATH500 والمسارات الأصلية، بينما يُقيَّم التعميم عبر النماذج على Qwen3-8B وDeepSeek-R1-Distill-Qwen-1.5B وGemma-4-E2B. ونبلغ عن Pass@1 كمقياس أولي ونبلغ إضافة عن متوسط الرموز المولدة ومعدل التكرار والحيرة (PPL) ونسبة التفكير العميق الشاملة (DTR) حيث توفرت.</p>
+    <p>وتستخدم كل التوليدات المضبوطة بذرة عشوائية ثابتة (42) ومعاملات فك ترميز متماثلة، فتتوافق قيم مستوى الإجابة المبلغة مع تمريرة تقييم حتمية واحدة لكل إعداد لا مع متوسطات على تشغيلات معاد أخذ عيناتها باستقلال. لذا نفسر فروق AIME الصغيرة بحذر: فلأن كل قسم AIME يحوي 30 مسألة فقط، فإن تغير 3.33 نقطة مئوية يقابل مسألة واحدة إضافية محلولة بالضبط.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. المناقشة</h2>
+    <p>يفترض كثير من الأعمال السابقة على توسيع زمن الاختبار أن التأني الأطول يحسن الاستدلال رتيبًا. وتتحدى نتائجنا التجريبية هذا الافتراض. فسلوك جدار الاقتطاع الملحوظ عند حد 4000 رمز يشير إلى أن توليد النظام-2 غير المقيد قد يدخل جمودًا عالي الإنتروبيا، حيث تعكس الرموز الإضافية تبريرًا ذاتيًا تذبذبيًا لا بحثًا منتجًا. وبهذه العدسة، فالإفراط في التفكير ليس مجرد بقعة عمياء معرفية. بل هو تعارض ديناميكي بين أوليات إرشادية قوية وقيود منطقية لاحقة. ويعمل المتحكم المقترح كمتحكم توجيه كامن مغلق الحلقة: يحقن زخمًا هندسيًا لحظة ظهور التباعد بدقة، ويكسر التذبذب الكامن، ويستعيد التقارب ضمن ميزانية حوسبة ثابتة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الاستنتاجات</h2>
+    <p>قدمنا التوجيه الديناميكي مغلق الحلقة، وهو إطار لا يحتاج تدريبًا يعيد صياغة التدخل زمن الاستدلال كتحكم هندسي مغلق الحلقة على مسارات الاستدلال الكامنة. فبدل معاملة الاستدلال الطويل كعملية فك ترميز ثابتة، ينظم الإطار التدخل في حلقة استشعار–قرار–فعل: مستشعرات المسار تراقب التباعد والتقارب، ومنظم لاخطي تكيفي يحدد شدة التدخل، وتفعيل محافظ على الهندسة يعيد توجيه الحالات الخفية مع احترام بنية معيارها.</p>
+    <p>ويدعم التقييم المنقح ثلاثة استنتاجات رئيسية. أولًا، يحسن الإطار سلوك الاستدلال عبر عائلات مهام متعددة، منها الاستدلال الرياضي ومسائل AIME بأسلوب المسابقات واستدلال مخرجات الشيفرة والمنطق البولياني البسيط. ثانيًا، تشير النتائج عبر النماذج إلى أن الآلية ليست مقصورة على عمود فقري واحد: إذ تنتقل عبر مقاييس نماذج من 1.5B إلى 8B معامل وعبر البنى الكثيفة والمقطرة وMoE. ثالثًا، يوصف النمط التجريبي بأنه مواتٍ لباريتو لا أمثل لباريتو عالميًا: ففي الغالبية العظمى من الإعدادات المبرزة، تتحسن الدقة بينما يتناقص استخدام الرموز، بينما تقايض الحالات المتبقية زيادات رموز متواضعة بمكاسب دقة.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Large language models (LLMs) are undergoing a paradigm shift from fast generation to deliberate System-2 reasoning, where scaling test-time compute is critical for unlocking complex reasoning capabilities. Yet, more computation does not guarantee better reasoning: under unconstrained test-time scaling, models frequently fall into overthinking traps, repeatedly elaborating on incorrect trajectories while wasting token budgets. We propose Dynamic Closed-Loop Steering, a training-free framework that treats reasoning as a monitored control process rather than a static decoding run. The framework follows a sense–decide–act design: lightweight latent signals sense trajectory divergence, a feedback regulator determines adaptive intervention timing and intensity, and a geometry-preserving actuation step redirects hidden states while maintaining their norm structure. Across mathematical and reasoning benchmarks, Dynamic Closed-Loop Steering improves final-answer accuracy while curbing excess token consumption, yielding Pareto-favorable trade-offs across the large majority of evaluated configurations, with graceful degradation near the model's capability floor. Trajectory analysis confirms the method effectively suppresses repetitive self-justification and accelerates recovery from erroneous episodes. These results establish closed-loop, geometry-preserving intervention as a practical foundation for robust System-2 reasoning.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Large language models (LLMs) are undergoing a transition from fast System-1 generation to more deliberate System-2 reasoning, in which scaling test-time compute has become an important route to improved performance on challenging mathematical and logical tasks. As these reasoning-oriented capabilities are increasingly considered for deployment in high-stakes and trust-sensitive settings, their robustness, interpretability, and generation reliability become central concerns. From the perspective of trustworthy AI, it is therefore important not only to improve reasoning accuracy, but also to better understand and regulate how long-horizon reasoning trajectories evolve under extended inference.</p>
+    <p>Recent empirical studies show that unconstrained test-time scaling can also introduce a recurring failure mode often described as overthinking, where a model continues to elaborate on an incorrect intermediate hypothesis while consuming substantial token budgets [1,2]. In practice, this behavior may appear as prolonged wandering trajectories, repetition, and unstable final answers. Such phenomena do not imply that additional computation is ineffective; rather, they suggest that stronger reasoning performance requires correspondingly stronger mechanisms for monitoring stability and guiding the reasoning process.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Related Work</h2>
+    <p>Scaling test-time computation has become a central paradigm for improving reasoning in large language models, especially on tasks that require multi-step deduction, planning, and self-correction [3,9,10,11]. At a high level, this line of work studies how additional inference-time budget can be converted into better problem solving through explicit deliberation rather than direct next-token prediction. Conceptually, this shift is often associated with the distinction between fast heuristic System 1 behavior and slower, more deliberate System 2 reasoning [12], where the latter relies on intermediate reasoning traces, search, and verification to overcome the brittleness of purely left-to-right generation.</p>
+    <p>Along this trajectory, the field has evolved from simple sequential elicitation to increasingly structured reasoning mechanisms. Chain-of-Thought prompting shows that generating intermediate rationales can unlock latent reasoning ability in sufficiently capable models, while zero-shot CoT and synthetic rationale generation further reduce dependence on handcrafted demonstrations [13,14,15]. Beyond a single reasoning path, self-consistency improves robustness by sampling multiple trajectories and aggregating their conclusions, thereby using agreement across paths as both a decoding strategy and a weak uncertainty signal [16]. Production reasoning models such as OpenAI o1 and DeepSeek-R1 further anchor this trend, demonstrating that performance on mathematics, coding, and scientific reasoning can continue to improve as more inference-time computation is allocated [9,10,18].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methodology</h2>
+    <p>The shift from System-1 generation to System-2 reasoning turns autoregressive decoding into a longer-horizon control process: the model must explore intermediate hypotheses, correct wrong branches, and still converge under a finite test-time budget. The core failure mode is overthinking, where hidden trajectories remain trapped in high-entropy local attractors and repeatedly elaborate an incorrect latent hypothesis instead of progressing toward a valid solution.</p>
+    <p>Motivated by these coupled limitations, we reformulate inference-time intervention as a geometry-constrained closed-loop control problem on latent trajectories. Rather than treating sensing, intensity selection, and hidden-state editing as separate tricks, we integrate them into a single causal pipeline that monitors reasoning state in real time, computes adaptive steering magnitude, purifies the steering direction, and applies norm-stable manifold motion only when intervention is genuinely beneficial.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Experiments and Results</h2>
+    <p>We evaluate Dynamic Closed-Loop Steering on mathematical reasoning, competition-style reasoning, code logic, and simple symbolic logic benchmarks. The main benchmark suite includes MATH500 [35], AIME2024 [36], AIME2025 [37], CRUXEval code-output prediction, and BBH Boolean Expressions. Unless otherwise noted, Qwen3-8B in thinking mode [38] is the primary model for the original MATH500 and trajectory analyses, while cross-model generalization is evaluated on Qwen3-8B, DeepSeek-R1-Distill-Qwen-1.5B, and Gemma-4-E2B. We report Pass@1 as the primary metric and additionally report average generated tokens, repetition rate, perplexity (PPL), and global deep-thinking ratio (DTR) where available.</p>
+    <p>All controlled generations use a fixed random seed (42) and identical decoding parameters, so the reported answer-level values correspond to one deterministic evaluation pass per configuration rather than averages over independently resampled runs. We therefore interpret small AIME differences cautiously: because each AIME split contains only 30 problems, a 3.33 percentage-point change corresponds to exactly one additional solved problem.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Discussion</h2>
+    <p>Much prior work on test-time scaling assumes that longer deliberation monotonically improves reasoning. Our empirical results challenge this assumption. The observed truncation-wall behavior at the 4000-token boundary indicates that unconstrained System-2 generation can enter a high-entropy deadlock, where additional tokens reflect oscillatory self-justification rather than productive search. Under this lens, overthinking is not simply a knowledge blind spot. It is a dynamical conflict between strong heuristic priors and downstream logical constraints. The proposed controller acts as a closed-loop latent steering controller: it injects geometric momentum precisely when divergence emerges, breaks latent oscillation, and restores convergence under a fixed compute budget.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions</h2>
+    <p>We introduced Dynamic Closed-Loop Steering, a training-free framework that reformulates inference-time intervention as closed-loop geometric control over latent reasoning trajectories. Rather than treating long reasoning as a fixed decoding process, the framework organizes intervention into a sense–decide–act loop: trajectory sensors monitor divergence and convergence, an adaptive non-linear regulator determines intervention strength, and geometry-preserving actuation redirects hidden states while respecting their norm structure.</p>
+    <p>The revised evaluation supports three main conclusions. First, the framework improves reasoning behavior across multiple task families, including mathematical reasoning, competition-style AIME problems, code-output reasoning, and simple Boolean logic. Second, the cross-model results indicate that the mechanism is not limited to a single backbone: it transfers across model scales from 1.5B to 8B parameters and across dense, distilled, and MoE architectures. Third, the empirical pattern is best described as Pareto-favorable rather than universally Pareto-optimal: in the large majority of highlighted configurations, accuracy improves while token usage decreases, while the remaining cases trade modest token increases for accuracy gains.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Reference list is condensed to the works cited in this viewer; numbers match the original paper. See the original publication for the complete list.</p>
+    <ol dir="ltr">
+      <li>Chen, X.; Xu, J.; Liang, T.; He, Z.; Pang, J.; Yu, D.; Song, L.; Liu, Q.; Zhou, M.; Zhang, Z.; et al. Do NOT think that much for 2+3=? On the overthinking of o1-like LLMs. arXiv 2025, arXiv:2412.21187.</li>
+      <li>Ghosal, S.S.; Chakraborty, S.; Reddy, A.; Lu, Y.; Wang, M.; Manocha, D.; Huang, F.; Ghavamzadeh, M.; Bedi, A.S. Does thinking more always help? Mirage of test-time scaling in reasoning models. arXiv 2025, arXiv:2506.04210.</li>
+      <li>Muennighoff, N.; Yang, Z.; Shi, W.; Li, X.L.; Fei-Fei, L.; Hajishirzi, H.; Zettlemoyer, L.; Liang, P.; Candes, E.; Hashimoto, T. s1: Simple test-time scaling. arXiv 2025, arXiv:2501.19393.</li>
+      <li>Li, K.; Patel, O.; Viegas, F.; Pfister, H.; Wattenberg, M. Inference-time intervention: Eliciting truthful answers from a language model. <em>Adv. Neural Inf. Process. Syst.</em> 2024, 36, 41451–41530.</li>
+      <li>OpenAI. Learning to Reason with LLMs; OpenAI: San Francisco, CA, USA, 2024.</li>
+      <li>DeepSeek-AI; Guo, D.; Yang, D.; Zhang, H.; Song, J.; Wang, P.; Zhu, Q.; Xu, R.; Zhang, R.; Ma, S.; et al. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. arXiv 2025, arXiv:2501.12948.</li>
+      <li>Ji, Y.; Li, J.; Xiang, Y.; Ye, H.; Wu, K.; Yao, K.; Xu, J.; Mo, L.; Zhang, M. A survey of test-time compute: From intuitive inference to deliberate reasoning. arXiv 2025, arXiv:2501.02497.</li>
+      <li>Zhang, D.; Li, Z.Z.; Zhang, M.L.; Zhang, J.; Liu, Z.; Yao, Y.; Xu, H.; Zheng, J.; Chen, X.; Zhang, Y.; et al. From system 1 to system 2: A survey of reasoning large language models. <em>IEEE Trans. Pattern Anal. Mach. Intell.</em> 2025, 48, 3335–3354.</li>
+      <li>Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; Xia, F.; Chi, E.; Le, Q.V.; Zhou, D. Chain-of-thought prompting elicits reasoning in large language models. <em>Adv. Neural Inf. Process. Syst.</em> 2022, 35, 24824–24837.</li>
+      <li>Wang, X.; Wei, J.; Schuurmans, D.; Le, Q.; Chi, E.; Narang, S.; Chowdhery, A.; Zhou, D. Self-consistency improves chain of thought reasoning in language models. arXiv 2022, arXiv:2203.11171.</li>
+      <li>Yao, S.; Yu, D.; Zhao, J.; Shafran, I.; Griffiths, T.; Cao, Y.; Narasimhan, K. Tree of Thoughts: Deliberate problem solving with large language models. <em>Adv. Neural Inf. Process. Syst.</em> 2023, 36, 11809–11822.</li>
+      <li>Yang, W.; Ma, S.; Lin, Y.; Wei, F. Towards thinking-optimal scaling of test-time compute for llm reasoning. <em>Adv. Neural Inf. Process. Syst.</em> 2026, 38, 43605–43631.</li>
+      <li>Hendrycks, D.; Burns, C.; Kadavath, S.; Arora, A.; Basart, S.; Tang, E.; Song, D.; Steinhardt, J. Measuring mathematical problem solving with the MATH dataset. arXiv 2021, arXiv:2103.03874.</li>
+      <li>Mathematical Association of America. American Invitational Mathematics Examination 2024. 2024.</li>
+      <li>Mathematical Association of America. American Invitational Mathematics Examination 2025. 2025.</li>
+      <li>Yang, A.; Li, A.; Yang, B.; Zhang, B.; Hui, B.; Zheng, B.; Yu, B.; Gao, C.; Huang, C.; Lv, C.; et al. Qwen3 technical report. arXiv 2025, arXiv:2505.09388.</li>
+      <li>Huang, Y.; Chen, H.; Ruan, S.; Zhang, Y.; Wei, X.; Dong, Y. Mitigating Overthinking in Large Reasoning Models via Manifold Steering. arXiv 2025, arXiv:2505.22411.</li>
+      <li>You, Z.; Deng, C.; Chen, H. Spherical Steering: Geometry-Aware Activation Rotation for Language Models. arXiv 2026, arXiv:2602.08169.</li>
+      <li>Chen, R.; Zhang, Z.; Hong, J.; Kundu, S.; Wang, Z. SEAL: Steerable Reasoning Calibration of Large Language Models for Free. arXiv 2025, arXiv:2504.07986.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app16136423">10.3390/app16136423</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>
