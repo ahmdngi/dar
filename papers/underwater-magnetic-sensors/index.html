@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شبكة المستشعرات المغناطيسية تحت الماء — DAR</title>
+<meta name="description" content="Underwater Magnetic Sensors Network — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/underwater-magnetic-sensors/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Underwater Magnetic Sensors Network</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">شبكة المستشعرات المغناطيسية تحت الماء</h2>
+
+  <div class="paper-meta">
+    <span>👤 Arkadiusz Adamczyk, Maciej Klebba, Mariusz Wąż, Ivan Pavić</span>
+    <span>📄 Sensors, 2025, Vol. 25, 2493</span>
+    <span>🔗 <a href="https://doi.org/10.3390/s25082493">10.3390/s25082493</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تستكشف هذه الدراسة تصميم وأداء شبكة مستشعرات مغناطيسية تحت الماء (UMSN) مصممة لكشف الاقتحام في بيئات معقدة مثل قيعان الأنهار والمناطق ذات الغطاء النباتي الكثيف. ويستخدم النظام مبادئ شبكات الاستشعار اللاسلكية (WSN) ويدمج مستشعرات مغناطيسية قائمة على AMR (مثل LSM303AGR) مع مقاييس تسارع قائمة على MEMS لتوفير قياسات دقيقة عالية الدقة للحقل المغناطيسي.</p>
+    <p>ووُظفت تقنيات معايرة واسعة لتصحيح تشوهات الحديد الصلب والحديد اللين، مما يضمن أداءً موثوقًا في ظروف بيئية متقلبة. وشملت الاختبارات الميدانية إعدادات مضبوطة وسيناريوهات واقعية، مثل كشف الاقتحامات عبر مقاطع الأنهار والشواطئ والأنشطة المنسقة بين البر والماء. وأظهرت النتائج معدلات كشف فوق 90% باستمرار، بمتوسط زمن استجابة 2.5 ثانية ومدى كشف أقصى 5 أمتار.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>من أنسب التقنيات شبكات الاستشعار اللاسلكية (WSNs)، التي برزت كأدوات قوية في مكافحة أنواع مختلفة من الأنشطة غير القانونية، بما فيها التهريب [1]. ويستند النظام المعروض إلى سلسلة مستشعرات مغناطيسية معززة بمقاييس تسارع MEMS موصولة بناقل CAN مع وحدة إدارة نظام مجهزة بمرسل لاسلكي يوفر مدى عمليًا يتجاوز 500 متر.</p>
+    <p>وبوجه عام، تتكون شبكة WSN من عدد كبير من الأجهزة الصغيرة غير المراقبة المجهزة بمستشعرات متنوعة لجمع معلومات ذات صلة بمهام محددة. وتقلل هذه الشبكات التدخل البشري في البيئات القاسية وحيث تكون طرق المراقبة التقليدية محدودة. ويتكون النظام المقترح من مستشعرات مغناطيسية سهلة النشر مرتبة في مجموعات بطول عشرة أمتار ومترابطة لتشكيل خط يصل طوله إلى 200 متر.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. مراجعة الأعمال ذات الصلة</h2>
+    <p>تعد شبكات الاستشعار اللاسلكية مهمة في أنظمة المراقبة الحديثة بسبب قابليتها للتوسع وكفاءة الطاقة وقدرتها على المراقبة في الزمن الحقيقي [6]–[8]. وأرست الدراسات المبكرة الأساس بإظهار كيف يمكن لشبكات WSN أن تحل محل طرق المراقبة التقليدية الكثيفة بشريًا في التضاريس الصعبة. وقدم أحد هذه النماذج خوارزميات جدولة مستشعرات ديناميكية، محققًا إطالة 30% في عمر الشبكة مقارنة بالطرق الساكنة [11].</p>
+    <p>وفي التطبيقات الواقعية، مثل أنظمة تصنيف المركبات، أظهرت مصفوفات المستشعرات المغناطيسية دقة تتجاوز 90%، مما يبرز موثوقيتها في ظروف متنوعة [13].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. بيان المشكلة وفرضية البحث</h2>
+    <p>ومع ذلك، ينبغي بحث حل عالي الموثوقية وسهل النشر وفعال الكلفة. ويمكن تلخيص أسئلة البحث حول السمات البارزة للحل المنشود كما يلي: ما تقنية المستشعرات السلبية التي يمكن أن تكون مناسبة لكشف الوجود الاقتحامي في البيئات القاسية؟</p>
+    <p>وفرضية السؤال هي أن المستشعرات المغناطيسية السلبية وغير المرئية وغير القابلة للكشف، الحساسة لتداخلات الحقل المغناطيسي الأرضي ومصادر الحقل المغناطيسي الخارجية، يمكن استخدامها لكشف الوجود الاقتحامي في طيف واسع من الظروف. ونفترض أن شبكة WSN يمكن أن تكون حلًا ممكنًا للنظام الذي يتكون فيه كل عنصر شبكي من نحو 200 مستشعر منشورة على بعد متر واحد من بعضها، وتُدار بواسطة نظام الإدارة، كما هو موضح في الشكل 1.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. بنية النظام وخوارزمية التحكم</h2>
+    <p>صُمم خط المستشعرات المغناطيسية ليعمل مفردًا أو موصولًا على التوالي. واستند تصميم النظام إلى الأهداف النفعية، مع مراعاة القيود الفيزيائية للأنظمة الكهروميكانيكية الدقيقة المركبة MEMS والمستشعرات. واستند اختيار أنواع المستشعرات إلى قيم الحقل المغناطيسي الأرضي [20]، [21] والحقول المغناطيسية الناتجة عن مصادر خارجية محتملة.</p>
+    <p>واختير مقياس التسارع ثلاثي الأبعاد ومقياس المغناطيسية ثلاثي الأبعاد فائقا انخفاض القدرة LSM303AGR [22].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الاختبارات والقياسات</h2>
+    <p>ركزت مرحلة الاختبار والقياس لشبكة المستشعرات المغناطيسية تحت الماء على ضمان دقة المستشعرات وموثوقية المعايرة والتحقق من الأداء تحت ظروف متنوعة. وشملت الأهداف الرئيسية لمرحلة الاختبار والقياس: التحقق من دقة المستشعرات المغناطيسية بعد المعايرة. تقييم خوارزميات تعويض الميل لضمان قياسات اتجاه موثوقة. تحليل أداء الشبكة في كشف الشذوذات المغناطيسية تحت ظروف مضبوطة تحت الماء.</p>
+    <p>ولتعويض الميل، وُظفت خوارزميات لضبط قياسات الاتجاه بناءً على توجه المستشعر. وتتماشى هذه الطريقة مع الممارسات الموصوفة في [26]، التي تؤكد أهمية مراعاة الميل للحفاظ على دقة البوصلة [25]، [26].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. المناقشة</h2>
+    <p>قلل تعويض الميل فعليًا أخطاء الاتجاه، حتى عند زوايا ميل تصل إلى 30 درجة. وأظهرت شبكة المستشعرات دقة عالية في كشف الشذوذات المغناطيسية، بخطأ ضئيل ومديات كشف موثوقة. وتعامل النظام جيدًا مع العوامل البيئية مثل الضوضاء وتغيرات الحرارة، مما ضمن أداءً قويًا. ورُوعيت الحقول المغناطيسية المحيطة، رغم وجودها، فعليًا أثناء المعايرة، مما ضمن قياسات أساس دقيقة.</p>
+    <p>وأُجريت القياسات في نهر متوسط الحجم بتيار مائي متوسط 2 م/ث. وشُغل الجهاز ببطارية 14.8 فولت (خلايا Li-ion 16,850 بترتيب 4S-4P) وسعة 14.4 أمبير-ساعة (215 واط-ساعة).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">7. الاستنتاجات</h2>
+    <p>بدمج تقنيات متقدمة مثل المستشعرات المغناطيسية القائمة على MEMS وتوظيف تقنيات معايرة قوية، تمكن النظام من تحقيق معدلات كشف مرتفعة عبر سيناريوهات متنوعة، شملت عبور الأنهار واقتحامات الشواطئ والأنشطة المدمجة بين البر والماء. ويوفر النهج المقترح، الذي يوظف تباعد كولباك-ليبلر ونظرية الكوبولا، حلًا قابلًا للتوسع وفعال الكلفة لتأمين النطاقات الحساسة.</p>
+    <p>وأبرزت نتائج الدراسة قدرة النظام على الحفاظ على معدلات كشف تتجاوز 90% تحت ظروف متنوعة، بزمن استجابة يصل إلى 2.5 ثانية ومدى كشف يصل إلى 5 أمتار. وعلاوة على ذلك، تحققت قابلية النظام للتكيف تحت ظروف بيئية معاكسة، مثل الضباب والمطر، مما ضمن موثوقيته في التطبيقات الواقعية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">8. براءات الاختراع</h2>
+    <p>أُودع طلب براءة الاختراع رقم P. 446485 الذي يصف تشغيل وبنية النظام المعروض في هذه المقالة لدى مكتب براءات الاختراع في جمهورية بولندا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد الختامية</h2>
+    <p>مساهمات المؤلفين: وضع المفاهيم، أ. أ.؛ المنهجية، أ. أ.؛ البرمجيات، أ. أ.؛ التحقق، أ. أ.؛ التحليل الشكلي، أ. أ.؛ التحقيق، أ. أ.؛ الموارد، أ. أ.؛ تنسيق البيانات، أ. أ.؛ كتابة المسودة الأصلية، أ. أ.؛ كتابة المراجعة والتحرير، أ. أ. وم. ك. وم. و. وإ. ب.؛ الإشراف، أ. أ.؛ إدارة المشروع، أ. أ.؛ حيازة التمويل، أ. أ. قرأ جميع المؤلفين النسخة المنشورة من المخطوطة ووافقوا عليها. التمويل: مُوّل هذا البحث من NCBiR برقم المنحة DOB-BIO9/25/01/2018. بيان توافر البيانات: البيانات واردة ضمن المقال. تضارب المصالح: يعلن المؤلفون عدم وجود تضارب في المصالح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>This study explores the design and performance of an underwater magnetic sensor network (UMSN) tailored for intrusion detection in complex environments such as riverbeds and areas with dense vegetation. The system utilizes wireless sensor network (WSN) principles and integrates AMR-based magnetic sensors (e.g., LSM303AGR) with MEMS-based accelerometers to provide accurate and high-resolution magnetic field measurements.</p>
+    <p>Extensive calibration techniques were employed to correct hard-iron and soft-iron distortions, ensuring reliable performance in fluctuating environmental conditions. Field tests included both controlled setups and real-world scenarios, such as detecting intrusions across river sections, shorelines, and coordinated land-water activities. The results showed detection rates consistently above 90%, with response times averaging 2.5 s and a maximum detection range of 5 m.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>One of the most suitable technologies is Wireless Sensor Networks (WSNs), which have emerged as powerful tools in combating various types of illegal activities, including trafficking [1]. Presented system is based on a series of magnetic sensors enhanced by MEMS accelerometers connected by a CAN bus with a system management unit equipped with a wireless transmitter providing a practical range of over 500 m.</p>
+    <p>In general, a WSN consists of a large number of small, unattended devices equipped with various sensors to collect information relevant to specific tasks. These networks minimize human involvement in harsh environments and where traditional surveillance methods are limited. The proposed system consists of easily deployable magnetic-based sensors arranged in ten-meter groups and interconnected to form a line up to 200 m long.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Review of Related Works</h2>
+    <p>Wireless Sensor Networks are important in modern surveillance systems due to their scalability, energy efficiency, and capability for real-time monitoring [6–8]. Early studies laid the groundwork by demonstrating how WSNs could replace traditional human-intensive monitoring methods in challenging terrains. One such model introduced dynamic sensor scheduling algorithms, achieving a 30% extension in network lifetime compared to static methods [11].</p>
+    <p>In real-world applications, such as vehicle classification systems, magnetic sensor arrays have demonstrated over 90% accuracy, showcasing their reliability in diverse conditions [13].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Problem Statement and Research Hypothesis</h2>
+    <p>However, a high-reliability, easily deployed, and cost-effective solution should be investigated. The research questions on the salient features of the solution sought can be summarized as follows: What technology of passive sensors can be suitable for detecting an intrusive presence in harsh environments?</p>
+    <p>The hypothesis for the question is that passive, invisible, and undetectable magnetic sensors, sensitive to Earth's magnetic field interferences and external magnetic field sources, could be used to detect an intrusive presence in a broad spectrum of conditions. We hypothesize that the WSN could be a possible solution for the system in which each network element consists of about 200 sensors deployed 1 m from one another, which is controlled by the management system, as shown in Figure 1.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. System Architecture and Control Algorithm</h2>
+    <p>The magnetic sensor line is designed to work as a single or a series connected. The system's design was based on the utility objectives, considering the physical limitations of the mounted Micro Electro Mechanical Systems, MEMS, and sensors. The selection of sensor types was based on the values of the Earth's magnetic field [20,21] and the magnetic fields caused by possible external sources.</p>
+    <p>The ultra-low-power 3D accelerometer and 3D magnetometer LSM303AGR is chosen [22].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Tests and Measurements</h2>
+    <p>The test and measurement phase of the underwater magnetic sensor network focused on ensuring sensor accuracy, calibration reliability, and performance validation under various conditions. The primary objectives of the testing and measurement phase included: Validating the accuracy of the magnetic sensors after calibration. Evaluating tilt compensation algorithms to ensure reliable heading measurements. Analyzing the performance of the network in detecting magnetic anomalies under controlled underwater conditions.</p>
+    <p>For tilt compensation, algorithms were employed to adjust the heading measurements based on the sensor's orientation. This method aligns with the practices described in [26], which emphasizes the importance of taking into account the tilt to maintain the accuracy of the compass [25,26].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Discussion</h2>
+    <p>Tilt compensation effectively minimized heading errors, even at tilt angles up to 30 degrees. The sensor network demonstrated high accuracy in detecting magnetic anomalies, with minimal error and reliable detection ranges. The system handled environmental factors such as noise and temperature variations well, ensuring robust performance. Ambient magnetic fields, though present, were effectively accounted for during calibration, ensuring accurate baseline measurements.</p>
+    <p>The measurements were conducted in a medium-sized river with an average water current of 2 m/s. The device was powered up by the 14.8 V battery (4S-4P Li-ion 16,850 cells) and capacity of 14.4 Ah (215 Wh).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">7. Conclusions</h2>
+    <p>By integrating advanced technologies like MEMS-based magnetic sensors and employing robust calibration techniques, the system was able to achieve high detection rates across diverse scenarios, including river crossings, shoreline intrusions, and combined land-water activities. The proposed approach, which utilizes Kullback-Leibler divergence and Copula theory, provides a scalable and cost-efficient solution for securing sensitive perimeters.</p>
+    <p>The results of the study highlighted the system's ability to maintain detection rates exceeding 90% under various conditions, with response times as low as 2.5 s and a detection range of up to 5 m. Furthermore, the system's adaptability was validated under adverse environmental conditions, such as fog and rain, ensuring its reliability in real-world applications.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">8. Patents</h2>
+    <p>A patent application numbered P. 446485 describing the operation and structure of the system presented in this article has been filed with the Patent Office of the Republic of Poland.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Back Matter</h2>
+    <p>Author Contributions: Conceptualization, A.A; methodology, A.A.; software, A.A.; validation, A.A.; formal analysis, A.A.; investigation, A.A.; resources, A.A.; data curation, A.A.; writing—original draft preparation, A.A.; writing—review and editing, A.A., M.K., M.W., I.P; supervision, A.A.; project administration, A.A.; funding acquisition, A.A. All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by NCBiR grant number DOB-BIO9/25/01/2018. Data Availability Statement: Data are contained within the article. Conflicts of Interest: The authors declare no conflicts of interest.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Complete reference list (1–29); numbers match the original paper.</p>
+    <ol dir="ltr">
+      <li>[1] Vieira, M.; Coelho, C.; da Silva, D.; da Mata, J. A survey on wireless sensor network devices. In Proceedings of the IEEE Conference on Emerging Technologies and Factory Automation (ETFA), Lisbon, Portugal, 16–19 September 2003; pp. 537–544. https://doi.org/10.1109/ETFA.2003.1247753.</li>
+      <li>[2] Essendorfer, B.; Monari, E.; Wanning, H. An integrated system for border surveillance. In Proceedings of the IEEE Fourth International Conference on Systems (ICONS 09), Gosier, Guadeloupe, France, 1–6 March 2009; pp. 96–101. https://doi.org/10.1109/ICONS.2009.27</li>
+      <li>[3] Luo, H.; Wu, K.; Guo, Z.; Gu, L.; Ni, L. Ship detection with wireless sensor networks. IEEE Trans. Parallel Distrib. Syst. 2012, 23, 1336–1343. https://doi.org/10.1109/TPDS.2011.274.</li>
+      <li>[4] Kim, Y.; Kim, D.; Kim, K.; Choi, C.H.; Park, N.; Kim, H. An Efficient Compression Method of Underwater Acoustic Sensor Signals for Underwater Surveillance. Sensors 2022, 22, 3415. https://doi.org/10.3390/s22093415.</li>
+      <li>[5] Massot-Campos, M.; Oliver-Codina, G. Optical Sensors and Methods for Underwater 3D Reconstruction. Sensors 2015, 15, 31525–31557. https://doi.org/10.3390/s151229864.</li>
+      <li>[6] Akyildiz, I.; Su, W.; Sankarasubramaniam, Y.; Cayirci, E. Wireless sensor networks: A survey. Comput. Netw. 2002, 38, 393–422. https://doi.org/10.1016/S1389-1286(01)00302-4.</li>
+      <li>[7] Yick, J.; Mukherjee, B.; Ghosal, D. Wireless sensor network survey. Comput. Netw. 2008, 52, 2292–2330. https://doi.org/10.1016/j.comnet.2008.04.002</li>
+      <li>[8] Esmaiel, H.; Sun, H. Underwater Wireless Communications. Sensors 2024, 24, 7075. https://doi.org/10.3390/s24217075.</li>
+      <li>[9] Fei, Z.; Li, B.; Yang, S.; Xing, C.; Chen, H.; Hanzo, L. A Survey of Multi-Objective Optimization in Wireless Sensor Networks: Metrics, Algorithms, and Open Problems. IEEE Commun. Surv. Tutor. 2017, 19, 550–586. https://doi.org/10.1109/COMST.2016.2610578.</li>
+      <li>[10] Kumar, S.; Kim, H. Energy Efficient Scheduling in Wireless Sensor Networks for Periodic Data Gathering. IEEE Access 2019, 7, 11410–11426 https://doi.org/10.1109/ACCESS.2019.2891944.</li>
+      <li>[11] Bao, X.; Jiang, Y.; Han, L.; Xu, X.; Zhu, H. Distributed dynamic scheduling algorithm of target coverage for wireless sensor networks with hybrid energy harvesting system. Sci. Rep. 2024, 14, 27931. https://doi.org/10.1038/s41598-024-78671-1.</li>
+      <li>[12] Ripka, P.; Zikmund, A. Testing and Calibration of Magnetic Sensors. Sens. Lett. 2013, 11, 44–49. https://doi.org/10.1166/sl.2013.2806.</li>
+      <li>[13] Frniak, M.; Markovic, M.; Kamencay, P.; Dubovan, J.; Benco, M.; Dado, M. Vehicle Classification Based on FBG Sensor Arrays Using Neural Networks. Sensors 2020, 20, 4472. https://doi.org/10.3390/s20164472. Sensors 2025, 25, 2493</li>
+      <li>[14] Marauska, S.; Jahns, R.; Greve, H.; Quandt, E.; Knöchel, R.; Wagner, B. MEMS magnetic field sensor based on magnetoelectric composites. J. Micromech. Microeng. 2012, 22, 065024. https://doi.org/10.1088/0960-1317/22/6/065024.</li>
+      <li>[15] Kumar, A.; Kaur, D. Magnetoelectric heterostructures for next-generation MEMS magnetic field sensing applications. J. Alloy. Compd. 2022, 897, 163091. https://doi.org/10.1016/j.jallcom.2021.163091.</li>
+      <li>[16] Zhang, Z.; Zhao, W.; Chen, G.; Toda, M.; Koizumi, S.; Koide, Y.; Liao, M. On-chip Diamond MEMS Magnetic Sensing through Multifunctionalized Magnetostrictive Thin Film. Adv. Funct. Mater. 2023, 33, 2300805. https://doi.org/10.1002/adfm.202300805.</li>
+      <li>[17] Pathak, V.; Singh, K.; Khan, T.; Shariq, M.; Chaudhry, S.A.; Das, A.K. A secure and lightweight trust evaluation model for enhancing decision-making in resource-constrained industrial WSNs. Sci. Rep. 2024, 14, 28162. https://doi.org/10.1038/s41598-024-75414-0.</li>
+      <li>[18] Peñil, P.; Díaz, A.; Posadas, H.; Medina, J.; Sánchez, P. High-Level Design of Wireless Sensor Networks for Performance Optimization Under Security Hazards. ACM Trans. Sen. Netw. 2017, 13, 1–37. https://doi.org/10.1145/3078359.</li>
+      <li>[19] Adday, G.H.; Subramaniam, S.K.; Zukarnain, Z.A.; Samian, N. Investigating and Analyzing Simulation Tools of Wireless Sensor Networks: A Comprehensive Survey. IEEE Access 2024, 12, 22938–22977. https://doi.org/10.1109/ACCESS.2024.3362889.</li>
+      <li>[20] Ripka, P. Magnetic Sensors and Magnetometers, illustrated ed.; Artech House Remote Sensing Library, Artech House Publishers: Norwood, MA, USA, 2000; p. 516.</li>
+      <li>[21] Popovic, R.; Flanagan, J.; Besse, P. The future of magnetic sensors. Sens. Actuators Phys. 1996, 56, 39–55. https://doi.org/10.1016/0924-4247(96)01285-X</li>
+      <li>[22] Vasilyuk, N.N. Calibration of integral magnetometer linear model coefficients using simultaneous measurements of a three-axis gyro. Gyroscopy Navig. 2019, 10, 99–110. https://doi.org/10.1134/S2075108719020081.</li>
+      <li>[23] Tumański, S. Analiza możliwości zastosowania magnetometrów indukcyjnych do pomiaru indukcji słabych pól magnetycznych. Przegląd Elektrotechniczny 1986, 62, 137–141.</li>
+      <li>[24] Blackett, P.M.S. The magnetic field of massive rotating bodies. Nature 1947, 159, 658–666. https://doi.org/10.1038/159658a0.</li>
+      <li>[25] Spielvogel, A.; Whitcomb, L. A Stable Adaptive Observer for Hard-Iron and Soft-Iron Bias Calibration and Compensation for Two-Axis Magnetometers: Theory and Experimental Evaluation. IEEE Robot. Autom. Lett. 2020, 5, 1295–1302. https: //doi.org/10.1109/LRA.2020.2967308.</li>
+      <li>[26] Cho, S.; Park, C. Tilt compensation algorithm for 2-axis magnetic compass. Electron. Lett. 2003, 39, 1589–1590. https: //doi.org/10.1049/el:20031045.</li>
+      <li>[27] Lapucci, T. Soft and hard iron compensation for the compasses of an operational towed hydrophone array without sensor motion by a Helmholtz coil. Sensors 2021, 21, 8104. https://doi.org/10.3390/s21238104.</li>
+      <li>[28] Lin, C.R.; Chiang, C.W.; Huang, K.Y.; Hsiao, Y.H.; Chen, P.C.; Chang, H.K.; Jang, J.P.; Chang, K.H.; Lin, F.S.; Lin, S.; et al. Evaluations of an ocean bottom electro-magnetometer and preliminary results offshore NE Taiwan. Geosci. Instrum. Methods Data Syst. 2019, 8, 265–276. https://doi.org/10.5194/gi-8-265-2019.</li>
+      <li>[29] Soken, H.; Sakai, S.I. Magnetometer Calibration for Advanced Small Satellite Missions. In Proceedings of the Conference Paper–30th International Symposium on Space Technology and Science, Kobe, Japan, 3–10 July 2015; Volume 7.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/s25082493">10.3390/s25082493</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

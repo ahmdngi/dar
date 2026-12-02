@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAFL-UWSN: إطار تعلم اتحادي واعٍ بالثقة لتأمين شبكات الاستشعار تحت الماء — DAR</title>
+<meta name="description" content="TAFL-UWSN: A Trust-Aware Federated Learning Framework for Securing Underwater Sensor Networks — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/tafl-uwsn-iot/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">TAFL-UWSN: A Trust-Aware Federated Learning Framework for Securing Underwater Sensor Networks</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">TAFL-UWSN: إطار تعلم اتحادي واعٍ بالثقة لتأمين شبكات الاستشعار تحت الماء</h2>
+
+  <div class="paper-meta">
+    <span>👤 Raja Waseem Anwar, Mohammad Abrar, Abdu Salam, Faizan Ullah</span>
+    <span>📄 Network, 2026, Vol. 6, 18</span>
+    <span>🔗 <a href="https://doi.org/10.3390/network6010018">10.3390/network6010018</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>تعد شبكات الاستشعار الصوتية تحت الماء (UASNs) محورية للرصد البيئي والمراقبة وجمع البيانات البحرية. غير أن بيئات تشغيلها المفتوحة وغير المراقبة إلى حد كبير، وقدراتها الاتصالية المقيدة، ومواردها المحدودة من الطاقة، وقابليتها للهجمات الداخلية تجعل من الصعب تحقيق تعلم تعاوني آمن وسليم وفعال. يوفر التعلم الاتحادي (FL) طريقة تحفظ الخصوصية للتدريب اللامركزي للنماذج لكنه عرضة بطبيعته للتهديدات البيزنطية والمشاركين الخبثاء. تقترح هذه الورقة التعلم الاتحادي الواعي بالثقة لشبكات الاستشعار تحت الماء (TAFL-UWSN)، وهو إطار مصمم لتحسين الأمن والموثوقية وكفاءة الطاقة في شبكات UASN عبر دمج تقييم الثقة مباشرة في عملية التعلم الاتحادي.</p>
+    <p>والهدف هو تخفيف أثر العقد العدائية مع الحفاظ على أداء النموذج في البيئات تحت المائية شحيحة الموارد. يدمج TAFL-UWSN تسجيلًا مستمرًا للثقة يستند إلى موثوقية إعادة توجيه الحزم واتساق الاستشعار وانحراف النموذج. وتُستخدم درجات الثقة لترجيح تحديثات النماذج أو ترشيحها على مستوى العقدة وطبقة الحافة، حيث تعمل المركبات الذاتية تحت الماء (AUVs) كمجمعات متنقلة. حقق TAFL-UWSN دقة نموذج تجاوزت 92% مع وجود ما يصل إلى 30% من العقد الخبيثة مع الحفاظ على معدل إيجابيات كاذبة دون 5.5%. وانخفضت كلفة الاتصالات بنسبة 28%، وتراجع استهلاك الطاقة لكل عقدة بنسبة 33% مقارنة بالطرق المرجعية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>ورغم تلك الوعود، تتعرض شبكات UASN لتحديات جمة تفرضها بيئة التشغيل: عرض نطاق منخفض، وتأخر انتشار مرتفع (نحو 1500 م/ث تحت الماء)، ومعدلات خطأ بت مرتفعة، وقيود طاقة شديدة (قد يتعذر إعادة شحن البطاريات أو استبدالها) [2]، [3]. وتتمثل نتائج هذه العوامل في معدلات بيانات منخفضة وزمن استجابة مرتفع وقضايا موثوقية مقارنة بالشبكات الأرضية اللاسلكية.</p>
+    <p>وتهدف الدراسة إلى تصميم خوارزمية تعلم اتحادي جديدة تدمج درجات الثقة القائمة على السلوك في عملية تجميع النموذج، بما يعزز صمود النظام ضد تسميم البيانات وهجمات سيبيل وغيرها من السلوكيات العدائية الشائعة في شبكات UASN. وتنفيذ آلية ترشيح مسبق قائمة على الثقة في طبقة الحافة، وتحديدًا داخل المركبات الذاتية تحت الماء، تحدد التحديثات منخفضة الثقة وتستبعدها قبل إرسالها إلى السحابة، مما يخفض كلف الاتصالات ويخفف أثر العقد الخبيثة مبكرًا في دورة التعلم.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. مراجعة الأدبيات</h2>
+    <p>طُبقت الثقة والسمعة في شبكات الاستشعار اللاسلكية (WSNs) منذ زمن طويل لتحديد سوء السلوك وتأمين التوجيه. وحسبت التصاميم المبكرة، مثل نظام السمعة الذي اقترحه غانيريوال وآخرون [8] ومراقبي أريادن وواتشرز، درجات الثقة عبر مراقبة إعادة توجيه الحزم من الجيران. واستخدمت تلك الدرجات لعزل العقد غير الموثوقة.</p>
+    <p>وعالج صن وآخرون [9] مشكلة الطرق الإحصائية والبيزية لتقييم الثقة في الشبكات المخصصة وكيف يمكن استخدام الثقة لزيادة إنتاجية الشبكة تحت هجمات الداخل. وحقق نموذجهم معدل كشف 90% للعقد سيئة السلوك في المحاكاة، لكنه يعمل على مستوى التوجيه ولا يتكامل مع دمج البيانات أو التعلم. وكشف تقييم الثقة القائم على البيانات أن ITrust حققت دقة كشف مرتفعة (96%) مع معدل إيجابيات كاذبة منخفض جدًا (~2%)، مما يبين فاعلية تقييم الثقة القائم على البيانات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. نموذج النظام وافتراضات التهديد</h2>
+    <p>ننظر في شبكة UASN نموذجية تتكون من مجموعة عقد استشعار تحت الماء منشورة لمراقبة منطقة (مثل حقل رصد محيطي). وهذه العقد مجهزة بأجهزة مودم صوتية للاتصال. وتعمل مركبة ذاتية تحت الماء أو عوامة سطحية كمجمع حافي، يتحرك داخل الشبكة لجمع البيانات/تحديثات النماذج من المستشعرات. وتُحوَّل المعلومات المجموعة إلى محطة سطحية أو خادم سحابي للمعالجة عالية المستوى (ويعمل كخادم مركزي للتعلم الاتحادي).</p>
+    <p>وتتواصل المستشعرات تحت الماء عبر قنوات صوتية بعرض نطاق محدود (بضعة كيلوبت في الثانية) وزمن استجابة مرتفع (برتبة 0.1–1 ثانية لكل كم) [2]، [3]. وبمصطلحات التعلم الاتحادي، يحسب المهاجم تحديث نموذج غير صحيح (مثل التلاعب بالتدرجات) لإفساد دقة النموذج العالمي [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. المنهجية</h2>
+    <p>ننظر في مسألة كشف اقتحام/شذوذ ثنائية مصاغة ضمن نموذج التعلم الاتحادي (FL). ولتكن مجموعة العملاء المشاركين مشارًا إليها بـ C = {1، 2، ...، N}، حيث يمثل كل عميل كيان استشعار أو مراقبة مستقلًا ببيانات مخزنة محليًا لا يمكن مشاركتها مباشرة. ويمتلك كل عميل i مجموعة بيانات خاصة Di معرفة كما يلي: Di = {(xi,j, yi,j)}|Di| j=1 (1)، حيث xi,j يرمز إلى متجه سمات مستخرج من تدفقات حركة الشبكة، وyi,j هو التصنيف الثنائي المقابل، إذ يشير yi,j = 0 إلى حركة طبيعية وyi,j = 1 إلى نشاط خبيث أو اقتحامي.</p>
+    <p>وقبل التدريب الاتحادي، تخضع كل عينة بيانات لخط معالجة مسبقة مشترك واحد بحيث يتحقق الاتساق العددي، وتُزال حالات عدم الاتساق عبر العملاء، ويُحصل على تمثيل سمات متجانس يمكن تدريبه في شبكة عصبية. ولتكن x متجه سمات أصليًا مستخرجًا من مجموعة بيانات UNSW-NB15. والإشارة الأولى هي دقة التحقق المحلية، المشار إليها بـ s-acc-i، التي تعكس الموثوقية التنبؤية للنموذج المحلي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. النتائج وتقييم الأداء</h2>
+    <p>أُجري التحليل التجريبي على نظام تعلم اتحادي بعدد محدد مسبقًا من جولات الاتصال. وافتراضيًا، يُدرَّب النموذج العالمي على 100 جولة اتحادية، بحيث تجري في كل جولة مجموعة فرعية من العملاء تدريبًا محليًا وترسل تحديثات النموذج إلى المجمّع. وتُكرر التجارب بأعداد مختلفة من العملاء الخبثاء لتحديد الصمود أمام السلوك العدائي.</p>
+    <p>ومُسحت نسبة العملاء الخبثاء ρ منهجيًا على المدى ρ ∈ {0.0، 0.1، 0.2، 0.3، 0.4}، مما يتيح التقييم تحت ظروف عدائية متزايدة. وفي هذا القسم، تُقيَّم قوة النموذج العالمي في مواجهة المشاركة العدائية، وتُقارن استراتيجية FedAvg والمتوسط المشذب واستراتيجية تجميع TAFL المقترحة. وسيستند المقارنة إلى دقة التصنيف كمؤشر أداء رئيسي مع زيادة نسبة العملاء الخبثاء.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">6. الاستنتاجات والعمل المستقبلي</h2>
+    <p>يجمع الحل المقترح بين تقييم الثقة والتجميع الاتحادي لتحديد الفاعلين غير الجديرين بالثقة أو الخبثاء وتقليل تأثيرهم على النموذج العالمي. ويعزز TAFL-UWSN الصمود أمام الإجراءات العدائية ويحافظ على فاعلية التعلم في البيئات تحت المائية الموزعة عبر تقييم العملاء الواعي بالثقة والترشيح والتجميع الآمن.</p>
+    <p>واستنادًا إلى النتائج التجريبية، يتفوق الإطار المقترح على الطرق المرجعية التقليدية من حيث الدقة والصمود ومقاومة الهجمات، مما يشير إلى قدرته على توفير تعلم تعاوني آمن داخل شبكات الاستشعار تحت الماء. ورغم أن هذه النتائج مشجعة، فثمة عدد من القيود على استخدامها. وثالثًا، يمكن تحسين نمذجة الثقة التكيفية بمراعاة حالة الشبكة وحالة طاقة العقد وموثوقية الاتصال في الزمن الحقيقي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد الختامية</h2>
+    <p>مساهمات المؤلفين: صمم ر. و. أ. وم. أ. الدراسة وصمما المنهجية. وأجرى أ. س. وف. أ. التجارب وجمعا البيانات. التمويل: لم يُتلقَّ أي تمويل لهذا البحث. بيان توافر البيانات: مجموعة بيانات UNSW-NB15 المحللة في هذه الدراسة متاحة للعموم من المستودع المذكور في المرجع [23] من المخطوطة، والشيفرة المصدرية متاحة على https://doi.org/10.5281/zenodo.18943311. تضارب المصالح: يعلن المؤلفون عدم وجود تضارب في المصالح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Underwater Acoustic Sensor Networks (UASNs) are pivotal for environmental monitoring, surveillance, and marine data collection. However, their open and largely unattended operational settings, constrained communication capabilities, limited energy resources, and susceptibility to insider attacks make it difficult to achieve safe, secure, and efficient collaborative learning. Federated learning (FL) offers a privacy-preserving method for decentralized model training but is inherently vulnerable to Byzantine threats and malicious participants. This paper proposes trust-aware FL for underwater sensor networks (TAFL-UWSN), a trust-aware FL framework designed to improve security, reliability, and energy efficiency in UASNs by incorporating trust evaluation directly into the FL process.</p>
+    <p>The goal is to mitigate the impact of adversarial nodes while maintaining model performance in low-resource underwater environments. TAFL-UWSN integrates continuous trust scoring based on packet forwarding reliability, sensing consistency, and model deviation. Trust scores are used to weight or filter model updates both at the node level and the edge layer, where Autonomous Underwater Vehicles (AUVs) act as mobile aggregators. TAFL-UWSN achieved a model accuracy exceeding 92% with up to 30% malicious nodes while maintaining a false positive rate below 5.5%. Communication overhead was reduced by 28%, and energy usage per node dropped by 33% compared to baseline methods.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Regardless of that promise, UASNs are exposed to myriad challenges posed by the operational environment: low bandwidth, high propagation delay (approximately 1500 m/s underwater), high bit error rates, and extreme energy constraints (recharging or replacing batteries may be impractical) [2,3]. The results of these factors are low data rates, high latency, and reliability issues as compared to terrestrial wireless networks.</p>
+    <p>To design a novel FL algorithm that integrates behavior-driven trust scores into the model aggregation process, enhancing the system's resilience against data poisoning, Sybil attacks, and other adversarial behaviors common in UASNs. To implement a trust-based pre-filtering mechanism at the edge layer, specifically within AUVs, that identifies and excludes low-trust updates before transmission to the cloud, thereby reducing communication costs and mitigating the impact of malicious nodes early in the learning cycle.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Literature Review</h2>
+    <p>Trust and reputation have been applied in wireless sensor networks (WSNs) to identify misbehavior and secure routing for a long time. Earlier designs, such as the reputation-based system proposed by Ganeriwal et al. [8] and the Ariadne and WATCHERS monitors, calculated trust scores by monitoring packet forwarding from neighbors. They used those scores to isolate unreliable nodes.</p>
+    <p>Sun et al. [9] addressed the problem of statistical and Bayesian methods to assess trust in ad hoc networks and how trust can be used to increase network throughput under insider attacks. Their model achieved a 90% detection rate for misbehaving nodes in simulation, but it operates at the routing level and does not integrate with data fusion or learning. Data-driven trust assessment revealed that ITrust had high detection accuracy (96%) with a very low false positive rate (~2%), showing the efficacy of data-driven trust assessment.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. System Model and Threat Assumptions</h2>
+    <p>We consider a typical UASN consisting of a set of underwater sensor nodes deployed to monitor an area (e.g., an ocean monitoring field). These sensor nodes are equipped with acoustic modems for communication. An AUV or a surface buoy acts as an edge aggregator, moving within the network to collect data/model updates from sensors. Collected information is forwarded to a surface station or cloud server for higher-level processing (and acts as a central FL server).</p>
+    <p>Underwater sensors communicate via acoustic channels with limited bandwidth (several kbps) and high latency (order of 0.1–1 s per km) [2,3]. In FL terms, it computes an incorrect model update (e.g., manipulating gradients) to corrupt the global model's accuracy [6].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Methodology</h2>
+    <p>We consider a binary intrusion/anomaly detection problem formulated within a federated learning (FL) paradigm. Let the set of participating clients be denoted by C = {1, 2, . . . , N}, where each client represents an autonomous sensing or monitoring entity with locally stored data that cannot be shared directly. Each client i owns a private dataset Di defined as: Di = {(xi,j, yi,j)}|Di| j=1 (1) where xi,j denotes a feature vector extracted from network traffic flows, and yi,j is the corresponding binary label, with yi,j = 0 indicating normal traffic and yi,j = 1 indicating malicious or intrusive activity.</p>
+    <p>Before federated training, every data sample is subjected to a single common preprocessing pipeline so that numerical consistency is achieved, inconsistencies across clients are removed, and a homogeneous feature representation is obtained that can be trained in a neural network. Let x denote an original feature vector extracted from the UNSW-NB15 dataset. The first signal is the local validation accuracy, denoted s-acc-i, which reflects the predictive reliability of the local model.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Results and Performance Evaluation</h2>
+    <p>The experimental analysis is performed on an FL system with a predetermined number of communication rounds. By default, the global model is trained on 100 federated rounds, with each round having a subset of clients conducting local training and sending updates on the model to the aggregator. Experiments are repeated with different numbers of malicious clients to determine the robustness to adversarial behavior.</p>
+    <p>The malicious client ratio ρ is systematically swept over the range ρ ∈ {0.0, 0.1, 0.2, 0.3, 0.4}, enabling evaluation under increasingly hostile conditions. In this section, the strength of the global model in the face of adversarial participation is assessed, and FedAvg, the trimmed mean, and the proposed TAFL aggregation strategy are compared. The comparison will be based on the classification accuracy as the key performance indicator with the increase in the proportion of malicious clients.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">6. Conclusions and Future Work</h2>
+    <p>The suggested solution combines trust assessment and federated aggregation to identify untrustworthy or malicious actors and minimize their influence on the global model. TAFL-UWSN enhances resilience to adversarial actions and preserves the effectiveness of learning in distributed underwater settings through trust-aware client evaluation, filtering, and secure aggregation.</p>
+    <p>Based on the experimental findings, the proposed framework outperforms traditional baseline approaches in terms of accuracy, robustness, and attack resistance, indicating its ability to provide secure collaborative learning within underwater sensor networks. Although these are encouraging findings, there are a number of limitations to their use. Third, the adaptive trust modeling can be improved with the consideration of the network status, node energy status, and the reliability of communication in real time.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Back Matter</h2>
+    <p>Author Contributions: R.W.A. and M.A. conceptualized the study and designed the methodology. A.S. and F.U. performed the experiments and collected the data. Funding: There is no funding received for this research. Data Availability Statement: The UNSW-NB15 dataset analyzed in this study is publicly available from the repository cited in reference [23] of the manuscript, and the source code is available at https://doi.org/10.5281/zenodo.18943311. Conflicts of Interest: The authors declare no conflicts of interest.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Complete reference list (1–23); numbers match the original paper.</p>
+    <ol dir="ltr">
+      <li>[1] Akyildiz, I.F.; Pompili, D.; Melodia, T. Underwater acoustic sensor networks: Research challenges. Ad Hoc Netw. 2005, 3, 257–279.</li>
+      <li>[2] Heidemann, J.; Li, Y.; Syed, A.; Wills, J.; Ye, W. Underwater Sensor Networking: Research Challenges and Potential Applications; Proceedings of the Technical Report ISI-TR-2005-603; USC/Information Sciences Institute: Marina Del Rey, CA, USA, 2005.</li>
+      <li>[3] Kilfoyle, D.B.; Baggeroer, A.B. The state of the art in underwater acoustic telemetry. IEEE J. Ocean. Eng. 2002, 25, 4–27.</li>
+      <li>[4] Natarajan, V.P.; Jayapal, S. An improving secure communication using multipath malicious avoidance routing protocol for underwater sensor network. Sci. Rep. 2024, 14, 30210.</li>
+      <li>[5] McMahan, B.; Moore, E.; Ramage, D.; Hampson, S.; y Arcas, B.A. Communication-efficient learning of deep networks from decentralized data. In Proceedings of the 20th International Conference on Artificial Intelligence and Statistics, Fort Lauderdale, FL, USA, 20–22 April 2017; pp. 1273–1282.</li>
+      <li>[6] Yin, D.; Chen, Y.; Kannan, R.; Bartlett, P. Byzantine-robust distributed learning: Towards optimal statistical rates. In Proceedings of the 35th International Conference on International Conference on Machine Learning, Stockholm, Sweden, 10–15 July 2018; pp. 5650–5659.</li>
+      <li>[7] Rose, S.; Borchert, O.; Mitchell, S.; Connelly, S. Zero Trust Architecture; NIST Special Publication 800-207; National Institute of Standards and Technology: Gaithersburg, MD, USA, 2020.</li>
+      <li>[8] Ganeriwal, S.; Balzano, L.K.; Srivastava, M.B. Reputation-based framework for high integrity sensor networks. ACM Trans. Sens. Netw. TOSN 2008, 4, 15.</li>
+      <li>[9] Sun, Y.; Han, Z.; Liu, K.R. Defense of trust management vulnerabilities in distributed networks. IEEE Commun. Mag. 2008, 46, 112–119.</li>
+      <li>[10] Hosseinzadeh, M.; Haider, A.; Rahmani, A.M.; Aurangzeb, K.; Liu, Z.; Yousefpoor, M.S.; Yousefpoor, E.; Lee, S.-W.; Khoshvaght, P. A Q-learning-based trust model in underwater acoustic sensor networks (UASNs). Ad Hoc Netw. 2025, 178, 103918.</li>
+      <li>[11] Du, J.; Han, G.; Lin, C.; Martinez-Garcia, M. ITrust: An anomaly-resilient trust model based on isolation forest for underwater acoustic sensor networks. IEEE Trans. Mob. Comput. 2020, 21, 1684–1696.</li>
+      <li>[12] Wang, B.; Yue, X.; Liu, Y.; Hao, K.; Li, Z.; Zhao, X. A Dynamic Trust Model for Underwater Sensor Networks Fusing Deep Reinforcement Learning and Random Forest Algorithm. Appl. Sci. 2024, 14, 3374.</li>
+      <li>[13] Wu, X.; Wang, H.; Zhang, Y.; Zou, B.; Hong, H. A tutorial-generating method for autonomous online learning. IEEE Trans. Learn. Technol. 2024, 17, 1532–1541.</li>
+      <li>[14] Zhu, R.; Li, W.; Boukerche, A.; Yang, Q. Energy-Aware DRL-Based Dual-Perception Fountain Codes for Resource-Constrained UASNs. IEEE Trans. Sustain. Comput. 2026. Early Access.</li>
+      <li>[15] Kang, J.; Xiong, Z.; Niyato, D.; Xie, S.; Zhang, J. Incentive mechanism for reliable federated learning: A joint optimization approach to combining reputation and contract theory. IEEE Internet Things J. 2019, 6, 10700–10714.</li>
+      <li>[16] Wahab, O.A.; Rjoub, G.; Bentahar, J.; Cohen, R. Federated against the cold: A trust-based federated learning approach to counter the cold start problem in recommendation systems. Inf. Sci. 2022, 601, 189–206.</li>
+      <li>[17] Yan, L.; Wang, L.; Li, G.; Shao, J.; Xia, Z. Secure Dynamic Scheduling for Federated Learning in Underwater Wireless IoT Networks. J. Mar. Sci. Eng. 2024, 12, 1656.</li>
+      <li>[18] Pokhrel, S.R.; Yang, L.; Rajasegarar, S.; Li, G. Robust zero trust architecture: Joint blockchain based federated learning and anomaly detection based framework. In Proceedings of the SIGCOMM Workshop on Zero Trust Architecture for Next Generation Communications, Sydney, Australia, 4–8 August 2024; pp. 7–12.</li>
+      <li>[19] Chen, X.; Feng, W.; Ge, N.; Zhang, Y. Zero trust architecture for 6G security. IEEE Netw. 2023, 38, 224–232.</li>
+      <li>[20] Fu, Y.; Xie, Y.; Yi, W.; Poudel, B.; Cao, J.; Li, H. IPO-ZTA: An Intelligent Policy Orchestration Zero Trust Architecture for B5G and 6G. Comput. Netw. 2025, 269, 111450.</li>
+      <li>[21] Liu, Y.; Hao, X.; Ren, W.; Xiong, R.; Zhu, T.; Choo, K.-K.R.; Min, G. A blockchain-based decentralized, fair and authenticated information sharing scheme in zero trust internet-of-things. IEEE Trans. Comput. 2022, 72, 501–512.</li>
+      <li>[22] Xie, P.; Zhou, Z.; Peng, Z.; Yan, H.; Hu, T.; Cui, J.-H.; Shi, Z.; Fei, Y.; Zhou, S. Aqua-Sim: An NS-2 based simulator for underwater sensor networks. In Proceedings of the OCEANS 2009, Biloxi, MS, USA, 26–29 October 2009; pp. 1–7. https://doi.org/10.3390/network6010018 Network 2026, 6, 18</li>
+      <li>[23] Slay, N.M.J. UNSW-NB15 DataSet for Network Intrusion Detection Systems. 2014. Available online: https://research.unsw.edu.au/projects/unsw-nb15-dataset(accessed on 19 January 2026).</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/network6010018">10.3390/network6010018</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

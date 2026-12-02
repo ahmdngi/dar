@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نحو قرار معزز بالنماذج اللغوية: مسح لتجنب تصادم السفن القائم على التعلم المعزز — DAR</title>
+<meta name="description" content="Towards LLM Enhanced Decision: A Survey on Reinforcement Learning Based Ship Collision Avoidance — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/llm-collision-survey-jmse/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Towards LLM Enhanced Decision: A Survey on Reinforcement Learning Based Ship Collision Avoidance</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">نحو قرار معزز بالنماذج اللغوية: مسح لتجنب تصادم السفن القائم على التعلم المعزز</h2>
+
+  <div class="paper-meta">
+    <span>👤 Yizhou Wu, Jin Liu, Xingye Li, Junsheng Xiao, Tao Zhang, Haitong Xu, Lei Zhang</span>
+    <span>📄 J. Mar. Sci. Eng., 2025, Vol. 13, 2275</span>
+    <span>🔗 <a href="https://doi.org/10.3390/jmse13122275">10.3390/jmse13122275</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يفحص هذا الاستعراض الشامل أعمال التعلم المعزز (RL) في تجنب تصادم السفن (SCA) من 2014 حتى الآن، محللًا الطرق المصممة لنموذجي الوكيل المفرد والوكلاء المتعددين التعاونيين. وبينما أظهرت أبحاث سابقة مزايا RL في القدرة على التكيف البيئي واتخاذ القرار الذاتي والأمثلية المباشرة مقارنة بطرق التحكم التقليدية، تعالج هذه الدراسة منهجيًا التحسينات الخوارزمية وتحديات التنفيذ والأدوار الوظيفية لتقنيات RL في SCA، مثل شبكة Q العميقة (DQN) وأمثلية السياسة القريبة (PPO) والتعلم المعزز متعدد الوكلاء (MARL).</p>
+    <p>وتبرز أيضًا كيف تعالج هذه التقنيات تحديات حرجة في SCA، بما فيها تجنب العوائق الديناميكية والامتثال لاتفاقية اللوائح الدولية لمنع التصادم في البحر (COLREGs) والتنسيق في سيناريوهات الحركة الكثيفة، مع التأكيد على قيود مستمرة مثل الافتراضات المثالية وقضايا قابلية التوسع والمتانة في البيئات غير المؤكدة. وتشمل المساهمات تحليلًا مهيكلًا للتطور التقني الحديث، وبنية هرمية قائمة على النماذج اللغوية الكبيرة (LLM) تدمج طبقات الإدراك والاتصال واتخاذ القرار والتنفيذ لأنظمة SCA المستقبلية، التي تعطي أولوية لتطوير أطر قابلة للتوسع ومتكيفة تضمن ملاحة ذاتية قوية وممتثلة في البيئات البحرية الواقعية المعقدة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>لطالما شكلت حوادث تصادم السفن تحديًا كبيرًا في السلامة البحرية، بعواقب كارثية تتجاوز الخسائر الاقتصادية المباشرة بكثير. والأخطر أن هذه الحوادث تشكل تهديدات جسيمة للحياة البشرية (بنحو 2000 حالة وفاة سنويًا عالميًا بسبب الحوادث البحرية) وللبيئة البحرية (تمثل التصادمات نحو 12% من التلوث النفطي البحري).</p>
+    <p>وكشفت دراسات [1]–[3] أن نحو 75% إلى 85% من الحوادث البحرية يمكن عزوها إلى الخطأ البشري، بما فيه سوء تفسير اتفاقية اللوائح الدولية لمنع التصادم في البحر (COLREGs) وتأخر الوعي الظرفي وإجراءات تجنب التصادم غير الكافية.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. منهجية الدراسة الحالية</h2>
+    <p>وعلاوة على ذلك، لم تفكك التوليفات السابقة المشكلة صراحة وفق الثنائية الجوهرية لسيناريوهات SCA: الوكيل المفرد مقابل متعدد الوكلاء، والبيئات التعاونية مقابل غير التعاونية. لذا فالغرض من هذه الدراسة مزدوج: أولًا، تقديم مراجعة محدثة لـ SCA القائم على RL من 2018 حتى الآن، ملتقطة أحدث التطورات في RL العميق وMARL؛ وثانيًا، تقديم إطار تحليلي جديد يصنف الطرق ويقيمها منهجيًا وفق هذا التقسيم للسيناريوهات، مما يوفر فهمًا أكثر تنظيمًا وتفصيلًا لتطور المجال ووضعيته الراهنة.</p>
+    <p>ولضمان تغطية شاملة، أُجري بحث عبر ثلاث قواعد بيانات رئيسية متعددة التخصصات: Web of Science (WOS) وIEEE Xplore وScopus.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. تجنب التصادم أحادي الوكيل</h2>
+    <p>الهدف الرئيسي هو ضبط اتجاه السفينة الذاتية وسرعتها ديناميكيًا لتقليل مخاطر التصادم مع العوائق الساكنة والديناميكية، بما فيها السفن الأخرى. واستفادت الأبحاث المبكرة في هذا المجال من خوارزميات التعلم المعزز التقليدية لمعالجة قيود الطرق القائمة على القواعد والقائمة على الأمثلية، مرسية أساسًا تقنيًا جوهريًا للتطورات اللاحقة.</p>
+    <p>ومع ظهور التعلم المعزز العميق، شهد المجال تقدمًا كبيرًا في معالجة سيناريوهات أكثر واقعية تشمل عوائق متحركة وامتثالًا تنظيميًا [12]–[14]. وتحديدًا، في AABSRL، تُقترح وحدة محلية لتجنب العوائق تستخدم خوارزمية نافذة اتجاه محسنة لتوليد اتجاهات وسرعات ممكنة مع استبعاد الاتجاهات المتقاطعة مع عوائق ساكنة. وأظهرت التجارب الميدانية أن الخوارزمية حققت خفضًا 42.3% في متوسط انحراف المسار مقارنة بالطرق التقليدية، مما ييسر ملاحة آمنة بسرعات تصل إلى 20 عقدة في حقول العوائق الساكنة المتكتلة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. تجنب التصادم متعدد الوكلاء</h2>
+    <p>وبالتالي، تحول اهتمام البحث في السنوات الأخيرة تدريجيًا نحو نماذج SCA متعددة الوكلاء، التي تراعي صراحة التفاعلات والتعاون أو التنافس بين سفن ذاتية متعددة. والهدف الجوهري هو تطوير استراتيجيات قابلة للتوسع ومتكيفة تراعي الديناميكيات الجماعية واتخاذ القرار اللامركزي المتأصل في البيئات البحرية الواقعية.</p>
+    <p>وتركز أبحاث تجنب التصادم متعدد الوكلاء في البيئات التعاونية على تطوير استراتيجيات تمكن السفن المتعددة من تبادل المعلومات وتنسيق الإجراءات وتحسين قرارات الملاحة بصورة مشتركة. وعلاوة على ذلك، ازداد تعقيد التدريب بشدة عند التوسع لأكثر من سفينتين. وبينما حسن هذا النهج قابلية تفسير التنسيق الجماعي، فإنه افترض أهدافًا فرعية مستقلة ولم يعالج سوى الدخلاء المفردين باستراتيجيات هروب منتظمة، مما حد من قابليته للتكيف مع تفاعلات أكثر تعقيدًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. التحديات والاتجاهات المستقبلية</h2>
+    <p>حتى الآن، حقق SCA القائم على التعلم المعزز تقدمًا مشجعًا في إطاري الوكيل المفرد والوكلاء المتعددين. ومع ذلك، ورغم هذه التطورات، تظل الطرق القائمة محدودة جوهريًا في قابلية التوسع والقابلية للتكيف والمتانة عند مواجهة تعقيدات البيئات البحرية الواقعية. ولا يزال أداؤها يعتمد بشدة على افتراضات مبسطة وظروف استشعار مثالية ونماذج تفاعل ساكنة، مما يقيد نشرها العملي في سيناريوهات ديناميكية وغير مؤكدة ومتغايرة متعددة السفن.</p>
+    <p>ودرس كو وآخرون [48] كذلك أداء LLM تحت قيود تشغيلية واقعية، مثل موارد الحوسبة المحدودة على متن السفن وبيئات الاتصال غير المتصلة، وأظهروا أن LLM الخفيف يمكن أن يحقق استدلالًا عالي الدقة لمهام اتصال VHF.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد الختامية</h2>
+    <p>مساهمات المؤلفين: وضع المفاهيم، ي. و. وش. ل.؛ المنهجية، ج. ل.؛ التحقق، ج. ش.؛ التحليل الشكلي، ش. ل.؛ التحقيق، ي. و. وت. ت. وهـ. ش.؛ كتابة المسودة الأصلية، ي. و.؛ كتابة المراجعة والتحرير، ج. ل. وش. ل. وج. ش.؛ التصور، ي. و. وش. ل. وج. ش.؛ الإشراف، ج. ل. ول. ت.؛ إدارة المشروع، ج. ل. قرأ جميع المؤلفين النسخة المنشورة من المخطوطة ووافقوا عليها. التمويل: مُوّل هذا البحث من المشاريع الرئيسية للمؤسسة الوطنية الصينية للعلوم الطبيعية برقم المنحة 52432012. بيان توافر البيانات: لم تُنشأ أو تُحلل بيانات جديدة في هذه الدراسة. تضارب المصالح: يعلن المؤلفون عدم وجود تضارب في المصالح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>This comprehensive review examines the works of reinforcement learning (RL) in ship collision avoidance (SCA) from 2014 to the present, analyzing the methods designed for both single-agent and multi-agent collaborative paradigms. While prior research has demonstrated RL's advantages in environmental adaptability, autonomous decision-making, and online optimization over traditional control methods, this study systematically addresses the algorithmic improvements, implementation challenges, and functional roles of RL techniques in SCA, such as Deep Q-Network (DQN), Proximal Policy Optimization (PPO), and Multi-Agent Reinforcement Learning (MARL).</p>
+    <p>It also highlights how these technologies address critical challenges in SCA, including dynamic obstacle avoidance, compliance with Convention on the International Regulations for Preventing Collisions at Sea (COLREGs), and coordination in dense traffic scenarios, while underscoring persistent limitations such as idealized assumptions, scalability issues, and robustness in uncertain environments. Contributions include a structured analysis of recent technological evolution, and a Large Language Model (LLM) based hierarchical architecture integrating perception, communication, decision-making, and execution layers for future SCA systems, which prioritizes the development of scalable, adaptive frameworks that ensure robust and compliant autonomous navigation in complex, real-world maritime environments.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Vessel collision incidents have long been a major challenge in maritime safety, with catastrophic consequences that extend far beyond direct economic losses. More critically, these incidents pose severe threats to human life (with approximately 2000 fatalities annually worldwide due to maritime accidents) and to the marine environment (collisions account for about 12% of marine oil pollution).</p>
+    <p>Studies [1–3] have revealed that approximately 75% to 85% of maritime accidents can be attributed to human error, including misinterpretation of Convention on the International Regulations for Preventing Collisions at Sea (COLREGs), delayed situational awareness, and inadequate collision avoidance actions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Methods of the Current Study</h2>
+    <p>Furthermore, previous syntheses have not explicitly deconstructed the problem according to the fundamental dichotomy of SCA scenarios: single-agent versus multi-agent, and collaborative versus non-collaborative environments. Therefore, the purpose of this study is twofold: first, to provide an up-to-date review of RL-based SCA from 2018 to the present, capturing the latest developments in deep RL and MARL; and second, to introduce a novel analytical framework that systematically categorizes and evaluates methods according to this scenario splitting, thereby offering a more structured and granular understanding of the field's evolution and current state of the art.</p>
+    <p>To ensure comprehensive coverage, a search was performed across three major interdisciplinary databases: Web of Science (WOS), IEEE Xplore, and Scopus.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Single-Agent Collision Avoidance</h2>
+    <p>The main objective is to dynamically adjust the heading and speed of the ego vessel to minimize the risk of collisions with both static and dynamic obstacles, including other vessels. Early research in this area leveraged traditional reinforcement learning algorithms to address the limitations of rule-based and optimization-based methods, laying an essential technological groundwork for subsequent developments.</p>
+    <p>With the advent of deep reinforcement learning, the field has seen significant progress in handling more realistic scenarios involving moving obstacles and regulatory compliance [12–14]. Specifically, in AABSRL, a Local Obstacle Avoidance Module is proposed, which utilizes an improved heading window algorithm to generate feasible headings and speeds while excluding directions that intersect with static obstacles. Field trials demonstrated that the algorithm achieved a 42.3% reduction in average course deviation compared to traditional methods, facilitating safe navigation at speeds of up to 20 knots in clustered static obstacle fields.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Multi-Agent Collision Avoidance</h2>
+    <p>Consequently, in recent year, research attention has been slowly shifting towards multi-agent SCA paradigms, which explicitly consider the interactions, cooperation, or competition among multiple autonomous vessels. The core objective is to develop scalable and adaptive strategies that account for the collective dynamics and decentralized decision-making inherent in real-world maritime environments.</p>
+    <p>Research on multi-agent collision avoidance in collaborative environments emphasizes the development of strategies that enable multiple vessels to share information, coordinate actions, and jointly optimize navigation decisions. Furthermore, the training complexity increased sharply when scaling to more than two vessels. While this approach improved the interpretability of group coordination, it assumed independent subgoals and only handled single intruders with regularized escape strategies, limiting its adaptability to more complex interactions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Challenges and Future Directions</h2>
+    <p>To date, reinforcement learning-based SCA has achieved encouraging progress in both single-agent and multi-agent frameworks. Nevertheless, despite these advancements, existing approaches remain fundamentally limited in scalability, adaptability, and robustness when facing the complexities of real-world maritime environments. Their performance still depends heavily on simplified assumptions, idealized sensing conditions, and static interaction models, restricting their practical deployment in dynamic, uncertain, and heterogeneous multi-vessel scenarios.</p>
+    <p>Ku et al. [48] further examined the performance of LLM under realistic operational constraints, such as limited onboard computational resources and offline communication environments, and demonstrated that lightweight LLM can achieve high-accuracy reasoning for VHF communication tasks.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Back Matter</h2>
+    <p>Author Contributions: Conceptualization, Y.W. and X.L.; methodology, J.L.; validation, J.X.; formal analysis, X.L.; investigation, Y.W., T.Z. and H.X.; writing—original draft preparation, Y.W.; writing—review and editing, J.L., X.L. and J.X.; visualization, Y.W., X.L. and J.X.; supervision, J.L. and L.Z.; project administration, J.L. All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by Key Projects of the National Natural Science Foundation of China grant number 52432012. Data Availability Statement: No new data were created or analyzed in this study. Conflicts of Interest: The authors declare no conflict of interest.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Complete reference list (1–49); numbers match the original paper.</p>
+    <ol dir="ltr">
+      <li>[1] Uflaz, E.; Akyuz, E.; Arslan, O.; Gardoni, P.; Turan, O.; Aydin, M. Analysing human error contribution to ship collision risk in congested waters under the evidential reasoning SPAR-H extended fault tree analysis. Ocean Eng. 2023, 287, 115758.</li>
+      <li>[2] Ma, L.; Ma, X.; Wang, T.; Zhao, Y.; Lan, H. A data-driven approach to determine the distinct contribution of human factors to different types of maritime accidents. Ocean Eng. 2024, 295, 116874.</li>
+      <li>[3] Guo, X.; Zheng, Q.q.; Guo, Y. Maritime accident causation: A spatiotemporal and HFACS-Based approach. Ocean Eng. 2025, 340, 122329.</li>
+      <li>[4] Fiorini, P.; Shiller, Z. Motion planning in dynamic environments using velocity obstacles. Int. J. Robot. Res. 1998, 17, 760–772.</li>
+      <li>[5] Van Den Berg, J.; Lin, M.; Manocha, D. Reciprocal velocity obstacles for real-time multi-agent navigation. In Proceedings of the 2008 IEEE International Conference on Robotics and Automation, Pasadena, CA, USA, 19–23 May 2008; pp. 1928–1935.</li>
+      <li>[6] Snape, J.; Van Den Berg, J.; Guy, S.J.; Manocha, D. The hybrid reciprocal velocity obstacle. IEEE Trans. Robot. 2011, 27, 696–706.</li>
+      <li>[7] Kao, S.L.; Lee, K.T.; Chang, K.Y.; Ko, M.D. A fuzzy logic method for collision avoidance in vessel traffic service. J. Navig. 2007, 60, 17–31.</li>
+      <li>[8] Caldwell, C.V.; Dunlap, D.D.; Collins, E.G. Motion planning for an autonomous underwater vehicle via sampling based model predictive control. In Proceedings of the OCEANS 2010 MTS/IEEE SEATTLE, Seattle, WA, USA, 20–23 September 2010; pp. 1–6.</li>
+      <li>[9] Kaelbling, L.P.; Littman, M.L.; Moore, A.W. Reinforcement learning: A survey. J. Artif. Intell. Res. 1996, 4, 237–285.</li>
+      <li>[10] Puterman, M.L. Markov decision processes. Handb. Oper. Res. Manag. Sci. 1990, 2, 331–434.</li>
+      <li>[11] Watkins, C.J.C.H.; Dayan, P. Q-learning. Mach. Learn. 1992, 8, 279–292.</li>
+      <li>[12] Mnih, V.; Kavukcuoglu, K.; Silver, D.; Rusu, A.A.; Veness, J.; Bellemare, M.G.; Graves, A.; Riedmiller, M.; Fidjeland, A.K.; Ostrovski, G.; et al. Human-level control through deep reinforcement learning. Nature 2015, 518, 529–533.</li>
+      <li>[13] Lillicrap, T.P.; Hunt, J.J.; Pritzel, A.; Heess, N.; Erez, T.; Tassa, Y.; Silver, D.; Wierstra, D. Continuous control with deep reinforcement learning. arXiv 2015, arXiv:1509.02971.</li>
+      <li>[14] Schulman, J.; Wolski, F.; Dhariwal, P.; Radford, A.; Klimov, O. Proximal policy optimization algorithms. arXiv 2017, arXiv:1707.06347.</li>
+      <li>[15] Meyer, E.; Heiberg, A.; Rasheed, A.; San, O. COLREG-compliant collision avoidance for unmanned surface vehicle using deep reinforcement learning. IEEE Access 2020, 8, 165344–165364.</li>
+      <li>[16] Busoniu, L.; Babuska, R.; De Schutter, B. Multi-agent reinforcement learning: A survey. In Proceedings of the 2006 9th International Conference on Control, Automation, Robotics and Vision, Singapore, 5–8 December 2006; pp. 1–6.</li>
+      <li>[17] Yoshioka, H.; Hashimoto, H.; Matsuda, A. Artificial Intelligence for Cooperative Collision Avoidance of Ships Developed by Multi-Agent Deep Reinforcement Learning. In Proceedings of the International Conference on Offshore Mechanics and Arctic Engineering, Singapore, 9–14 June 2024; pp. 125392–125400.</li>
+      <li>[18] Zhang, R.; Tang, P.; Su, Y.; Li, X.; Yang, G.; Shi, C. An adaptive obstacle avoidance algorithm for unmanned surface vehicle in complicated marine environments. IEEE/CAA J. Autom. Sin. 2014, 1, 385–396.</li>
+      <li>[19] Singh, S.P.; Sutton, R.S. Reinforcement learning with replacing eligibility traces. Mach. Learn. 1996, 22, 123–158.</li>
+      <li>[20] Yang, Y.; Pang, Y.; Li, H.; Zhang, R. Local path planning method of the self-propelled model based on reinforcement learning in complex conditions. J. Mar. Sci. Appl. 2014, 13, 333–339.</li>
+      <li>[21] Glorennec, P.Y.; Jouffe, L. Fuzzy Q-learning. In Proceedings of the 6th International Fuzzy Systems Conference, Barcelona, Spain, 1–5 July 1997; pp. 659–662.</li>
+      <li>[22] Bhopale, P.; Kazi, F.; Singh, N. Reinforcement learning based obstacle avoidance for autonomous underwater vehicle. J. Mar. Sci. Appl. 2019, 18, 228–238.</li>
+      <li>[23] Wu, X.; Chen, H.; Chen, C.; Zhong, M.; Xie, S.; Guo, Y.; Fujita, H. The autonomous navigation and obstacle avoidance for USVs with ANOA deep reinforcement learning method. Knowl.-Based Syst. 2020, 196, 105201.</li>
+      <li>[24] Yan, N.; Huang, S.; Kong, C. Reinforcement Learning-Based Autonomous Navigation and Obstacle Avoidance for USVs under Partially Observable Conditions. Math. Probl. Eng. 2021, 2021, 5519033.</li>
+      <li>[25] Cheng, Y.; Zhang, W. Concise deep reinforcement learning obstacle avoidance for underactuated unmanned marine vessels. Neurocomputing 2018, 272, 63–73.</li>
+      <li>[26] Shen, H.; Hashimoto, H.; Matsuda, A.; Taniguchi, Y.; Terada, D.; Guo, C. Automatic collision avoidance of multiple ships based on deep Q-learning. Appl. Ocean Res. 2019, 86, 268–288.</li>
+      <li>[27] Zhao, L.; Roh, M.I. COLREGs-compliant multiship collision avoidance based on deep reinforcement learning. Ocean Eng. 2019, 191, 106436. J. Mar. Sci. Eng. 2025, 13, 2275</li>
+      <li>[28] Zhai, P.; Zhang, Y.; Shaobo, W. Intelligent ship collision avoidance algorithm based on DDQN with prioritized experience replay under COLREGs. J. Mar. Sci. Eng. 2022, 10, 585.</li>
+      <li>[29] Woo, J.; Kim, N. Collision avoidance for an unmanned surface vehicle using deep reinforcement learning. Ocean Eng. 2020, 199, 107001.</li>
+      <li>[30] Sawada, R.; Sato, K.; Majima, T. Automatic ship collision avoidance using deep reinforcement learning with LSTM in continuous action spaces. J. Mar. Sci. Technol. 2021, 26, 509–524.</li>
+      <li>[31] Chen, C.; Ma, F.; Xu, X.; Chen, Y.; Wang, J. A novel ship collision avoidance awareness approach for cooperating ships using multi-agent deep reinforcement learning. J. Mar. Sci. Eng. 2021, 9, 1056.</li>
+      <li>[32] Wen, J.; Liu, S.; Lin, Y. Dynamic navigation and area assignment of multiple USVs based on multi-agent deep reinforcement learning. Sensors 2022, 22, 6942.</li>
+      <li>[33] Brockman, G.; Cheung, V.; Pettersson, L.; Schneider, J.; Schulman, J.; Tang, J.; Zaremba, W. Openai gym. arXiv 2016, arXiv:1606.01540.</li>
+      <li>[34] Nantogma, S.; Zhang, S.; Yu, X.; An, X.; Xu, Y. Multi-USV dynamic navigation and target capture: A guided multi-agent reinforcement learning approach. Electronics 2023, 12, 1523.</li>
+      <li>[35] Gu, Y.; Wang, X.; Cao, X.; Zhang, X.; Li, M.; Hong, Z.; Chen, Y.; Zhao, J. Multi-USV Formation Control and Obstacle Avoidance Under Virtual Leader. In Proceedings of the 2023 China Automation Congress (CAC), Chongqing, China, 17–19 November 2023; pp. 3411– 3416.</li>
+      <li>[36] Zheng, S.; Luo, L. Multi-Agent Cooperative Navigation with Interlaced Deep Reinforcement Learning. In Proceedings of the 2024 IEEE 6th International Conference on Civil Aviation Safety and Information Technology (ICCASIT), Hangzhou, China, 23–25 October 2024; pp. 409–414.</li>
+      <li>[37] Zhang, J.; Ren, J.; Cui, Y.; Cong, J. Multi-USV task planning method based on improved deep reinforcement learning. IEEE Internet Things J. 2024, 11, 18549–18567.</li>
+      <li>[38] Wang, Z.; Chen, P.; Chen, L.; Mou, J. Collaborative Collision Avoidance Approach for USVs Based on Multi-Agent Deep Reinforcement Learning. IEEE Trans. Intell. Transp. Syst. 2025, 26, 4780–4794.</li>
+      <li>[39] Liu, J.; Xiao, Y. Intelligent ships collision avoidance and navigation method based on deep reinforcement learning. In Proceedings of the 2021 International Conference on Computer Information Science and Artificial Intelligence (CISAI), Kunming, China, 17–19 September 2021; pp. 573–578.</li>
+      <li>[40] Jiang, L.; An, L.; Zhang, X.; Wang, X. A human-like collision avoidance method for autonomous ship with attention-based deep reinforcement learning. Ocean Eng. 2022, 264, 112378.</li>
+      <li>[41] Guan, W.; Zhao, M.; Zhang, C.; Xi, Z.Y. Generalized behavior decision-making model for ship collision avoidance via reinforcement learning method. J. Mar. Sci. Eng. 2023, 11, 273.</li>
+      <li>[42] Li, H.; Weng, J.; Zhou, Y. Ship collision avoidance method in starboard-to-starboard head-on situations. In Proceedings of the 2023 7th International Conference on Transportation Information and Safety (ICTIS), Xi’an, China, 4–6 August 2023; pp. 609–614.</li>
+      <li>[43] Niu, Y.; Zhu, F.; Zhai, P. An autonomous decision-making algorithm for ship collision avoidance based on DDQN with prioritized experience replay. In Proceedings of the 2023 7th International Conference on Transportation Information and Safety (ICTIS), Xi’an, China, 4–6 August 2023; pp. 1174–1180.</li>
+      <li>[44] Zheng, K.; Zhang, X.; Wang, C.; Zhang, M.; Cui, H. A partially observable multi-ship collision avoidance decision-making model based on deep reinforcement learning. Ocean Coast. Manag. 2023, 242, 106689.</li>
+      <li>[45] Shen, Y.; Liao, Z.; Chen, D. Differential Evolution Deep Reinforcement Learning Algorithm for Dynamic Multiship Collision Avoidance with COLREGs Compliance. J. Mar. Sci. Eng. 2025, 13, 596.</li>
+      <li>[46] Park, H.; Jung, J.; Seo, M.; Choi, H.; Cho, D.; Park, S.; Choi, D.G. AIS-LLM: A Unified Framework for Maritime Trajectory Prediction, Anomaly Detection, and Collision Risk Assessment with Explainable Forecasting. arXiv 2025, arXiv:2508.07668.</li>
+      <li>[47] Agyei, K.; Sarhadi, P.; Naeem, W. Large language model-based decision-making for colregs and the control of autonomous surface vehicles. In Proceedings of the 2025 European Control Conference (ECC), Thessaloniki, Greece, 24–27 June 2025; pp. 1761–1766. J. Mar. Sci. Eng. 2025, 13, 2275</li>
+      <li>[48] Ku, J.; Kim, S.; Lee, E.; Kim, K. Enhancing Autonomous Ship Communication: A Cost-Effective and High-Accuracy LLM Framework Using Decision Trees and RAG. In Proceedings of the 2025 International Conference on Artificial Intelligence in Information and Communication (ICAIIC), Fukuoka, Japan, 18–21 February 2025; pp. 420–426.</li>
+      <li>[49] Yifan, H.; Bin-Bin, H.; Bowen, Y.; Hai-Tao, Z. LLM Coach: Reward Shaping for Reinforcement Learning-Based Navigation Agent. In Proceedings of the 2025 Joint International Conference on Automation-Intelligence-Safety (ICAIS) &amp; International Symposium on Autonomous Systems (ISAS), Xi’an, China, 23–25 May 2025; pp. 1–6.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/jmse13122275">10.3390/jmse13122275</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

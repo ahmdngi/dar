@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتخاذ قرار تجنب تصادم السفن باستخدام التعلم المعزز العميق متعدد الوكلاء مع ديناميكيات المناورة MMG — DAR</title>
+<meta name="description" content="Ship Collision Avoidance Decision-Making Using Multi-Agent Deep Reinforcement Learning with MMG Manoeuvring Dynamics — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/collision-madrl-mmg-jmse/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Ship Collision Avoidance Decision-Making Using Multi-Agent Deep Reinforcement Learning with MMG Manoeuvring Dynamics</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">اتخاذ قرار تجنب تصادم السفن باستخدام التعلم المعزز العميق متعدد الوكلاء مع ديناميكيات المناورة MMG</h2>
+
+  <div class="paper-meta">
+    <span>👤 Junheng Zhao, Jiongjiong Liu, Jinfen Zhang, Zhepeng Han, Wuliu Tian</span>
+    <span>📄 J. Mar. Sci. Eng., 2026, Vol. 14, 1359</span>
+    <span>🔗 <a href="https://doi.org/10.3390/jmse14151359">10.3390/jmse14151359</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>مع التقدم السريع لسفن السطح البحرية الذاتية (MASSs)، أصبح تطوير أنظمة ذكية لاتخاذ القرار تضمن سلامة الملاحة في المياه المعقدة أولوية جوهرية للصناعة البحرية. ولمعالجة قيود ديناميكيات السفن المبسطة وعدم الاستقرار في الاستراتيجيات القائمة على الألعاب ووجود سفن غير ممتثلة في المواجهات متعددة السفن، طُور إطار جديد لاتخاذ القرار يستند إلى التعلم المعزز العميق متعدد الوكلاء (MADRL).</p>
+    <p>ودُمج نموذج مجموعة نمذجة المناورة (MMG) بثلاث درجات حرية (3-DOF) ليحل محل افتراضات السرعة الثابتة التقليدية. وبنمذجة القوى الهيدروديناميكية المؤثرة على البدن والمروحة والدفة صراحة، يلتقط الإطار المقترح الاقتران الجوهري بين السرعة والاتجاه، مما يضمن توافق المناورات المولدة مع القيود الفيزيائية والتشغيلية. ولتحقيق اتخاذ قرار مستقر في المواجهات متعددة السفن، دُمجت وحدة اتخاذ قرار قائمة على MATD3 ضمن نموذج التدريب المركزي والتنفيذ الموزع (CTDE). وأُجريت المحاكاة عبر مجموعة سيناريوهات مواجهة مقتصرة على المياه المفتوحة. وتُظهر النتائج أن الإطار المقترح يحقق أداءً آمنًا لتجنب التصادم مع توليد سلوكيات متوافقة مع COLREGs في مواجهات أساسية تشمل سفنًا آلية تقليدية في ظروف المياه المفتوحة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يشكل النقل البحري ركيزة أساسية للتنمية الاقتصادية العالمية، إذ يمثل أكثر من 80% من التجارة الدولية حجمًا [1]، [2]. ومع التطور السريع لصناعة الشحن العالمية، جعلت الكثافة المرورية المتزايدة والأعداد المتنامية من السفن بيئة الملاحة أكثر تعقيدًا تدريجيًا.</p>
+    <p>وتشير التحليلات الإحصائية إلى أن العوامل البشرية، مثل سوء تقدير المواقف وضعف الاتصال والقدرة المحدودة على اتخاذ القرار لدى ضباط النوبة، تسهم في نحو 60.6% من الحوادث البحرية [7]، [8].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. مراجعة الأدبيات</h2>
+    <p>كُرست جهود واسعة لهذا المجال، مما أدى إلى تطوير طيف واسع من خوارزميات تجنب التصادم. وتُعتمد على نطاق واسع الحقل الكامن الاصطناعي (APF) وعائق السرعة (VO) والتحكم التنبؤي بالنموذج (MPC). ويُطبق APF عادة في تخطيط مسار السفن غير المأهولة بسبب صياغته الرياضية الواضحة وكلفته الحاسوبية المنخفضة، مما يتيح التنفيذ في الزمن الحقيقي [16]، [17]. ومع ذلك، كطريقة تخطيط محلية، يكون APF عرضة للوقوع في النهايات الصغرى المحلية، خاصة في البيئات المعقدة ذات العوائق المتعددة أو سيناريوهات المواجهة الديناميكية [18].</p>
+    <p>ومع ذلك، يعتمد أداؤه بشدة على دقة النموذج الأساسي، ويمكن أن تؤدي شكوك البارامترات إلى تدهور كبير في دقة التحكم [25]. ورغم أن MADDPG وامتداداته حسنت تنسيق الوكلاء المتعددين بشكل كبير، فإنها ترث مشكلة المبالغة في تقدير القيمة Q من DDPG [45].</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. المنهجية والنمذجة</h2>
+    <p>تطور هذه الدراسة إطارًا تعاونيًا متعدد السفن لتجنب التصادم يستند إلى نموذج ديناميكي عالي الدقة وتعلم معزز عميق متعدد الوكلاء. ولتوصيف حركة السفن بدقة تحت ظروف بحرية معقدة، تُنشأ أولًا جمل إحداثيات ثابتة بالأرض وثابتة بالبدن لتمثيل الحالات الكينماتية والديناميكية للسفن.</p>
+    <p>ثم يُدمج نموذج MMG بثلاث درجات حرية لبناء معادلات ديناميكية عالية الدقة، تُمذج فيها صراحة آثار الاقتران الهيدروديناميكي اللاخطي للبدن والمروحة والدفة. وإضافة إلى ذلك، يخفف خفض تعقيد النموذج بشكل كبير العبء الحاسوبي المرتبط بتدريب التعلم المعزز العميق، الذي يتطلب عادة عددًا كبيرًا من التفاعلات مع البيئة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. دراسة الحالة</h2>
+    <p>للتحقق من جدوى النموذج وفاعليته، بُنيت بيئة محاكاة استنادًا إلى منصة PyCharm 2024.2.2. وصيغت سلسلة سيناريوهات مواجهة، بدءًا بالتحقق من قدرة تجنب التصادم في مواقف المواجهة بين سفينتين. وتُعرض بارامترات السفن الأولية في الجدول 4.</p>
+    <p>وعند 720 ثانية، تبدأ السفينتان إجراءات الدوران نحو الميمنة. وتعبر السفينتان بعضهما بأمان وتنفصلان عند 1579 ثانية، واصلتين إلى مسافة نسبية دنيا 0.76 ميل بحري.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الاستنتاجات</h2>
+    <p>خلافًا للطرق التقليدية التي تعتمد على افتراضات السرعة الثابتة والديناميكيات المبسطة، تدمج هذه الدراسة نموذج MMG الديناميكي بثلاث درجات حرية. وبالتقاط الاقتران الفيزيائي بين سرعة السفينة وتغير الاتجاه، تضمن الطريقة المقترحة قابلية تنفيذ إجراءات تجنب التصادم عمليًا وتعزز الأداء في سيناريوهات المواجهة متعددة السفن المدروسة.</p>
+    <p>وتُظهر خوارزمية اتخاذ القرار متعددة الوكلاء قدرة فعالة على تجنب التصادم في السيناريوهات المدروسة التي تشمل سفنًا هدفًا غير ممتثلة أو مخالفة للقواعد. وفي السيناريوهات غير التعاونية غير المتماثلة، تحقق الخوارزمية بنجاح تحويلات آمنة وتنسيقًا آمنًا لتجنب التصادم. وستوسع الأبحاث المستقبلية نموذج MMG الحالي بدمج الاضطرابات البيئية، مثل الرياح والأمواج والتيارات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد الختامية</h2>
+    <p>مساهمات المؤلفين: وضع المفاهيم، ج. ت. (جونهينغ تشاو) وج. ل.؛ المنهجية، ج. ت.؛ البرمجيات، ج. ت.؛ التحقق، ج. ت. وز. هـ.؛ كتابة المسودة الأصلية، ج. ت.؛ كتابة المراجعة والتحرير، ج. ل. وج. ت. (جينفن تشانغ)؛ الإشراف، ج. ل. وج. ت. (جينفن تشانغ)؛ إدارة المشروع، ج. ل.؛ حيازة التمويل، ج. ل. وج. ت. (جينفن تشانغ) وو. ت. قرأ جميع المؤلفين النسخة المنشورة من المخطوطة ووافقوا عليها. التمويل: دُعم المقال ماليًا من المؤسسة الوطنية الصينية للعلوم (52372320)، ومؤسسة الصين لما بعد الدكتوراه (GZC20251130؛ 2025M781572)، وبرنامج قوانغشي للعلوم والتقنية (AB23026132؛ GuikeLT2504240033)، وصندوق الابتكار من مختبر الدولة الرئيسي للتقنية والسلامة البحرية بموجب المنحة (SKL202403). بيان توافر البيانات: المساهمات الأصلية المعروضة في هذه الدراسة واردة ضمن المقال. ويمكن توجيه المزيد من الاستفسارات إلى المؤلف المراسل. تضارب المصالح: يعلن المؤلفون عدم وجود تضارب في المصالح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>With the rapid advancement of Maritime Autonomous Surface Ships (MASSs), developing intelligent decision-making systems that ensure navigation safety in complex waters has become a core priority for the maritime industry. To address the limitations of oversimplified ship dynamics, the instability in game-based strategies, and the presence of non-compliant ships in multi-ship encounters, a novel decision-making framework is developed based on Multi-Agent Deep Reinforcement Learning (MADRL).</p>
+    <p>A three-degree-of-freedom (3-DOF) manoeuvring modelling group (MMG) model is incorporated to replace conventional constant-speed assumptions. By explicitly modelling the hydrodynamic forces acting on the hull, propeller, and rudder, the proposed framework captures the intrinsic coupling between the speed and heading, thereby ensuring that the generated manoeuvres conform to the physical and operational constraints. To achieve stable decision-making in multi-ship encounters, an MATD3-based decision-making module is integrated within a Centralised Training and Distributed Execution (CTDE) paradigm. Simulations are conducted across a set of encounter scenarios restricted to open waters. The results demonstrate that the proposed framework achieves safe collision avoidance performance while generating COLREGs-consistent behaviours in basic encounters involving standard power-driven vessels under open-water conditions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Maritime transport constitutes a fundamental pillar of global economic development, accounting for more than 80% of international trade by volume [1,2]. With the rapid development of the global shipping industry, increasing traffic density and the growing number of ships have rendered the navigation environment progressively more complex.</p>
+    <p>Statistical analyses indicate that human factors, such as misjudgement situations, inadequate communication, and the limited decision-making capability of watchkeeping officers, contribute to approximately 60.6% of maritime accidents [7,8].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Literature Review</h2>
+    <p>Extensive efforts have been devoted to this field, leading to the development of a wide range of collision avoidance algorithms. Artificial Potential Field (APF), Velocity Obstacle (VO), and Model Predictive Control (MPC) are widely adopted. APF is commonly applied in unmanned ship path planning due to its clear mathematical formulation and low computational cost, which enables real-time implementation [16,17]. However, as a local planning method, APF is prone to becoming trapped in local minima, particularly in complex environments with multiple obstacles or dynamic encounter scenarios [18].</p>
+    <p>However, its performance is highly dependent on the accuracy of the underlying model, and parameter uncertainties can significantly degrade control accuracy [25]. Although MADDPG and its extensions have significantly improved multi-agent coordination, they inherit the Q-value overestimation issue of DDPG [45].</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Methodology and Modelling</h2>
+    <p>This study develops a multi-ship collaborative collision avoidance framework based on a high-fidelity dynamic model and multi-agent deep reinforcement learning. To accurately characterise ship motion under complex sea conditions, Earth-fixed and body-fixed coordinate systems are first established to represent the kinematic and dynamic states of ships.</p>
+    <p>A 3-DOF MMG model is then incorporated to construct high-fidelity dynamic equations, in which the nonlinear hydrodynamic coupling effects of the hull, propeller, and rudder are explicitly modelled. In addition, the reduced model complexity significantly alleviates the computational burden associated with deep-reinforcement-learning training, which typically requires a large number of environment interactions.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Case Study</h2>
+    <p>To verify the feasibility and effectiveness of the model, a simulation environment is constructed based on the PyCharm 2024.2.2 platform. A series of encounter scenarios are formulated, starting with the validation of the collision avoidance capability in two-ship encounter situations. The initial ship parameters are shown in Table 4.</p>
+    <p>At 720 s, both ships begin to take actions of turning starboard. The two ships safely pass and clear each other at 1579 s, reaching a minimum relative distance of 0.76 n mile.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Conclusions</h2>
+    <p>Unlike conventional approaches that rely on constant-speed assumptions and simplified dynamics, this study incorporates a 3-DOF MMG dynamic model. By capturing the physical coupling between the ship speed and heading variation, the proposed method ensures the practical executability of collision avoidance actions and enhances the performance in the investigated multi-ship encounter scenarios.</p>
+    <p>The multi-agent decision-making algorithm demonstrates an effective collision avoidance capability in the investigated scenarios involving non-compliant or rule-violating target ships. In asymmetric non-cooperative scenarios, the algorithm successfully achieves safe detours and secure collision avoidance coordination. Future research will extend the current MMG model by incorporating environmental disturbances, such as wind, waves, and currents.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Back Matter</h2>
+    <p>Author Contributions: Conceptualisation, J.Z. (Junheng Zhao) and J.L.; methodology, J.Z. (Junheng Zhao); software, J.Z. (Junheng Zhao); validation, J.Z. (Junheng Zhao) and Z.H.; writing—original draft preparation, J.Z. (Junheng Zhao); writing—review and editing, J.L. and J.Z. (Jinfen Zhang); supervision, J.L. and J.Z. (Jinfen Zhang); project administration, J.L.; funding acquisition, J.L., J.Z. (Jinfen Zhang), and W.T. All authors have read and agreed to the published version of the manuscript. Funding: The article is financially supported by the National Science Foundation of China (52372320), China Postdoctoral Science Foundation (GZC20251130; 2025M781572), Guangxi Science and Technology Program (AB23026132; GuikeLT2504240033), and Innovation Fund from State Key Laboratory of Maritime Technology and Safety under Grant (SKL202403). Data Availability Statement: The original contributions presented in this study are included in the article. Further inquiries can be directed to the corresponding author. Conflicts of Interest: The authors declare no conflicts of interest.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Complete reference list (1–48); numbers match the original paper.</p>
+    <ol dir="ltr">
+      <li>[1] United Nations. Conference on Trade and Development Review of Maritime Transport 2023; United Nations: Geneva, Switzerland,</li>
+      <li>[2] Okumus, D.; Gunbeyaz, S.A.; Kurt, R.E.; Turan, O. An Approach to Advance Circular Practices in the Maritime Industry through a Database as a Bridging Solution. Sustainability 2024, 16, 453. https://doi.org/10.3390/su16010453.</li>
+      <li>[3] Allianz Commercial. Safety and Shipping Review 2025; Allianz Commercial: Munich, Germany, 2025.</li>
+      <li>[4] Xu, H.; Guedes Soares, C. Challenges for the Development of Maritime Autonomous Surface Ships. Auton. Transp. Res. 2026, 2, 1–24. https://doi.org/10.1016/j.atres.2026.01.001.</li>
+      <li>[5] Feng, Y.; Wang, X.; Chen, Q.; Yang, Z.; Wang, J.; Li, H.; Xia, G.; Liu, Z. Prediction of the Severity of Marine Accidents Using Improved Machine Learning. Transp. Res. Part E Logist. Transp. Rev. 2024, 188, 103647. https://doi.org/10.1016/j.tre.2024.103647.</li>
+      <li>[6] European Maritime Safety Agency. Annual Overview of Marine Casualties and Incidents 2025; European Maritime Safety Agency: Lisbon, Portugal, 2025.</li>
+      <li>[7] Fan, S.; Yang, Z. Accident Data-Driven Human Fatigue Analysis in Maritime Transport Using Machine Learning. Reliab. Eng. Syst. Saf. 2024, 241, 109675. https://doi.org/10.1016/j.ress.2023.109675.</li>
+      <li>[8] Feng, Y.; Wang, H.; Xia, G.; Cao, W.; Li, T.; Wang, X.; Liu, Z. A Machine Learning-Based Data-Driven Method for Risk Analysis of Marine Accidents. J. Mar. Eng. Technol. 2025, 24, 147–158. https://doi.org/10.1080/20464177.2024.2368914.</li>
+      <li>[9] Vagale, A.; Oucheikh, R.; Bye, R.T.; Osen, O.L.; Fossen, T.I. Path Planning and Collision Avoidance for Autonomous Surface Vehicles I: A Review. J. Mar. Sci. Technol. 2021, 26, 1292–1306. https://doi.org/10.1007/s00773-020-00787-6.</li>
+      <li>[10] Xiao, Z.; Hou, B.; Ning, J.; Lin, B.; Liu, Z. Collision Avoidance for Unmanned Surface Vehicles in Multi-Ship Encounters Based on Analytic Hierarchy Process–Adaptive Differential Evolution Algorithm. J. Mar. Sci. Eng. 2024, 12, 2123. https://doi.org/10.3390/jmse12122123.</li>
+      <li>[11] Wang, S.; Zhang, Y.; Song, F.; Mao, W. A Collaborative Collision Avoidance Strategy for Autonomous Ships under Mixed Scenarios. J. Navig. 2023, 76, 200–224. https://doi.org/10.1017/S0373463323000012.</li>
+      <li>[12] Liu, J.; Yu, H.; Huang, A.; Ma, X.; Wu, B.; Sun, J.; Jia, L.; Chen, Y.; Wang, Y.; Wang, J.; et al. Concepts, Key Technologies, Applications and Development Trends in Autonomous Transportation Systems. Auton. Transp. Res. 2025, 1, 1–23. https://doi.org/10.1016/j.atres.2025.12.002.</li>
+      <li>[13] Liu, K.; Wu, X.; Zhou, Y.; Yuan, Z.; Yang, X.; Xin, X.; Zhuang, S. A Conflict Cluster-Based Method for Collision Avoidance Decision-Making Multi-Ship Encounter Situations. Ocean Eng. 2023, 288, 116038. https://doi.org/10.1016/j.oceaneng.2023.116038.</li>
+      <li>[14] Pan, R.; Zhang, W.; Wang, S.; Kang, S. Deep Reinforcement Learning Model for Multi-Ship Collision Avoidance Decision Making Design Implementation and Performance Analysis. Sci. Rep. 2025, 15, 21250. https://doi.org/10.1038/s41598-025-05636-3.</li>
+      <li>[15] Wang, Z.; Chen, P.; Chen, L.; Mou, J. Collaborative Collision Avoidance Approach for USVs Based on Multi-Agent Deep Reinforcement Learning. IEEE Trans. Intell. Transp. Syst. 2025, 26, 4780–4794. https://doi.org/10.1109/TITS.2025.3547775.</li>
+      <li>[16] Lyu, H.; Yin, Y. COLREGS-Constrained Real-Time Path Planning for Autonomous Ships Using Modified Artificial Potential Fields. J. Navig. 2019, 72, 588–608. https://doi.org/10.1017/S0373463318000796.</li>
+      <li>[17] Langxiong, G.; Li, X.; Yan, T.; Song, L.; Xiao, J.; Shu, Y. Intelligent Ship Path Planning Based on Improved Artificial Potential Field in Narrow Inland Waterways. Ocean Eng. 2025, 317, 119928. https://doi.org/10.1016/j.oceaneng.2024.119928.</li>
+      <li>[18] Sang, H.; You, Y.; Sun, X.; Zhou, Y.; Liu, F. The Hybrid Path Planning Algorithm Based on Improved A* and Artificial Potential Field for Unmanned Surface Vehicle Formations. Ocean Eng. 2021, 223, 108709. https://doi.org/10.1016/j.oceaneng.2021.108709.</li>
+      <li>[19] Kuwata, Y.; Wolf, M.T.; Zarzhitsky, D.; Huntsberger, T.L. Safe Maritime Autonomous Navigation With COLREGS, Using Velocity Obstacles. IEEE J. Ocean. Eng. 2014, 39, 110–119. https://doi.org/10.1109/JOE.2013.2254214.</li>
+      <li>[20] He, Y.; Zou, L.; Wu, Z.-X.; Liu, S.-Y.; Chen, W.-M.; Zou, Z.-J.; Celik, C. Integrated Path Following and Collision Avoidance Control for Underactuated Ship Based MFAPC. Ocean Eng. 2025, 324, 120706. https://doi.org/10.1016/j.oceaneng.2025.120706.</li>
+      <li>[21] Huang, Y.; Chen, L.; Van Gelder, P.H.A.J.M. Generalized Velocity Obstacle Algorithm for Preventing Ship Collisions at Sea. Ocean Eng. 2019, 173, 142–156. https://doi.org/10.1016/j.oceaneng.2018.12.053.</li>
+      <li>[22] Wu, B.; Guo, H.; Liu, Z.; Ma, W. Optimization Method for Collision Avoidance Paths of Unmanned Vessels under Ship Position Prediction Uncertainty. Ocean Eng. 2026, 346, 123765. https://doi.org/10.1016/j.oceaneng.2025.123765.</li>
+      <li>[23] Johansen, T.A.; Perez, T.; Cristofaro, A. Ship Collision Avoidance and COLREGS Compliance Using Simulation-Based Control Behavior Selection With Predictive Hazard Assessment. IEEE Trans. Intell. Transp. Syst. 2016, 17, 3407–3422. https://doi.org/10.1109/TITS.2016.2551780. J. Mar. Sci. Eng. 2026, 14, 1359 https://doi.org/10.3390/jmse14151359</li>
+      <li>[24] Han, S.; Sun, J.; Ding, S.; Zhou, L. A Potential Field-Based Model Predictive Target Following Controller for Underactuated Unmanned Surface Vehicles. IEEE Trans. Veh. Technol. 2024, 73, 14510–14524. https://doi.org/10.1109/TVT.2024.3410183.</li>
+      <li>[25] Tang, Y.; Chen, L.; Mou, J.; Chen, P.; Huang, Y.; Zhou, Y. Robust Model Predictive Control for Ship Collision Avoidance Under Multiple Uncertainties. IEEE Trans. Transp. Electrif. 2024, 10, 10374–10387. https://doi.org/10.1109/TTE.2024.3382032.</li>
+      <li>[26] Huang, Z.; Zhang, J.; Xu, W.; Liu, Z. Anti-Pitching of High-Speed Multihull Ship Based on Fast Predictive Control and Iterative Learning Control. Ocean Eng. 2025, 337, 121927. https://doi.org/10.1016/j.oceaneng.2025.121927.</li>
+      <li>[27] Zhang, Z.; Liu, M.; Zhou, J.; Zheng, R.; Wei, P. An Improved Path Following Scheme for Low-Cost Underactuated USV with Cascaded Observers and Event-Triggered Mechanism. Ocean Eng. 2025, 324, 120703. https://doi.org/10.1016/j.oceaneng.2025.120703.</li>
+      <li>[28] Wu, Y.; Liu, J.; Li, X.; Xiao, J.; Zhang, T.; Xu, H.; Zhang, L. Towards LLM Enhanced Decision: A Survey on Reinforcement Learning Based Ship Collision Avoidance. J. Mar. Sci. Eng. 2025, 13, 2275. https://doi.org/10.3390/jmse13122275.</li>
+      <li>[29] Li, L.; Ma, Y.; Wu, D. Underactuated MSV Path Following Control via Stable Adversarial Inverse Reinforcement Learning. Ocean Eng. 2024, 299, 117368. https://doi.org/10.1016/j.oceaneng.2024.117368.</li>
+      <li>[30] Niu, Y.; Zhu, F.; Wei, M.; Du, Y.; Zhai, P. A Multi-Ship Collision Avoidance Algorithm Using Data-Driven Multi-Agent Deep Reinforcement Learning. J. Mar. Sci. Eng. 2023, 11, 2101. https://doi.org/10.3390/jmse11112101.</li>
+      <li>[31] Lee, H.-T.; Kim, M.-K. Optimal Path Planning for a Ship in Coastal Waters with Deep Q Network. Ocean Eng. 2024, 307, 118193. https://doi.org/10.1016/j.oceaneng.2024.118193.</li>
+      <li>[32] Zhu, F.; Niu, Y.; Wei, M.; Du, Y.; Zhai, P. A High-Risk Test Scenario Adaptive Generation Algorithm for Ship Autonomous Collision Avoidance Decision-Making Based Reinforcement Learning. Ocean Eng. 2025, 320, 120344. https://doi.org/10.1016/j.oceaneng.2025.120344.</li>
+      <li>[33] Xu, W.; Zhu, X.; Gao, X.; Li, X.; Cao, J.; Ren, X.; Shao, C. Manipulation-Compliant Artificial Potential Field and Deep Q-Network: Large Ships Path Planning Based on Deep Reinforcement Learning and Artificial Potential Field. J. Mar. Sci. Eng. 2024, 12, 1334. https://doi.org/10.3390/jmse12081334.</li>
+      <li>[34] Qu, S.; Guan, W.; Hu, T.; Cui, Z. The Collaborative Navigation Decision-Making Method of USV by UAV Based on Improved PPO Algorithm. Ocean Eng. 2025, 341, 122381. https://doi.org/10.1016/j.oceaneng.2025.122381.</li>
+      <li>[35] Wang, J.; Lu, Z.; Hong, X.; Wu, Z.; Li, W. Navigation and Obstacle Avoidance for USV in Autonomous Buoy Inspection: A Deep Reinforcement Learning Approach. J. Mar. Sci. Eng. 2025, 13, 843. https://doi.org/10.3390/jmse13050843.</li>
+      <li>[36] Xue, D.; Wu, D.; Yamashita, A.S.; Li, Z. Proximal Policy Optimization with Reciprocal Velocity Obstacle Based Collision Avoidance Path Planning for Multi-Unmanned Surface Vehicles. Ocean Eng. 2023, 273, 114005. https://doi.org/10.1016/j.oceaneng.2023.114005.</li>
+      <li>[37] Lou, M.; Yang, X.; Hu, J.; Zhu, Z.; Shen, H.; Xiang, Z.; Zhang, B. A Balanced Collision Avoidance Algorithm for USVs in Complex Environment: A Deep Reinforcement Learning Approach. IEEE Trans. Intell. Transp. Syst. 2024, 25, 21404–21415. https://doi.org/10.1109/TITS.2024.3478319.</li>
+      <li>[38] Wei, Z.; Wang, Q. Autonomous Navigation and Collision Avoidance for Unmanned Surface Vehicle Based on TD3-PD Algorithm with CNN-GRU Network. Ocean Eng. 2025, 341, 122633. https://doi.org/10.1016/j.oceaneng.2025.122633.</li>
+      <li>[39] Cui, Z.; Guan, W.; Hao, S.; Qu, S.; Zhang, X. Adaptive Primal-Dual Proximal Policy Optimization Lagrange for Multiple USVs Autonomous Collision Avoidance Decision-Making Strategy. IEEE Trans. Emerg. Top. Comput. Intell. 2026, 1–16. https://doi.org/10.1109/TETCI.2026.3675468.</li>
+      <li>[40] Cui, Z.; Guan, W.; Zhang, X.; Han, H. Autonomous Collision Avoidance Decision-Making Method for Multiple Marine Surface Ships Based on Deep Reinforcement Learning. IEEE J. Ocean. Eng. 2026, 51, 1198–1216. https://doi.org/10.1109/JOE.2025.3635327.</li>
+      <li>[41] Lowe, R.; Wu, Y.; Tamar, A.; Harb, J.; Abbeel, P.; Mordatch, I. Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments. In Proceedings of the Advances in Neural Information Processing Systems; Curran Associates, Inc.: Nice, France, 2017; Volume 30.</li>
+      <li>[42] Wang, Y.; Zhao, Y. Multiple Ships Cooperative Navigation and Collision Avoidance Using Multi-Agent Reinforcement Learning with Communication. Ocean Eng. 2025, 320, 120244. https://doi.org/10.1016/j.oceaneng.2024.120244.</li>
+      <li>[43] Wei, G.; Kuo, W. COLREGs-Compliant Multi-Ship Collision Avoidance Based on Multi-Agent Reinforcement Learning Technique. J. Mar. Sci. Eng. 2022, 10, 1431. https://doi.org/10.3390/jmse10101431.</li>
+      <li>[44] Chen, C.; Ma, F.; Xu, X.; Chen, Y.; Wang, J. A Novel Ship Collision Avoidance Awareness Approach for Cooperating Ships Using Multi-Agent Deep Reinforcement Learning. J. Mar. Sci. Eng. 2021, 9, 1056. https://doi.org/10.3390/jmse9101056.</li>
+      <li>[45] Fujimoto, S.; Hoof, H.; Meger, D. Addressing Function Approximation Error in Actor-Critic Methods. In Proceedings of the 35th International Conference on Machine Learning; PMLR, July 3 2018; pp. 1587–1596. J. Mar. Sci. Eng. 2026, 14, 1359 https://doi.org/10.3390/jmse14151359</li>
+      <li>[46] Ackermann, J.; Gabler, V.; Osa, T.; Sugiyama, M. Reducing Overestimation Bias in Multi-Agent Domains Using Double Centralized Critics. arXiv 2019, arXiv:1910.01465.</li>
+      <li>[47] Yasukawa, H.; Yoshimura, Y. Introduction of MMG Standard Method for Ship Maneuvering Predictions. J. Mar. Sci. Technol. 2015, 20, 37–52. https://doi.org/10.1007/s00773-014-0293-y.</li>
+      <li>[48] Liu, J.; Zhang, J.; Zhang, M.; Xin, X.; Yang, Z. A Novel Collaborative Collision Avoidance Decision-Making Methodology Based Potential Areas for Intelligent Navigation. Ocean Eng. 2025, 318, 120126. https://doi.org/10.1016/j.oceaneng.2024.120126.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/jmse14151359">10.3390/jmse14151359</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

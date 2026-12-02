@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فهم إجراءات تجنب التصادم المتأخرة لسفن الإفساح في المواجهات المتقاطعة من مسارات AIS: نهج تعلم آلي قابل للتفسير — DAR</title>
+<meta name="description" content="Understanding Delayed Collision-Avoidance Actions of Give-Way Vessels in Crossing Encounters from AIS Trajectories: An Explainable Machine-Learning Approach — Arabic/English bilingual viewer (DAR).">
+<link rel="canonical" href="https://dararchive.com/papers/explainable-collision-applsci/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Understanding Delayed Collision-Avoidance Actions of Give-Way Vessels in Crossing Encounters from AIS Trajectories: An Explainable Machine-Learning Approach</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">فهم إجراءات تجنب التصادم المتأخرة لسفن الإفساح في المواجهات المتقاطعة من مسارات AIS: نهج تعلم آلي قابل للتفسير</h2>
+
+  <div class="paper-meta">
+    <span>👤 Qunpeng Wang, Hongxu Guan, Longhao Li, Zhengrong Sha, Anqi Wang</span>
+    <span>📄 Appl. Sci., 2026, Vol. 16, 9818</span>
+    <span>🔗 <a href="https://doi.org/10.3390/app16199818">10.3390/app16199818</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يمكن أن يقلل إجراء تجنب التصادم المتأخر بشكل كبير هامش المناورة المتاح لسفينة الإفساح، ومع ذلك ركزت دراسات AIS القائمة أساسًا على تقدير مخاطر التصادم أو التعرف على توقيت المناورة بدلًا من تحديد ما إذا كانت الاستجابة المرصودة متأخرة نسبيًا. تقترح هذه الدراسة إطار تعلم آلي قابل للتفسير لتحديد إجراءات تجنب التصادم المتأخرة لسفن الإفساح في المواجهات المتقاطعة وتفسيرها.</p>
+    <p>وتُعاد بناء بداية المناورة الفعلية tA من مسارات AIS باستخدام الانحناء وتغير المسار التراكمي والتحقق القائم على الثبات. ثم يُستخدم نطاق سفينة غير متماثل مع عائق سرعة محدود الأفق لتحديد زمن تفعيل الخطر tR وزمن اختراق النطاق المتوقع tD. وبناءً على هذه الأزمنة المميزة، يُقدَّم مؤشر تأخر الاستجابة (DRI) لقياس نسبة هامش الاستجابة المتاح ديناميكيًا المستهلكة قبل بدء الإجراء المراوغ. وطُبق الإطار على شهر من بيانات AIS من مياه نينغبو-تشوشان، فأثمر 886 مواجهة متقاطعة صالحة، صُنف 704 منها كفي حينه و182 ضمن مجموعة المتأخرة ذات الذيل العلوي وفق معيار DRI المرجعي. ومن بين أربعة نماذج تعلم آلي، حقق XGBoost أفضل أداء، بدقة 0.893 وAUC قدره 0.901 واستدعاء لفئة المتأخرة 0.784 ودرجة F1 قدرها 0.753.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">1. المقدمة</h2>
+    <p>يعد النقل البحري مكونًا حرجًا للتجارة العالمية، بينما تواصل الكثافة المرورية المتزايدة وتفاعلات السفن المتزايدة التعقيد طرح تحديات كبيرة للسلامة الملاحية. ويتأثر خطر تصادم السفن ليس فقط بالعلاقة الهندسية بين السفن بل أيضًا بكيفية إدراك الملاحين لمواقف المواجهة المتطورة ومتى يبدؤون مناورات تجنب التصادم.</p>
+    <p>وتوفر المؤشرات الكلاسيكية مثل مسافة وزمن أقرب نقطة اقتراب (DCPA وTCPA) ونماذج نطاق السفن والمقاييس القائمة على عائق السرعة وسائل فعالة لوصف تضاربات التصادم المحتملة [1]–[3]. ومع ذلك، تصف هذه الطرق أساسًا حالة مخاطر التصادم أو تطورها ولا تشير مباشرة إلى ما إذا كانت استجابة الملاح للنزاع الناشئ في حينها بما يكفي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">2. المنهجية</h2>
+    <p>لتحديد إجراءات تجنب التصادم المتأخرة لسفن الإفساح في المواجهات المتقاطعة وتفسيرها، طُور في هذه الدراسة إطار منهجي يدمج إعادة بناء السلوك القائمة على AIS وتحديد المخاطر الديناميكي وتعلم الآلة القابل للتفسير. أولًا، تُعالج بيانات AIS مسبقًا لإعادة بناء مسارات السفن، التي تُستخرج منها أزواج المواجهات المتقاطعة وتُحدد سفينة الإفساح وفق COLREGs.</p>
+    <p>وبعد ذلك، يُوظف نطاق سفينة غير متماثل مع VO محدود الأفق لتوصيف تطور مخاطر التصادم. وأُسقطت الإحداثيات الجغرافية الصالحة على نظام إحداثيات ديكارتية محلية (WGS 84/UTM المنطقة 51N)، وأُعيد أخذ عينات كل مقطع مسار بفاصل منتظم 30 ثانية. وأُعيد فحص الحالات ذات فرق زمن البدء الأكبر من 60 ثانية بصورة مشتركة لوضع مرجع توافقي.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">3. النتائج والتحليل</h2>
+    <p>اختيرت مياه نينغبو-تشوشان في شرقي الصين منطقة للدراسة، كما هو موضح في الشكل 3. وتضم هذه المنطقة شبكة كثيفة من الممرات الملاحية الرئيسية والمناطق الاحترازية ومداخل الموانئ وطرق الملاحة بين الجزر. واستخدمت دراسات AIS سابقة أيضًا مياه نينغبو-تشوشان لبحث مخاطر التصادم وتعقيد المواجهات والسلامة الملاحية، مما يؤكد أن المنطقة توفر بيئة ممثلة لدراسة تفاعلات السفن تحت كثافة مرورية عالية [24]، [28]، [29].</p>
+    <p>ووفق معيار Q80 المرجعي، أُسندت 704 مواجهات (79.5%) إلى مجموعة في حينه و182 (20.5%) إلى مجموعة المتأخرة ذات الذيل العلوي. ومن بين نماذج تعلم الآلة الأربعة المعتبرة، حقق XGBoost أفضل أداء عام، بدقة 0.893 وAUC قدره 0.901 واستدعاء لفئة المتأخرة 0.784 ودرجة F1 لفئة المتأخرة 0.753.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">4. المناقشة</h2>
+    <p>وخلافًا لتقييم مخاطر التصادم التقليدي، لا يعد التحليل الحالي DCPA أو TCPA الصغيرين دليلًا مباشرًا على استجابة متأخرة. بل يُقيَّم بدء المناورة الفعلي tA نسبة إلى الفاصل الخاص بالمواجهة بين زمن تفعيل الخطر tR وزمن اختراق النطاق المتوقع tD. وبناءً على ذلك، يمثل DRI نسبة هامش الاستجابة المتاح ديناميكيًا التي استُهلكت قبل بدء إجراء مراوغ ملاحظ.</p>
+    <p>ويرتبط خطر التصادم والاستجابة السلوكية لكنهما كميتان مختلفتان مفاهيميًا. وعلى وجه الخصوص، أظهرت نتائج SHAP اللاخطية مناطق انتقال تدريجية بدلًا من حدود حتمية حادة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">5. الاستنتاجات</h2>
+    <p>وخلافًا للطرق التقليدية التي تصف مخاطر التصادم أساسًا عبر DCPA أو TCPA أو اختراق نطاق السفينة، يقيّم الإطار المقترح توقيت المناورة المرصودة نسبة إلى فرصة الاستجابة المتاحة ديناميكيًا. وطُبق الإطار على شهر من بيانات AIS من مياه نينغبو-تشوشان، فأثمر 886 مواجهة متقاطعة صالحة.</p>
+    <p>ويميز الإطار المقترح بين حالة خطر التصادم وحالة الاستجابة السلوكية ويوفر أساسًا قابلًا للتفسير لإعادة بناء التجميع السلوكي ذي الذيل العلوي المحدد بإطار DRI من مسارات AIS التاريخية؛ ولا يثبت الأداء التنبؤي المبلغ عنه بصورة مستقلة أن حالات المتأخرة كانت غير آمنة موضوعيًا.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد الختامية</h2>
+    <p>مساهمات المؤلفين: وضع المفاهيم، ك. و. وهـ. غ.؛ المنهجية، ك. و. وهـ. غ. ول. ل.؛ البرمجيات، ك. و. ول. ل.؛ التحقق، ك. و. ول. ل. وز. ش. وأ. و.؛ كتابة المسودة الأصلية، ك. و. ول. ل.؛ كتابة المراجعة والتحرير، ك. و. وهـ. غ. ول. ل. وز. ش. وأ. و.؛ التصور، ك. و. ول. ل.؛ الإشراف، هـ. غ.؛ إدارة المشروع، هـ. غ.؛ حيازة التمويل، هـ. غ. قرأ جميع المؤلفين النسخة المنشورة من المخطوطة ووافقوا عليها. التمويل: مُوّل هذا البحث من المؤسسة الوطنية الصينية للعلوم الطبيعية برقم المنحة 52272425، وبرنامج الصين الوطني الرئيسي للبحث والتطوير برقمي المنح 2022YFB4301400 و2022YFB4301402. بيان توافر البيانات: حُصل على بيانات AIS الخام المستخدمة في هذه الدراسة من مزود بيانات خارجي وتخضع لقيود استخدام البيانات وإعادة التوزيع. الشكر: يود المؤلفون شكر المراجعين المجهولين والمحرر الأكاديمي على تعليقاتهم البناءة واقتراحاتهم القيمة، التي ساعدت في تحسين جودة هذه المخطوطة. تضارب المصالح: يعلن المؤلفون عدم وجود تضارب في المصالح.</p>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Delayed collision-avoidance action can substantially reduce the manoeuvring margin available to a give-way vessel, yet existing AIS-based studies have focused mainly on collision-risk estimation or manoeuvre-timing recognition rather than on identifying whether an observed response is relatively late. This study proposes an explainable machine-learning framework for identifying and interpreting delayed collision-avoidance actions of give-way vessels in crossing encounters.</p>
+    <p>The actual manoeuvre onset tA is reconstructed from AIS trajectories using curvature, cumulative course alteration, and persistence-based validation. An asymmetric ship domain combined with a finite-horizon velocity obstacle is then used to determine the risk-activation time tR and predicted domain-intrusion time tD. Based on these characteristic times, a Delay Response Index (DRI) is introduced to quantify the proportion of the dynamically available response margin consumed before evasive action is initiated. The framework was applied to one month of AIS data from the Ningbo–Zhoushan waters, yielding 886 valid crossing encounters, of which 704 were classified as Timely and 182 as belonging to the upper-tail Delayed group under the baseline DRI criterion. Among four machine-learning models, XGBoost achieved the best performance, with an accuracy of 0.893, an AUC of 0.901, a Delayed-class recall of 0.784, and an F1-score of 0.753.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">1. Introduction</h2>
+    <p>Maritime transportation is a critical component of global trade, while increasing traffic density and increasingly complex vessel interactions continue to pose significant challenges to navigational safety. Ship collision risk is influenced not only by the geometric relationship between vessels but also by how navigators perceive evolving encounter situations and when they initiate collision-avoidance manoeuvres.</p>
+    <p>Classical indicators such as the distance and time to the closest point of approach (DCPA and TCPA), ship-domain models, and velocity-obstacle-based measures provide effective means of describing potential collision conflicts [1–3]. However, these approaches primarily characterise the state or evolution of collision risk and do not directly indicate whether the navigator's response to an emerging conflict is sufficiently timely.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">2. Methodology</h2>
+    <p>To identify and interpret delayed collision-avoidance actions of give-way vessels in crossing encounters, a systematic framework integrating AIS-based behaviour reconstruction, dynamic risk identification, and explainable machine learning is developed in this study. First, AIS data are preprocessed to reconstruct vessel trajectories, from which crossing encounter pairs are extracted and the give-way vessel is identified according to the COLREGs.</p>
+    <p>Subsequently, an asymmetric ship domain combined with a finite-horizon VO is employed to characterise the evolution of collision risk. The valid geographic coordinates were projected into a local Cartesian coordinate system (WGS 84/UTM Zone 51N), and each trajectory segment was resampled at a uniform interval of 30 s. Cases with an onset-time difference greater than 60 s were jointly re-examined to establish a consensus reference.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">3. Results and Analysis</h2>
+    <p>The Ningbo–Zhoushan waters in eastern China were selected as the study area, as shown in Figure 3. This region contains a dense network of major fairways, precautionary areas, port approaches, and inter-island navigation routes. Previous AIS-based studies have also used the Ningbo–Zhoushan waters to investigate collision risk, encounter complexity, and navigational safety, confirming that the area provides a representative environment for studying ship interactions under high traffic density [24,28,29].</p>
+    <p>Under the baseline Q80 criterion, 704 encounters (79.5%) were assigned to the Timely group and 182 (20.5%) to the upper-tail Delayed group. Among the four machine-learning models considered, XGBoost achieved the best overall performance, with an accuracy of 0.893, an AUC of 0.901, a Delayed-class recall of 0.784, and a Delayed-class F1-score of 0.753.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">4. Discussion</h2>
+    <p>Different from conventional collision-risk assessment, the present analysis does not regard a small DCPA or TCPA as direct evidence of a delayed response. Instead, the actual manoeuvre onset tA is evaluated relative to the encounter-specific interval between the risk-activation time tR and the predicted domain-intrusion time tD. Accordingly, DRI represents the proportion of the dynamically available response margin that has been consumed before an observable evasive action is initiated.</p>
+    <p>Collision risk and behavioural response are related but conceptually different quantities. In particular, the nonlinear SHAP results showed gradual transition regions rather than sharp deterministic boundaries.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">5. Conclusions</h2>
+    <p>Unlike conventional approaches that primarily characterise collision risk through DCPA, TCPA, or ship-domain intrusion, the proposed framework evaluates the timing of the observed manoeuvre relative to the dynamically available response opportunity. The framework was applied to one month of AIS data from the Ningbo–Zhoushan waters, yielding 886 valid crossing encounters.</p>
+    <p>The proposed framework distinguishes collision-risk state from behavioural-response state and provides an interpretable basis for reconstructing the upper-tail behavioural grouping defined by the DRI framework from historical AIS trajectories; the reported predictive performance does not independently establish that the Delayed cases were objectively unsafe.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Back Matter</h2>
+    <p>Author Contributions: Conceptualisation, Q.W. and H.G.; methodology, Q.W., H.G., and L.L.; software, Q.W. and L.L.; validation, Q.W., L.L., Z.S., and A.W.; writing—original draft preparation, Q.W. and L.L.; writing—review and editing, Q.W., H.G., L.L., Z.S., and A.W.; visualisation, Q.W. and L.L.; supervision, H.G.; project administration, H.G.; funding acquisition, H.G. All authors have read and agreed to the published version of the manuscript. Funding: This research was funded by the National Natural Science Foundation of China, grant number 52272425, and the National Key R&amp;D Program of China, grant numbers 2022YFB4301400 and 2022YFB4301402. Data Availability Statement: The raw AIS data used in this study were obtained from a third-party data provider and are subject to data-use and redistribution restrictions. Acknowledgments: The authors would like to thank the anonymous reviewers and the Academic Editor for their constructive comments and valuable suggestions, which helped improve the quality of this manuscript. Conflicts of Interest: The authors declare no conflicts of interest.</p>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<!-- References -->
+<div class="paper-body" style="margin-top:2rem">
+  <section class="ref-section">
+    <h2 dir="ltr">References</h2>
+    <p dir="ltr" style="font-size:0.85rem;color:var(--text-2)">Complete reference list (1–32); numbers match the original paper.</p>
+    <ol dir="ltr">
+      <li>[1] Szlapczynski, R.; Szlapczynska, J. A ship domain-based model of collision risk for near-miss detection and collision alert systems. Reliab. Eng. Syst. Safe 2021, 214, 107766. https://doi.org/10.1016/j.ress.2021.107766.</li>
+      <li>[2] Zhao, L.; Fu, X. A novel index for real-time ship collision risk assessment based on velocity obstacle considering dimension data from AIS. Ocean. Eng. 2021, 240, 109913. https://doi.org/10.1016/j.oceaneng.2021.109913.</li>
+      <li>[3] Cheng, Z.; Chen, P.; Mou, J.; Chen, L. Novel collision risk measurement method for multi-ship encounters via velocity obstacles and temporal proximity. Ocean. Eng. 2024, 302, 117585. https://doi.org/10.1016/j.oceaneng.2024.117585.</li>
+      <li>[4] Rong, H.; Teixeira, A.P.; Soares, C.G. Ship collision avoidance behaviour recognition and analysis based on AIS data. Ocean. Eng. 2022, 245, 110479. https://doi.org/10.1016/j.oceaneng.2021.110479.</li>
+      <li>[5] Chen, S.; Zhang, C.; Wu, L.; Wang, Z.; Wu, W.; Li, S.; Gao, H. Collision Avoidance Behavior Mining Model Considering Encounter Scenarios. Appl. Sci. 2025, 15, 2616. https://doi.org/10.3390/app15052616.</li>
+      <li>[6] Zhou, Y.; Du, W.; Liu, J.; Li, H.; Grifoll, M.; Song, W.; Zheng, P. Determination of ship collision avoidance timing using machine learning method. Sustainability 2024, 16, 4626. https://doi.org/10.3390/su16114626.</li>
+      <li>[7] Zhang, K.; Geng, X.; Wen, J.; Liu, X.; Zhao, X. Adaptive collision-avoidance timing recognition for autonomous ship encounters using multi-evidence Bayesian backward detection. Front. Mar. Sci. 2026, 13, 1887867. https://doi.org/10.3389/fmars.2026.1887867.</li>
+      <li>[8] Cao, W.; Wang, X.; Feng, Y.; Zhou, J.; Yang, Z. Improving maritime accident severity prediction accuracy: A holistic machine learning framework with data balancing and explainability techniques. Reliab. Eng. Syst. Safe 2026, 266, 111648. https://doi.org/10.1016/j.ress.2025.111648.</li>
+      <li>[9] Zhang, L.; Chen, P.; Rong, H.; Mou, J.; Soares, C.G. A novel method for extracting near-misses from AIS data involving collision avoidance behaviour. Ocean. Eng. 2024, 301, 117466. https://doi.org/10.1016/j.oceaneng.2024.117466.</li>
+      <li>[10] Song, J.; Kayano, J.; Shoji, R. Modeling human’s collision avoidance direction in an encounter situation using an ensemble classifier. Ocean. Eng. 2023, 271, 113738. https://doi.org/10.1016/j.oceaneng.2023.113738. Appl. Sci. 2026, 16, 9818 https://doi.org/10.3390/app16199818</li>
+      <li>[11] Jia, C.; Ma, J.; de Vries, A.; Kouw, W.M. Bayesian inference of collision avoidance intent during ship encounters. IEEE Trans. Autom. Sci. Eng. 2025, 22, 17397–17410. https://doi.org/10.1109/TASE.2024.3383819.</li>
+      <li>[12] Wang, Z.; Zhou, L.; He, W.; Lei, J.; Yu, C. A two-stage hybrid learning framework for ship encounter recognition based on AIS data. Ocean. Eng. 2026, 356, 125192. https://doi.org/10.1016/j.oceaneng.2026.125192.</li>
+      <li>[13] Lee, H.; Park, D. Collision evasive action timing for MASS using CNN-LSTM-based ship trajectory prediction in restricted area. Ocean. Eng. 2024, 294, 116766. https://doi.org/10.1016/j.oceaneng.2024.116766.</li>
+      <li>[14] Seo, M.Y.; Paik, K.J.; Yoo, W.J.; Kim, S.; Kwon, S.Y. A study on the avoidance timing of autonomous surface ships through machine learning. Int. J. Nav. Arch. Ocean. 2026, 18, 100717. https://doi.org/10.1016/j.ijnaoe.2025.100717.</li>
+      <li>[15] Du, L.; Banda, O.A.V.; Huang, Y.; Goerlandt, F.; Kujala, P.; Zhang, W. An empirical ship domain based on evasive maneuver and perceived collision risk. Reliab. Eng. Syst. Safe 2021, 213, 107752. https://doi.org/10.1016/j.ress.2021.107752.</li>
+      <li>[16] Wang, S.; Zhang, Y.; Huo, R.; Mao, W. A real-time ship collision risk perception model derived from domain-based approach parameters. Ocean. Eng. 2022, 265, 112554. https://doi.org/10.1016/j.oceaneng.2022.112554.</li>
+      <li>[17] Barberi, E.; Chillemi, M.; Cucinotta, F.; Raffaele, M.; Salmeri, F.; Sfravara, F. Leveraging Artificial Intelligence for Real-Time Risk Detection in Ship Navigation. Appl. Sci. 2025, 15, 11674. https://doi.org/10.3390/app152111674.</li>
+      <li>[18] Zhang, J.; Liu, J.; Hirdaris, S.; Zhang, M.; Tian, W. An interpretable knowledge-based decision support method for ship collision avoidance using AIS data. Reliab. Eng. Syst. Safe 2023, 230, 108919. https://doi.org/10.1016/j.ress.2022.108919.</li>
+      <li>[19] Yoshioka, H.; Hashimoto, H. Explainable AI for ship collision avoidance: Decoding decision-making processes and behavioral intentions. Appl. Ocean. Res. 2025, 156, 104471. https://doi.org/10.1016/j.apor.2025.104471.</li>
+      <li>[20] Veitch, E.; Alsos, O.A. Human-Centered Explainable Artificial Intelligence for Marine Autonomous Surface Vehicles. J. Mar. Sci. Eng. 2021, 9, 1227. https://doi.org/10.3390/jmse9111227.</li>
+      <li>[21] Madsen, A.N.; Brandsæter, A.; van de Merwe, K.; Park, J. Improving decision transparency in autonomous maritime collision avoidance. J. Mar. Sci. Technol. 2025, 30, 134–152. https://doi.org/10.1007/s00773-024-01043-x.</li>
+      <li>[22] Wang, N. An intelligent spatial collision risk based on the quaternion ship domain. J. Navig. 2010, 63, 733–749.</li>
+      <li>[23] Liu, Z.; Jiang, M.; Li, Y.; Gao, R.; Du, Y.; Luo, J. An adaptive spatiotemporal coupling approach for dynamic collision risk perception and quantification in intelligent vessels. Ocean. Eng. 2026, 357, 125305. https://doi.org/10.1016/j.oceaneng.2026.125305.</li>
+      <li>[24] Wang, W.; Liu, K.; Huang, L.; Xin, X.; Wu, X.; Yuan, Z. Generation and complexity analysis of ship encounter scenarios using AIS data for collision avoidance algorithm testing. Ocean. Eng. 2024, 312, 119034.</li>
+      <li>[25] Wu, Z.; Wang, S.; Li, L.; Suo, Y. An interpretable ship risk model based on machine learning and SHAP interpretation technique. Ocean. Eng. 2025, 335, 121686.</li>
+      <li>[26] Duan, N.; Guan, W.; Wang, X.; Li, L. An explainable ensemble learning framework for maritime accident severity and type identification: Multi-Method feature selection and SHAP interpretation. Ocean. Eng. 2026, 363, 126776.</li>
+      <li>[27] Lundberg, S.M.; Erion, G.; Chen, H.; DeGrave, A.; Prutkin, J.M.; Nair, B.; Katz, R.; Himmelfarb, J.; Bansal, N.; Lee, S. From local explanations to global understanding with explainable AI for trees. Nat. Mach. Intell. 2020, 2, 56–67. https://doi.org/10.1038/s42256-019-0138-9.</li>
+      <li>[28] Lin, Q.; Yin, B.; Zhang, X.; Grifoll, M.; Feng, H. Evaluation of ship collision risk in ships’ routeing waters: A Gini coefficient approach using AIS data. Phys. A Stat. Mech. Its Appl. 2023, 624, 128936.</li>
+      <li>[29] Zhong, Y.; Zhou, H.; Grifoll, M.; Martín, A.; Zhou, Y.; Liu, J.; Zheng, P. A Novel Method for Holistic Collision Risk Assessment in the Precautionary Area Using AIS Data. Systems 2025, 13, 338. https://doi.org/10.3390/systems13050338.</li>
+      <li>[30] Liu, J.; Zhang, J.; Yang, Z.; Wan, C.; Zhang, M. A novel data-driven method of ship collision risk evolution evaluation during real encounter situations. Reliab. Eng. Syst. Saf. 2024, 249, 110228.</li>
+      <li>[31] Wang, T.; Huang, Q.; Zhao, J.; Wang, S.; Wang, Y. Process-Based Analysis of Ship Collision-Avoidance Behavior in Busy Coastal Waters Using Historical Ship Trajectory Data. Reliab. Eng. Syst. Saf. 2026, 113344.</li>
+      <li>[32] Yuan, Z.; Mou, J.; Li, M.; Chen, L.; Chen, P.; Rong, H.; Yang, Z. A data-mechanism fusion method for ships collision avoidance based on Probabilistic Velocity Obstacles. Ocean. Eng. 2026, 361, 126140.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3390/app16199818">10.3390/app16199818</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+  document.getElementById('paper-content').classList.remove('side-by-side');
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>
