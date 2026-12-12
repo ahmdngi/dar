@@ -23,6 +23,12 @@ jobs:
       - name: Verify paragraph parity across all papers
         run: python3 scripts/check-parity.py
 
+      - name: Install PyMuPDF for the coverage gate
+        run: python3 -m pip install --quiet pymupdf
+
+      - name: Verify no paper viewer is a condensed summary
+        run: python3 scripts/check-coverage.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
