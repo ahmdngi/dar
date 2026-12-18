@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIS R-Mode Trilateration for GPS Positioning and Timing Insurance — DAR</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+
+/* Comparison mode */
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+.paper-body ul, .paper-body ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-2); line-height: 1.7; }
+.ar ul, .ar ol { margin: 0.75rem 1.5rem 1rem 0; color: var(--text); }
+.paper-body li { margin-bottom: 0.45rem; }
+.paper-body h4 { font-size: 0.95rem; margin: 1.2rem 0 0.5rem; color: var(--text); }
+.paper-body caption { text-align: left; font-size: 0.82rem; color: var(--text-2); margin-bottom: 0.5rem; }
+.ar caption, .ar th, .ar td { text-align: right; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">AIS R-Mode Trilateration for GPS Positioning and Timing Insurance</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">التثليث لأجل AIS R-Mode لتأمين التموضع والتوقيت عبر GPS</h2>
+
+  <div class="paper-meta">
+    <span>👤 Aleksandr Shishkin, Victor Konovets, Vitaliy Koshevyy</span>
+    <span>🏛 National University “Odessa Maritime Academy”, Odessa, Ukraine</span>
+    <span>📄 TransNav, the International Journal on Marine Navigation and Safety of Sea Transportation, 2024 · Vol. 18, pp. 369-374</span>
+    <span>🔗 <a href="https://doi.org/10.12716/1001.18.02.13">10.12716/1001.18.02.13</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+<section>
+<h2>الملخص</h2>
+<p>الملاحة عبر الأقمار الصناعية هي العمود الفقري للملاحة البحرية اليوم. ومع ذلك، فإن الضعف التقني لمستقبلات النظام العالمي للملاحة عبر الأقمار الصناعية (GNSS) على متن السفن، وهو النظام الساتلي، يزعزع بدرجة كبيرة الأمن البحري بسبب فقدان موضع السفينة وزمنها الدقيق. وتكرس هذه المقالة لدراسة طريقة بديلة للحصول على الإحداثيات والزمن الدقيقين استنادا إلى استخدام قنوات الراديو لنظام التعريف الآلي (AIS)، أي ما يسمى نمط المدى (R-Mode). ونستخدم محطات سفن AIS أخرى ذات بيانات موضع موثوقة بوصفها محطات مرجعية ونحدد زمن الوصول للإرسالات AIS المستلمة. ولتحسين دقة قياس لحظة وصول الإشارة في فرق زمن الوصول (TDOA)، وهو ما نستخدمه في التثليث، يقترح رفع معدل أخذ عينات الإشارة وتطبيق تحويل فورييه السريع (FFT) على حاصل ضرب مركبتي التربيع للإشارة ذات الإزاحة الدنيا الغاوسية (GMSK) في النطاق الأساسي ضمن نافذة الخانة الزمنية AIS. ولمراعاة حركة السفن الأخرى، تنص تصحيحات إحداثيات مناسبة يمكن حسابها بالملاحة التقديرية أو بنظام الملاحة بالقصور الذاتي لسفينتنا. والطريقة المقترحة متوافقة تماما مع إشارات AIS القائمة ويمكن توظيفها في الحالات الحرجة ذات القدرات المحدودة محليا (التشويش والانتحال) لنظام GNSS. ويمكن تنفيذها وحدة منفصلة تعمل على الاستقبال بالتوازي مع جهاز الإرسال والاستقبال AIS الإلزامي.</p>
+</section>
+<section>
+<h2>1 المقدمة</h2>
+<p>تتزايد حاليا التداخلات والتشويش والانتحال لمستقبلات GPS بوصفها تهديدات متنامية في كل مكان في التقنيات الحديثة [14]، بما في ذلك الشحن البحري [1]، [7]، [10]، [11]. ونظرا إلى انخفاض قوة إشارة GPS المستلمة، وتحسن تقنيات التداخل الخبيث، وانخفاض تكلفة الأجهزة المقابلة، فإن مفهوم التموضع والملاحة والتوقيت المضمونين (PNT) مهدد تهديدا خطيرا [6].</p>
+<p>تعتمد الملاحة الحديثة على بيانات دقيقة ومضبوطة وفي حينها تأتي عادة من مصادر خارجية، وأهمها GPS [9]. ومع ذلك، تشهد الحقائق المعاصرة على الضعف الكبير لمفهوم PNT، الذي يعتمد في تكوينه الأساسي على أولوية GNSS [3]. ويوجد منهجان تكنولوجيان بديلان رئيسيان لتنفيذ PNT، هما PNT النسبي وPNT المطلق. ويستخدم PNT النسبي أجهزة استشعار على متن السفينة لتتبع الحركات وحساب موضع السفينة والحفاظ على زمن حاد دون استخدام إشارات خارجية. وPNT النسبي غير عرضة للتشويش أو الانتحال. ومع ذلك، فإن الأثر التراكمي للأخطاء الصغيرة في قياس الحركة يدهور دقة الموضع بمرور الوقت. ويعتمد PNT المطلق على مصادر معلومات خارجية لتحديد موضع السفينة، على سبيل المثال الملاحة التقديرية وأنظمة القصور الذاتي.</p>
+<p>ومن أمثلة النهج العملي لتنفيذ ملاحة GPS بديلة مشروع نمط المدى AIS ‏(R-Mode) [8]. وهذا المشروع ليس PNT نسبيا، ومع ذلك فهو خال من الاعتماد على GPS. وكان القصد منه معالجة التحديات المتعلقة بالاضطرابات وتطوير نظام جديد مستقل عن نظام GPS يتيح تموضعا أكثر أمانا ودقة.</p>
+<p>ويشير R-Mode إلى استخدام قنوات AIS لقياس انتشار تأخير الإشارة من محطات المنارات الساحلية، المتوفرة بثلاث على الأقل في الوقت نفسه، إلى السفينة. وR-Mode تقنية واعدة لدعم سلامة طرق التموضع التقليدية بنظام GNSS في حالات الطوارئ مثل فشل GNSS في سيناريوهات مختلفة.</p>
+<p>والمهام الواضحة لتنفيذ نمط المدى (R-Mode) عبر AIS هي الحاجة إلى إنشاء بنية ساحلية مناسبة وقياس زمن انتشار إشارة AIS.</p>
+<p>وفي هذه المقالة، نستكشف إمكانية الاستبدال المؤقت للملاحة GPS القياسية على متن السفينة في حالة فشل مستقبل GPS أو التدخل الخارجي المحلي، مثل هجمات التشويش والانتحال، بما يؤدي إلى العجز الوظيفي لمستقبل GPS. ويشمل النموذج المصمم في دراستنا سفينتنا في حالة فقدان قدرة الملاحة GPS ومحطات سفن أخرى ذات نظام GPS يعمل بصورة طبيعية وقنوات AIS. ويفترض أن ثلاث محطات AIS أخرى على الأقل داخل اتصالات VHF تنقل في وقت واحد بانتظام إحداثياتها الخاصة، التي تستخدم مواضع للمحطات المرجعية.</p>
+<p>والمهمة هي استعادة تموضع سفينتنا باستخدام بيانات AIS والقدرات الإضافية لقنوات AIS لقياس تأخيرات الإشارة وحساب إحداثياتنا وتصحيحاتنا الزمنية بطريقة التثليث.</p>
+</section>
+<section>
+<h2>2 التثليث</h2>
+<p>يعني التثليث في البعدين تحديد موقع نقطة استنادا إلى بعدها عن ثلاث نقاط أخرى معروفة. ولقياس المسافات تستخدم تقنيتا زمن الوصول (TOA) وفرق زمن الوصول (TDOA). وتقوم طريقة TOA على معرفة أزمنة الإرسال الدقيقة من نقاط مرجعية ووصول الإشارة إلى نقطة مقاسة، مع مراعاة سرعة انتشار الإشارة (سرعة الضوء c). ولا تتطلب طريقة TDOA معرفة الأزمنة المطلقة عند المرسل والمستقبل، بل تحتاج فقط إلى أزمنة تأخير الإشارة من المصادر المرجعية بدقة تصل إلى قيمة ثابتة. وعلاوة على ذلك، تتيح لك الحصول على تصحيح زمني للساعة الداخلية، وهو أمر مهم جدا للملاحة الآمنة [16].</p>
+<p>ويمكن كتابة منظومة معادلات التثليث في الصيغة المدمجة الآتية:</p>
+<p dir="ltr">‖x − p<sub>i</sub>‖ − r<sub>i</sub> + Δt c = 0&nbsp;&nbsp;&nbsp;i = 1,2,3,&nbsp;&nbsp;&nbsp;(1)</p>
+<p>حيث تدل ‖...‖ على المعيار الإقليدي (المسافة من الجسم المرجعي إلى النقطة المراد تحديدها)؛ وx = (x<sub>1</sub>؛ x<sub>2</sub>) متجه عمودي للإحداثيات المراد تحديدها (بترميز MatLab)؛ وp<sub>i</sub> = (p<sub>1i</sub>؛ p<sub>2i</sub>) المواضع المعروفة للمحطات المرجعية؛ وr<sub>i</sub> = cτ<sub>i</sub> المدى الكاذبة المحسوبة على أساس تأخيرات TDOA ‏τ<sub>i</sub>؛ وΔt تصحيح زمني غير معروف للساعة الداخلية عند نقطة الاستقبال.</p>
+<p>وتقدم منظومة المعادلة (1) منظومة من ثلاث معادلات غير خطية بمجاهيل x<sub>1</sub> وx<sub>2</sub> وΔt.</p>
+<p>والنهج العام لحل هذه المعادلة هو طريقة المربعات الصغرى التكرارية، أو طريقة Gauss-Newton ‏[15]. وينتقد مؤلف هذه الورقة مختلف المحاولات الرامية إلى التفوق على طريقة Gauss-Newton بوسائل خوارزميات تكرارية وصيغة مغلقة مختلفة. ومن المرجح أن لدى MatLab الدالة المدمجة «fsolve» لحل منظومة المعادلات غير الخطية باستخدام خوارزمية Gauss-Newton في صورة أو أخرى. ويعطي إجراء Tic-toc في MatLab، الإصدار 9.5 ‏(R2018b)، زمن حساب قدره 0.19 ثانية لحل المعادلة (1) على معالج Intel(R) من عائلة Core(TM) من طراز i5-1035G4 ‏CPU بسرعة 1.50 GHz، مع نظام Windows 10 ‏Pro.</p>
+<p>وتعرض بعض نتائج المحاكاة لعملية التثليث في الشكل 1 في ظل السيناريوهات الآتية: إحداثيات النقاط المرجعية: ‏p<sub>1</sub>(0،2)؛ ‏p<sub>2</sub>(5،3)؛ ‏p<sub>3</sub>(2،0)، والمسافات الكاذبة المقاسة: ‏r=[1.3؛ 1.8؛ 1.6]]. والنقطة المحسوبة هي x(2.226؛ 2.594) وخطأ الزمن المحول إلى مسافة Δtc = ‎-1.007 (الساعة متقدمة). وتوضح هذه الحالة في الشكل 1 أ). وثلاث دوائر (زرقاء وحمراء وصفراء) مراكزها في النقاط p<sub>i</sub> وأنصاف أقطارها r تلمس الدائرة الرابعة (البنفسجية)، المتمركزة في النقطة x=(x<sub>1</sub>؛x<sub>2</sub>)، ولها نصف قطر abs(Δtc)=1.007. والدائرة البنفسجية خارج الدوائر الثلاث الأخرى. ورسم الشكل 1 ب) للساعة الدقيقة، عندما تتقاطع ثلاث دوائر في النقطة x؛ ويرسم الشكل 1 ج) للساعة المتأخرة عندما تلمس الدائرة الرابعة المتمركزة في x الدوائر الثلاث الأخرى، وهي داخل كل منها.</p>
+<p>الشكل 1. دوائر التثليث: أ) الساعة متقدمة؛ ب) الساعة دقيقة؛ ج) الساعة متأخرة</p>
+<p>ويعرض مثال على خطأ الجذر التربيعي المتوسط (RMS) للدوال (1) اعتمادا على الإحداثيات x<sub>1</sub> وx<sub>2</sub> في الشكل 2. ويتحقق الحد الأدنى لخطأ RMS عند النقطة x<sub>1</sub> = 2.226؛ x<sub>2</sub> = 2.594.</p>
+<p>وتعمل الخوارزمية جيدا أيضا لحل منظومات المعادلات مفرطة التحديد عندما يتجاوز عددها عدد المجاهيل. وتتيح المنظومة مفرطة التحديد عموما الحصول على حلول أكثر دقة.</p>
+<p>الشكل 2. دالة ثلاثية الأبعاد لخطأ RMS</p>
+</section>
+<section>
+<h2>3 المزامنة</h2>
+<p>تتطلب طريقة TDOA ربط إرسالات المحطات المرجعية بالزمن الدقيق. ويستخدم AIS بروتوكول الوصول المتعدد بتقسيم الزمن (TDMA) لمشاركة قنوات VHF المشتركة، عادة القناة Ch 87B على تردد 161.975 MHz والقناة Ch 88B على تردد 162.025 MHz ‏[12]. وترتبط جميع إرسالات AIS ببداية الخانة الزمنية ذات المدة 26.667 ms.</p>
+<p>ويحتوي جهاز الإرسال والاستقبال AIS القياسي على مستقبل GPS مدمج يخرج نبضات في الثانية متزامنة مع التوقيت العالمي المنسق (UTC). وتشير محطة AIS التي لديها وصول مباشر إلى توقيت UTC بدقة مطلوبة إلى ذلك بضبط حالة مزامنتها على UTC مباشر (Sync state = 0). ونحن نستخدم فقط محطات AIS المتزامنة مباشرة مع UTC.</p>
+<p>وثمة مسألة أخرى ينبغي حلها هي تقدير لحظة وصول الإشارة عند محطة AIS المستقبلة. ويستخدم AIS إشارة النطاق الأساسي ذات الإزاحة الدنيا الغاوسية (GMSK). ومعلمات GMSK المتعلقة بالطبقة المادية، المسؤولة عن نقل تدفق البتات من المصدر إلى طبقة الارتباط [12]، هي الآتية:</p>
+<figure class="table-wrap" tabindex="0" role="region" aria-labelledby="tabA-cap-ar"><figcaption id="tabA-cap-ar">معلمات GMSK المتعلقة بالطبقة المادية.</figcaption><table><thead><tr><th scope="col">المعلمة</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row">عرض النطاق الترددي للقناة</th><td>25 kHz</td></tr><tr><th scope="row">معدل البتات</th><td>9600 bit/s ±50 ppm</td></tr><tr><th scope="row">تسلسل التدريب المتناوب بين الأصفار والآحاد (0101....)</th><td>24 bit</td></tr><tr><th scope="row">علم البدء 01111110 (7Eh)</th><td>8 bit</td></tr><tr><th scope="row">طول الخانة الزمنية</th><td>256 bit/26.667 ms</td></tr><tr><th scope="row">حاصل ضرب BT للإرسال</th><td>~0.4</td></tr><tr><th scope="row">حاصل ضرب BT للاستقبال</th><td>~0.5</td></tr></tbody></table></figure>
+<p>ويعالج تعديل GMSK نقل البيانات جيدا جدا لكنه غير مناسب لقياسات زمن الوصول. ولذلك كان افتراض مشروع R-Mode هو استخدام تقنية الارتباط، التي تستغل تسلسل المدى الزائف العشوائي لاستخدام كل طاقة الإشارة لتحسين المدى [2]. ودرست الورقة [13] أهمية المزامنة الصحيحة للمحطات القاعدية. ويقترح نهج آخر للحصول على قيم زمن الوصول كشف الطابع الزمني لإشارة GMSK باستخدام كشف الذروة التفاضلي وكشف عبور الصفر بالتعاون مع خوارزمية المطابقة المتعامدة المتتابعة (OMP) المتطورة إلى حد ما [5].</p>
+<p>وبدلا من ذلك، نقترح حلا مع البقاء ضمن معيار ITU-R برقم M.1371. وجوهر الاقتراح كما يأتي. وتقوم إلكترونيات مزيل تشفير GMSK الحديثة على تمثيل إشارة النطاق الأساسي GMSK في صورة مركبتين: مركبة الطور I(t) ومركبة التربيع Q(t) ‏[4].</p>
+<p>وقد حُوكيت إشارتا I(t) وQ(t) لتسلسل البيانات الثنائية 01111110 في الشكل 3. وتعرض الإشارات على المقياس الزمني وفقا لمواصفة AIS (مدة بت البيانات T<sub>b</sub>=1/9600=0.104 ms). ويعرض حاصل ضرب هاتين الإشارتين I(t)Q(t) باللون الأسود. وتتجلى بوضوح دورية التردد 4800 kHz لإشارة حاصل الضرب. ولتحسين دقة كشف حافة البت، نجري رفع أخذ عينات إشارة النطاق الأساسي وننفذ FFT على الخانة الزمنية بأكملها. وتعرض المناطق المحلية لطيف السعة في الشكل 4 للمعلمات الآتية:</p>
+<figure class="table-wrap" tabindex="0" role="region" aria-labelledby="tabB-cap-ar"><figcaption id="tabB-cap-ar">معلمات الشكل 4.</figcaption><table><thead><tr><th scope="col">المعلمة</th><th scope="col">القيمة</th></tr></thead><tbody><tr><th scope="row">تردد أخذ العينات f<sub>s</sub></th><td>19.66 MHz</td></tr><tr><th scope="row">نسبة الإشارة إلى الضوضاء</th><td>0 dB</td></tr><tr><th scope="row">حجم FFT ‏N</th><td>524288</td></tr><tr><th scope="row">طول البيانات في إشارة GMSK</th><td>256 bit</td></tr></tbody></table></figure>
+<p>الشكل 3. إشارات النطاق الأساسي GMSK: ‏I(t) بالأحمر، ‏Q(t) بالأزرق، ‏I(t)Q(t) بالأسود لتسلسل علم البدء</p>
+<p>الشكل 4. طيف سعة FFT، الرقم التوافقي 128 (التردد 4.8 kHz)</p>
+<p>وعلى الرغم من حجم العينة المثير للإعجاب (500 M)، يكتمل إجراء FFT في 0.01 ثانية في ظل ظروف البرمجيات والعتاد المذكورة أعلاه.</p>
+<p>ويظهر بوضوح الرقم التوافقي 128 حتى في ظل SNR = dB، وهو ما يقابل نصف معدل البيانات المنخفض 4800 kHz.</p>
+<p>وبأخذ خاصية الإزاحة الدائرية لتحويل فورييه المنفصل x(n)↔X(k)، التي تنص على أن الإزاحة الدائرية بمقدار m عينة للمدخلات في نطاق الزمن تقابل ضرب المخرجات في نطاق التردد بطور خطي، كما يأتي:</p>
+<p dir="ltr">x(n − m) ↔ X(k) exp(−2πjkm/N)&nbsp;&nbsp;(2)</p>
+<p>وباستخدام هذه الصيغة، نحصل على تعبير زمن التأخير لحالتنا في الصورة الآتية:</p>
+<p dir="ltr">t<sub>Rx</sub> = φ/(πR)&nbsp;&nbsp;(3)</p>
+<p>حيث φ الطور المقاس بالراديان للتوافق 4.8 kHz؛ وR=9600 bit/s معدل البيانات القياسي.</p>
+<p>وينبغي مراعاة دورية الطور 2Pi في الصيغة (3).</p>
+<p>وينبغي ملاحظة أن أخطاء قياس الطور الناجمة عن تأثير الدوائر الإلكترونية والعوامل المنهجية الأخرى للإشارات من مصادر مرجعية مختلفة ستكون متماثلة، ولذلك لا تؤثر في الدقة في طريقة TDOA.</p>
+<p>وعمليا، ينبغي أن يتم تراكم عينات الإشارة من بداية الخانة الزمنية (وفقا للساعة الداخلية لسفينتنا). ويأتي التأخير على الهواء كإزاحة لعينات الإشارة، ولكن ليس بطريقة إزاحة دائرية، بل ببساطة إلى اليمين. ويملأ بداية التسلسل إشارة عازلة محتملة من الخانة الزمنية السابقة. ووفقا للمواصفة [12] يجب أن تنتهي إرسال الإشارة عند الزمن T<sub>3</sub> = 24.167 ms وأن تنخفض إلى قوة صفرية خلال 1 ms التالية. وبصفة عامة لدينا بعض التغليف بالأصفار وقطع العازل النهائي للخانة المرسلة. ولا تؤثر هذه الاختلافات عن الصيغة (2) مبدئيا في توفر الطريقة المقترحة.</p>
+<p>وقد حُوكت تأثيرات الضوضاء على دقة قياس التأخير باستخدام نمذجة عشوائية لأطوال تسلسلات بيانات مختلفة من 16 إلى 256 بت. وتعرض النتائج في الشكل 5. وكما هو متوقع، يؤثر طول تسلسل البيانات تأثيرا كبيرا في دقة القياس. وفي جميع الحسابات، أخذ معدل أخذ العينات مساويا لـ f<sub>s</sub> = 19.66 MHz. ورفع أخذ العينات ضروري لتحقيق دقة القياس اللازمة. ويعبر طول تسلسل البتات (n<sub>data</sub>) عن عرض النافذة.</p>
+<p>وتناسب نتائج المحاكاة المحصلة حد كرامر-راو النظري على تباين المعلمة المقدرة φ: ‏var(φ̂) ≥ σ²/n، حيث في حالتنا n = n<sub>data</sub>.</p>
+<p>الشكل 5. اعتماد خطأ RMS ‏(STD، بالمتر) في قياس زمن تأخير إشارة GMSK على نسبة الإشارة إلى الضوضاء (dB) وطول الإشارة بالبتات (ndata = 16، 32، 64، 128، 256)</p>
+</section>
+<section>
+<h2>4 الملاحة التقديرية</h2>
+<p>من المثالي إرسال إشارات من محطات مرجعية مختلفة في وقت واحد في طريقتي TOA وTDOA. ومع ذلك، لا يتيح وضع TDMA في AIS ذلك لأن محطات AIS تنقل بياناتها بالتناوب في خانات زمنية مختلفة. ولا يمنع هذا الفصل الزمني للإرسال تحقيق قياسات صحيحة لتأخير الزمن إذا كانت الإرسالات متزامنة مع مصدر التوقيت العالمي المنسق المباشر لمحطات AIS المرجعية. وندرس نموذجنا على هذا الأساس. ويجب مراعاة حركة سفينتنا خلال الزمن بين قياسات تأخير الزمن المتجاورة، على سبيل المثال بالملاحة التقديرية باستخدام بيانات السجل والبوصلة الجيروسكوبية. ويمكن أيضا استخدام نظام الملاحة بالقصور الذاتي.</p>
+<p>ويمكن مراعاة الفصل الزمني للإرسالات من محطات AIS أخرى بتعديل المعادلات (1) بإدخال التصحيحات المناسبة الناجمة عن حركة السفينة. وتقدم الصورة المفصلة للمعادلات (1)، مع مراعاة التصحيحات، في الشكل الآتي:</p>
+<p dir="ltr">{√[(x<sub>1</sub>−p<sub>11</sub>)<sup>2</sup>+(x<sub>2</sub>−p<sub>21</sub>)<sup>2</sup>] − c(τ<sub>1</sub>−Δt) = 0,<br>√[(x<sub>1</sub>−δ<sub>12</sub>−p<sub>12</sub>)<sup>2</sup>+(x<sub>2</sub>−δ<sub>22</sub>−p<sub>22</sub>)<sup>2</sup>] −... − c(τ<sub>2</sub>−Δt) = 0,<br>√[(x<sub>1</sub>−δ<sub>13</sub>−p<sub>13</sub>)<sup>2</sup>+(x<sub>2</sub>−δ<sub>23</sub>−p<sub>23</sub>)<sup>2</sup>] −... − c(τ<sub>3</sub>−Δt) = 0,&nbsp;&nbsp;(4)</p>
+<p>حيث x<sub>1</sub> وx<sub>2</sub> إحداثيات سفينتنا في لحظة القياس الأول؛ وp<sub>1i</sub> وp<sub>2i</sub> إحداثيات محطات AIS المرجعية، i=1,2,3؛ وδ<sub>1i</sub> وδ<sub>2i</sub> التصحيحات (خط العرض، خط الطول)، i=2,3؛ وτ<sub>1</sub> وτ<sub>2</sub> وτ<sub>3</sub> تأخيرات الزمن المقاسة لمحطات AIS المرجعية؛ وΔt تصحيح زمن لسفينتنا؛ وc سرعة الضوء.</p>
+<p>وتنقل محطات AIS تقارير موضع مجدولة (الرسالة 1) على فترات 6 ثوان (سفينة تتحرك بسرعة 14-23 عقدة). ويحتوي تقرير الموضع، ضمن بيانات أخرى، على: خط العرض وخط الطول بوحدة 1/10000 دقيقة، وعلم دقة الموضع (عالية، ≤10 m / منخفضة، &gt;10 m). ويجب إعطاء الأفضلية لمحطات AIS ذات الأداء الأفضل.</p>
+<p>وتجرى قياسات التأخير τ<sub>1</sub> وτ<sub>2</sub> وτ<sub>3</sub> في التسلسل الآتي. أولا نحصل على القيمة τ<sub>1</sub> ونعامل إحداثيات محطة AIS المرجعية الأولى إلى بداية الخانة، في الزمن، لنقل، t<sub>1</sub>. وسيحصل القياس الثاني τ<sub>2</sub> في اللحظة t<sub>2</sub> لاستقبال خانة مناسبة من سفينة ذات إحداثيات p<sub>1i</sub> وp<sub>2i</sub>، حيث i=2، وسيحصل القياس الثالث τ<sub>3</sub> في اللحظة t<sub>3</sub> لإحداثيات p<sub>1i</sub> وp<sub>2i</sub>، حيث i=3. ويعتقد أن التصحيحات المناسبة δ<sub>1i</sub> وδ<sub>2i</sub>، حيث i=2,3، تحسب بوسائل الملاحة التقديرية. ونتيجة لحل المنظومة (4)، نحصل على إحداثيات x<sub>1</sub> وx<sub>2</sub> لسفينتنا وتصحيح الزمن Δt في الزمن t<sub>1</sub>.</p>
+<p>والمنظومة (4) مفرطة التحديد، عندما i &gt; 3، مناسبة أيضا وتعطي حلولا أكثر دقة للتموضع x<sub>1</sub> وx<sub>2</sub> والتوقيت Δt وفقا لطريقة المربعات الصغرى لخوارزمية Gauss-Newton.</p>
+</section>
+<section>
+<h2>5 الخاتمة والمناقشة</h2>
+<p>ينبغي دعم وظائف التموضع والتوقيت القائمة على GPS على متن السفينة بطرق احتياطية بديلة. وتقترح هذه المقالة طريقة لاستبدال الملاحة الساتلية أثناء رفضها المحتمل بسبب تشويش GNSS في المنطقة المحلية حول سفينتنا، وذلك باستخدام قنوات AIS وبيانات موضع موثوقة من سفن أخرى ليست تحت تأثير التشويش.</p>
+<p>وفي دراستنا، نعالج سيناريو تكون فيه سفن أخرى (ثلاث على الأقل) واقعة ضمن اتصالات VHF، ومجهزة بمحطة AIS مناسبة، لديها مزامنة زمن GPS مباشرة وتموضع موثوق. ومثل هذا السيناريو مرجح جدا على طرق البحر التقليدية. واستنادا إلى استخدام التثليث ثنائي الأبعاد، وطريقة المدى TDOA، وتطبيق قنوات AIS القياسية كما حددتها التوصية [12]، يمكن سرد المصادر الرئيسية الآتية للأخطاء في التموضع والتوقيت وتحديدها على النحو الآتي:</p>
+<ol><li>عدم اليقين الزمني لإرسالات AIS من سفن أخرى، تستخدم محطات مرجعية؛</li><li>الأخطاء في قياس لحظات وصول الإشارة إلى سفينتنا؛</li><li>الأخطاء الناجمة عن عدم استقرار ساعتنا بين الإرسالات من سفن أخرى؛</li><li>الأخطاء الناجمة عن الملاحة التقديرية؛</li><li>الخطأ الناجم عن المواضع «السيئة» للسفن الأخرى بالنسبة إلى سفينتنا (هندسة سيئة).</li></ol>
+<p>والمشكلة الرئيسية التي ندركها بوضوح هي عدم اليقين الزمني لإرسالات محطات سفن AIS الأخرى (البند 1). وهنا نعتمد على متطلبات معيار AIS الفعلي في صورة التوصية ITU-R برقم M.1371-5، ولا سيما فيما يتعلق بمتطلبات الإشارة عند الطبقة المادية لنموذج الترابط البيني AIS. ويحدد هذا المعيار توقيت البتات من بداية خانة AIS ‏[11، الجدول 6] دون الإشارة إلى تحمل إزاحة الزمن. وبذلك ترتبط حدود زمن الخانة بالزمن المطلق لدقة GPS في شرط المزامنة المباشرة مع GPS. أي أن محطات AIS ذات المزامنة المباشرة نستخدمها محطات مرجعية. وسؤال ما إذا كانت دقة إرسال البتات بواسطة أجهزة إرسال واستقبال AIS من مصنعين مختلفين تقابل عمليا المعلمات المذكورة أعلاه يبقى مفتوحا وقد يكون اتجاه أبحاث لاحقة.</p>
+<p>ومهمة قياس لحظة الوصول (البند 2) تحسم على النحو الآتي. أولا نبقى ضمن إطار استخدام إشارة GMSK في النطاق الأساسي القياسية وفقا لمتطلبات الإشارة عند الطبقة المادية [12]. ولتقدير زمن الوصول نطبق تردد أخذ العينات على إشارة GMSK ‏f<sub>s</sub> = 19.66 MHz ومعالجة FFT لحاصل ضرب مركبتي الطور والتربيع على خانة زمنية مدتها 26.67 ms. وفي هذه الحالة تستخدم الساعة الداخلية دون مزامنة بنبضات في الثانية (PPS)، وهو أمر مستحيل في ظروف التشويش. وتعطي نتائج المحاكاة خطأ مسافة RMS قدره 10 m عند نسبة إشارة إلى ضوضاء قدرها 10 dB فقط (انظر الشكل 5). ويزيل تطبيق طريقة TDOA الأخطاء المنهجية في قياسات تأخير زمن الإشارة لسفن مختلفة.</p>
+<p>وبعد فقدان مزامنة GPS بسبب التشويش، تلتزم الساعة الداخلية بالعمل دون تصحيح PPS. ويؤدي الفارق الزمني بين قياسات تأخير الإشارة المتتالية إلى خطأ 3) من القائمة أعلاه في ظل عدم استقرار الساعة الداخلية. وتشمل منظومة المعادلات (4) خطأ الزمن نفسه Δt للساعة الداخلية المراد تصحيحه لجميع القياسات الثلاثة. ومن المثالي أن تتم جميع قياسات التأخير للإشارات المرسلة في وقت واحد لجميعها. ومع ذلك، لا يتيح بروتوكول إرسال AIS بتقسيم الزمن تحقيق ذلك. وبأخذ الاستقرار قصير الأمد لهزاز كريستالي قدره 10<sup>-9</sup> والفاصل الزمني الذي يمكن خلاله استقبال إشارات من ثلاث سفن قدره 10 ثوان (مع فترات إرسال قدرها 6 s للرسالة 1 من AIS)، نحصل على انحراف ضمن 0.01 μs (وبمصطلحات المسافة يقابل ذلك 3 m).</p>
+<p>وتحدد أخطاء الملاحة التقديرية (البند 4) في التصحيحات δ<sub>1i</sub> وδ<sub>2i</sub> في منظومة المعادلات (4) بخصائص دقة البوصلة الجيروسكوبية والسجل.</p>
+<p>وأخيرا، يحسب الخطأ الناجم عن الموضع النسبي السيئ للسفن (البند 5) وفقا لمفهوم تخفيف الدقة الأفقي (HDOP).</p>
+<p>ومن الناحية التقنية، يمكن تنفيذ الطريقة المقترحة وحدة منفصلة تعمل على الاستقبال بالتوازي مع جهاز الإرسال والاستقبال AIS الإلزامي. ولا ينبغي أن يكون عبء حسابي معين عائقا أمام تنفيذ الجهاز في ظروف المستوى الحديث للبرمجيات والتكنولوجيا.</p>
+</section>
+<section>
+<h2>المراجع</h2>
+<ul class="refs">
+<li>[1] Bhatti J., Humphreys T. “Hostile Control of Ships via False GPS Signals: Demonstration and Detection,” Navigation, Journal of the Institute of Navigation, vol. 64, no. 1, 2017, pp. 51–66.</li>
+<li>[2] Bronk K., Koncicki P., Lipka A., Niski R., Wereszko B. “Concept, signal design, and measurement studies of the R-mode Baltic system”. NAVIGATION: Journal of the Institute of Navigation. Vol. 68(3), 2021, pp. 465-483.</li>
+<li>[3] Carrillo A. P. “Surface Crews Need More Tools to Navigate without GPS”. U.S. Naval Institute Proceedings, July 2022, Vol. 148/7/1,433. Surface Crews Need More Tools to Navigate without GPS | Proceedings - July 2022 Vol. 148/7/1,433 (usni.org)</li>
+<li>[4] COM-1827SOFT GMSK DEMODULATOR https://comblock.com/download/com1827soft_GMSK_demod.pdf</li>
+<li>[5] Huai S., Zhang S., Zhang J., Huang K. “Holographic detection of AIS real-time signals based on sparse representation”. EURASIP Journal on Wireless Communications and Networking, 2019.</li>
+<li>[6] IMO MSC.1/Circular.1575. Guidelines for Shipborne Position, Navigation And Timing (PNT) Data Processing. 2017.</li>
+<li>[7] Jamming and Spoofing of Global Navigation Satellite Systems (GNSS). INTERTANKO, 2019.</li>
+<li>[8] Johnson G., Swaszek P. “Feasibility Study of R-Mode using AIS Transmissions Investigation of possible methods to implement a precise GNSS independent timing signal for AIS transmissions”. ACCSEAS Project. 2014.</li>
+<li>[9] Major F.G. Quo Vadis: Evolution of Modern Navigation. The Rise of Quantum Techniques. Springer. 2013. 440 p.</li>
+<li>[10] Marcos E. Pérez, Konovaltsev A., Caizzone, S., et al. “Interference and Spoofing Detection for GNSS Maritime Applications using Direction of Arrival and Conformal Antenna Array”. 31st International Technical Meeting of the Satellite Division of The Institute of Navigation: conference paper. ION GNSS+, 2018. pp. 2907-2922.</li>
+<li>[11] Neumann T. “Automotive and telematics transportation systems”, 2017 International Siberian Conference on Control and Communications, SIBCON, 2017, 10.1109/SIBCON.2017.7998555.</li>
+<li>[12] Recommendation ITU-R M.1371-5 (2014) Technical characteristics for an automatic identification system using time division multiple access in the VHF maritime mobile frequency band.</li>
+<li>[13] Rieck C., Gewies S., Grundhöfer L., Hoppe M. “Synchronization of R-Mode Base Stations”. 2020 Joint Conference of the IEEE International Frequency Control Symposium and International Symposium on Applications of Ferroelectrics (IFCS-ISAF), 2020.</li>
+<li>[14] Satellite-derived Time and Position: A Study of Critical Dependencies, edited by S. Battersby, U.K. Government Office for Science, London, U.K., 2018.</li>
+<li>[15] Sirola N. “Closed-form Algorithms in Mobile Positioning: Myths and Misconceptions”, Positioning Navigation and Communication (WPNC), 2010.</li>
+<li>[16] Weintrit A. “The Concept of Time in Navigation”. TransNav, The International Journal on Marine Navigation and Safety of Sea Transportation, 11(2), 2017, June, pp. 209-219.</li>
+</ul>
+</section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+<section>
+<h2>ABSTRACT</h2>
+<p>Satellite navigation is the backbone of maritime navigation today. However, the technical vulnerability of on-board Global Navigation Satellite System (GNSS) receivers the satellite system greatly destabilizes maritime security due to the loss of ship’s position and accurate time. This article devoted to study an alternative method for obtaining coordinates and accurate time based on the use of automatic identification system (AIS) radio channels, so-called range mode (R-Mode). We use other AIS ship stations with reliable position data as reference stations and determine time of arrival for received AIS transmissions. To improve the accuracy of measuring signal arrival instance in the time difference of arrival (TDOA), that we utilize for trilateration, it is proposed signal oversampling and applying the fast Fourier transform (FFT) to the product of quadrature components of the baseband Gaussian minimum shift keying (GMSK) signal in the window of AIS time slot. To take into account the movement of other ships, appropriate coordinate corrections are foreseen, which can be calculated by dead reckoning or by the inertial navigation system of our ship. The proposed method is fully compatible with the existing AIS signals and may be employed in critical situations of locally limited (jamming, spoofing) GNSS abilities. It can be implemented as a separate unit, working for receiving in parallel with the mandatory AIS transponder.</p>
+</section>
+<section>
+<h2>1 INTRODUCTION</h2>
+<p>Currently interferences, jamming and spoofing of GPS receivers are growing threats everywhere in modern technologies [14] including maritime shipping [1], [7], [10], [11]. Due to the low GPS received signal power, improvement of malicious interference technologies and scaling down the cost of corresponding devices, the concept of guaranteed positioning, navigation and timing (PNT) is seriously threatened [6].</p>
+<p>Modern navigation depends on accurate, precise, and timely data that usually comes from external sources, mostly, GPS [9]. Nevertheless, contemporary realities testify to the significant vulnerability of the PNT concept, which in its basic configuration relies on the primacy of GNSS [3]. Two main alternative technological approaches exist to PNT implementation: relative PNT and absolute PNT. Relative PNT uses on-board sensors to track movements and calculate vessel’s position as well as keep sharp time without using external signals. Relative PNT is not susceptible to jamming or spoofing. However, the cumulative effect of small errors in measuring movement degrades position accuracy over time. Absolute PNT relies on external information sources to determine vessel’s position, for example, dead reckoning and inertial systems.</p>
+<p>An example of a practical approach to implementing an alternative GPS navigation is AIS Range Mode (R-Mode) project [8]. This project is not relative PNT, nevertheless is free from GPS dependency. It intended to tackle the challenges related to the disturbances and develop a new independent of the GPS system that would allow a safe and more accurate positioning.</p>
+<p>R-Mode refers to using AIS channels for measuring signal delay propagation from the coast beacon stations (available at least three simultaneously) to the vessel. R-Mode is a promising technology to support integrity of traditional positioning GNSS methods in emergency like GNSS failure of various scenarios.</p>
+<p>The obvious tasks for the AIS R-Mode implementation are the need to create an appropriate coastal infrastructure and measure the propagation time of AIS signal.</p>
+<p>In this article, we explore the possibility of temporal replacing the standard on-board GPS navigation in the case of GPS receiver failure or external local intervention, like jamming/spoofing attacks, leading to the functional inability of GPS receiver(s). The designed model in our study includes our ship under the loss of GPS navigation ability and other ship stations with a normally working GPS system and AIS channels. It is assumed that at least three other AIS stations simultaneously within VHF communications regularly transmit their own coordinates, which are used as the positions of reference stations.</p>
+<p>The task is to restore the positioning of our vessel by using AIS data and additional capabilities of AIS channels for measuring signal delays and calculating our coordinates and time corrections using the trilateration method.</p>
+</section>
+<section>
+<h2>2 TRILATERATION</h2>
+<p>Trilateration for two-dimension means the determination of the location of a point based on its distance from three other known points. To measure distances Time of Arrival (TOA) and Time Difference of Arrival (TDOA) techniques. TOA method is based on knowing the exact times of transmitting from a references points and arriving the signal at a measured point, taking into account signal speed propagation (speed of light c). TDOA method does not require knowledge of absolute times at the transmitter and receiver but needs only the signal delay times from the reference sources with an accuracy up to a constant value. Moreover, it allows you to get the time correction for internal clock that is very important for safe navigation [16].</p>
+<p>The system of trilateration equations can be written in the compact form as:</p>
+<p dir="ltr">‖x − p<sub>i</sub>‖ − r<sub>i</sub> + Δt c = 0&nbsp;&nbsp;&nbsp;i = 1,2,3,&nbsp;&nbsp;&nbsp;(1)</p>
+<p>where ‖...‖ – denotes Euclidian norm (distance from reference object to the point to de determined; x = (x<sub>1</sub>; x<sub>2</sub>) – vector-column of coordinates to be determined (in MatLab notation); p<sub>i</sub> = (p<sub>1i</sub>; p<sub>2i</sub>) – known positions of reference stations: r<sub>i</sub> = cτ<sub>i</sub> – pseudo ranges calculated on the base of TDOA delays τ<sub>i</sub>; Δt – unknown time correction of internal clock at the receiver point.</p>
+<p>Equation system (1) presents the system of three nonlinear equation with unknowns x<sub>1</sub>, x<sub>2</sub>, Δt.</p>
+<p>General approach to solve such equation is iterative least squares method, or Gauss-Newton method [15]. Author of this paper criticizes various attempts to outperform Gauss-Newton method by means different iterative and closed form algorithms. Likely MatLab has imbedded function “fsolve” to solve system of nonlinear equation using Gauss-Newton algorithm in one form or another. Tic-toc procedure in MatLab, ver. 9.5 (R2018b) gives the computation time 0.19 seconds for solving Eq. (1) at hardware processor Intel(R) Core(TM) i5-1035G4 CPU, 1.50 GHz, with Windows 10 Pro.</p>
+<p>Some simulation results for trilateration process are shown in Fig. 1 under the following scenarios: Coordinates of reference points: p<sub>1</sub>(0,2); p<sub>2</sub>(5,3); p<sub>3</sub>(2,0), measured pseudo distances: r=[1.3; 1.8; 1.6]]. Calculated point is x(2.226; 2.594) and time error converted in distance Δtc = -1.007 (clock is ahead). This situation is demonstrated in Fig. 1 a). Three circles (blue, red, yellow) with centres in the points p<sub>i</sub> and radii r touch the forth one (violet), centred in point x=(x<sub>1</sub>;x<sub>2</sub>), and having radius abs(Δtc)=1.007. The violet circle is outside the other three circles. Fig. 1 b) plotted for exact clock – when three circlers are intersected in point x; and Fig. 1 c) plot corresponds to late clock when the forth circle centred in x touches another three circles, being inside each of them.</p>
+<p>Figure 1. Trilateration circles: a) clock is ahead; b) exact clock; c) late clock</p>
+<p>An example of root-mean squared (RMS) error of functions (1) in dependence from coordinates x<sub>1</sub>, x<sub>2</sub> is shown in Fig. 2. Minimum of RMS error is achieved at point x<sub>1</sub>=2.226; x<sub>2</sub>=2.594.</p>
+<p>Algorithm works as well for solving overdetermined systems of equation when its number exceeds number of unknowns. The overdetermined system generally allows getting solutions that are more accurate.</p>
+<p>Figure 2. 3D function of RMS error</p>
+</section>
+<section>
+<h2>3 SYNCHRONIZATION</h2>
+<p>TDOA method requires connecting of transmissions from reference stations to the exact time. AIS uses time division multiple access (TDMA) protocol to share common frequency VHF channels, usually Ch 87B, 161.975 MHz and Ch 88B, 162.025 MHz [12]. All AIS transmissions connected to the beginning of time slot of duration 26.667 ms.</p>
+<p>Standard AIS transponder has imbedded GPS receiver that outputs pulses per second synchronized with coordinated universal time (UTC). AIS station which has direct access to UTC timing with the required accuracy indicates this by setting its synchronization state to UTC direct (Sync state = 0). We use only UTC directly synchronized AIS stations.</p>
+<p>Another issue to be solved it is estimation of arriving signal moment at the receiving AIS station. AIS uses Gaussian minimum shift keying (GMSK) baseband signal. GMSK parameters relating to physical layer, which is responsible for the transfer of a bit-stream from the source to link layer [12], are:</p>
+<figure class="table-wrap" tabindex="0" role="region" aria-labelledby="tabA-cap"><figcaption id="tabA-cap">GMSK parameters relating to the physical layer.</figcaption><table><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Channel bandwidth</th><td>25 kHz</td></tr><tr><th scope="row">Bit rate</th><td>9600 bit/s ±50 ppm</td></tr><tr><th scope="row">Training sequence alternating zeros and ones (0101....)</th><td>24 bit</td></tr><tr><th scope="row">Start flag 01111110 (7Eh)</th><td>8 bit</td></tr><tr><th scope="row">Slot length</th><td>256 bit/26.667 ms</td></tr><tr><th scope="row">Transmit BT product</th><td>~0.4</td></tr><tr><th scope="row">Receive BT product</th><td>~0.5</td></tr></tbody></table></figure>
+<p>GMSK modulation handles data transfer very well but it poorly suitable for time arrival measurements. That is why R-Mode project assumption was to use the correlation technique, which utilizes the pseudorandom ranging sequence to utilize all signal energy for ranging improvement [2]. Importance of correct synchronization of base stations is studied in paper [13]. Another approach to obtain the time of arrival values proposes timestamp detection of GMSK signal using the differential peak detection and zero-crossing detection in cooperation with rather sophisticated Orthogonal Matching Pursuit (OMP) algorithm [5].</p>
+<p>Instead, we propose a solution while staying within the ITU-R M.1371 standard. The essence of the proposal is as follows. Modern GMSK demodulator electronic is based on the representation of the GMSK baseband signal in the form of two components: in-phase I(t) and quadrature Q(t) components [4].</p>
+<p>I(t) and Q(t) signals for binary data sequence 01111110 are simulated in Fig. 3. Signals are presented in the time scale according to AIS specification (data bit duration T<sub>b</sub>=1/9600=0.104 ms). The product of these signals I(t)Q(t) is shown in black. The periodicity with the frequency 4800 kHz for the product signal is clearly manifested. To improve the accuracy of bit edge detection, we make oversampling of baseband signal and perform the FFT over the entire time slot. Local area of amplitude spectrum are presented in Fig. 4 for the next parameters:</p>
+<figure class="table-wrap" tabindex="0" role="region" aria-labelledby="tabB-cap"><figcaption id="tabB-cap">Parameters for Fig. 4.</figcaption><table><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Sampling frequency f<sub>s</sub></th><td>19.66 MHz</td></tr><tr><th scope="row">Signal-to-Noise Ratio</th><td>0 dB</td></tr><tr><th scope="row">FFT size N</th><td>524288</td></tr><tr><th scope="row">Length of data in GMSK signal</th><td>256 bit</td></tr></tbody></table></figure>
+<p>Figure 3. GMSK baseband signals: I(t) red, Q(t) blue, I(t)Q(t) black for Start flag sequence</p>
+<p>Figure 4. FFT amplitude spectrum, harmonic number 128 (frequency 4.8 kHz)</p>
+<p>Despite the impressive sample size (500 M), the FFT procedure is completed in 0.01 seconds under above mentioned soft and hardware conditions.</p>
+<p>Clearly visible harmonic number 128 even under SNR = dB corresponds to half down data rate of 4800 kHz.</p>
+<p>Taking into account the cyclic shift property of discrete Fourier transform x(n)↔X(k), which states that a circular shift by m samples of the input sequence in the time domain corresponds to multiplying the output in the frequency domain by a linear phase:</p>
+<p dir="ltr">x(n − m) ↔ X(k) exp(−2πjkm/N)&nbsp;&nbsp;(2)</p>
+<p>Using this formula, we get the expression for the time delay for our case in the form:</p>
+<p dir="ltr">t<sub>Rx</sub> = φ/(πR)&nbsp;&nbsp;(3)</p>
+<p>where φ – the measured phase in rad of the 4.8 kHz harmonic; R = 9600 bit/s – standard data rate.</p>
+<p>2Pi phase periodicity should be regarded in formula (3).</p>
+<p>It should be noted that the phase measurement errors caused by the influence of electronic circuits and other systematic factors for signals from different reference sources will be the same and therefore do not affect the accuracy in the TDOA method.</p>
+<p>Practically the accumulation of signal samples should be performed from the beginning of time slot (according internal clock of our ship). The on-air delay of the signal comes to a shift of the signal samples, but not in the manner of a cyclic shift, but simply to the right. The beginning of the sequence is filling with a possible buffer signal of the previous time slot. According to specification [12] signal transmission must be ended to the time T<sub>3</sub> = 24.167 ms and falling down to zero power within the next 1 ms. So, in general we have some zeros encapsulation and cutting the end buffer of the transmitted slot. Such variation from formula (2) do not principally affect the availability of the proposed method.</p>
+<p>Noise influence on the delay measurement accuracy was simulated using stochastic modelling for various data sequence lengths from 16 to 256 bit. The results are presented in Fig. 5. As expected, the length of data sequence significantly affects the measurement accuracy. In all calculations, the sampling rate was taken equal to f<sub>s</sub> = 19.66 MHz. Oversampling is necessary for achieving the necessary measurement accuracy. The length of bit sequence (n<sub>data</sub>) expresses the width of the window.</p>
+<p>The obtained simulation results fit the theoretical Cramer-Rao bound on the variance of the estimated parameter φ: var(φ̂) ≥ σ²/n , where in our case n = n<sub>data</sub>.</p>
+<p>Figure 5. Dependence of RMS error (STD, meters) in measurement of GMSK signal delay time on signal-to-noise ratio (dB) and signal length in bits (ndata = 16, 32, 64, 128, 256)</p>
+</section>
+<section>
+<h2>4 DEAD RECKONING</h2>
+<p>It is ideal to transmit signals from the different reference stations in TOA/TDOA methods simultaneously. However, the AIS TDMA mode does not allow this because the AIS stations alternately transmit their data in the different time slots. This transmission time separation does not prevent achieving correct time delay measurements if the transmissions are synchronized with the direct UTC time source of the AIS reference stations. We study our model on this basis. The movement of our vessel during the time between adjacent time delay measurements must be taken into account, for example, by dead reckoning using log and gyrocompass data. Inertial navigation system can be used also.</p>
+<p>Time separation of transmissions from another AIS stations can be taken into account by modifying equations (1) by entering adding appropriate corrections, caused by vessel’s movement. The detailed form of the equations (1), taking into account the corrections, is presented in the following view:</p>
+<p dir="ltr">{√[(x<sub>1</sub>−p<sub>11</sub>)<sup>2</sup>+(x<sub>2</sub>−p<sub>21</sub>)<sup>2</sup>] − c(τ<sub>1</sub>−Δt) = 0,<br>√[(x<sub>1</sub>−δ<sub>12</sub>−p<sub>12</sub>)<sup>2</sup>+(x<sub>2</sub>−δ<sub>22</sub>−p<sub>22</sub>)<sup>2</sup>] −... − c(τ<sub>2</sub>−Δt) = 0,<br>√[(x<sub>1</sub>−δ<sub>13</sub>−p<sub>13</sub>)<sup>2</sup>+(x<sub>2</sub>−δ<sub>23</sub>−p<sub>23</sub>)<sup>2</sup>] −... − c(τ<sub>3</sub>−Δt) = 0,&nbsp;&nbsp;(4)</p>
+<p>where x<sub>1</sub>, x<sub>2</sub> – coordinates of our ship at the moment of first measurement; p<sub>1i</sub>, p<sub>2i</sub> – coordinates of reference AIS stations, i=1,2,3; δ<sub>1i</sub>, δ<sub>2i</sub> – corrections (latitude, longitude), i=2,3; τ<sub>1</sub>, τ<sub>2</sub>, τ<sub>3</sub> – measured time delays the reference AIS stations; Δt – time correction for our ship; c – speed of light.</p>
+<p>AIS stations transmit scheduled position reports (message 1) at 6 second intervals (ship moving with speed 14-23 knots). Position report, among other data, contains: latitude and longitude in 1/10 000 min, position accuracy flag (high, ≤10 m /low, &gt;10 m). Preference must be given to AIS stations with the best performance.</p>
+<p>Delay measurements τ<sub>1</sub>, τ<sub>2</sub>, τ<sub>3</sub> are made in the following sequence. First we get the value τ<sub>1</sub> and treat the coordinates of the first AIS reference station to the slot beginning, at time, say, t<sub>1</sub>. The second measurement τ<sub>2</sub> will be obtained at the moment t<sub>2</sub> of receiving a suitable slot from the vessel with coordinates p<sub>1i</sub>, p<sub>2i</sub>, i=2, and the third measurement τ<sub>3</sub> will be obtained at the moment t<sub>3</sub> for coordinates, p<sub>1i</sub>, p<sub>2i</sub>, i=3. Appropriate corrections δ<sub>1i</sub>, δ<sub>2i</sub>, i=2,3, are believed, to be calculated by means dead reckoning. As a result of solving the system (4), we obtain the coordinates x<sub>1</sub>, x<sub>2</sub> of our ship and time correction Δt at the time t<sub>1</sub>.</p>
+<p>Overdetermined system (4), when i &gt; 3, is also appropriate and gives more accurate solutions for positioning x<sub>1</sub>, x<sub>2</sub> and timing Δt in accordance with the of least squares method for the Gauss-Newton algorithm.</p>
+</section>
+<section>
+<h2>5 CONCLUSION AND DISCUSSION</h2>
+<p>GPS-based positioning and timing functions on board the ship should be supported by alternative backup methods. This article proposes a method for replacing satellite navigation during its possible rejection due to GNSS jamming in the local area around our vessel by means the use of AIS channels and reliable position data from other ships, which are not under jamming influence.</p>
+<p>In our study, we address scenario when another vessels (at least three) are located within the VHF communication, equipped appropriate AIS station, which having direct GPS time synchronization and reliable positioning. Such scenario is quite likely on traditional sea routes. Based on the use of 2D trilateration, the TDOA ranging method, and the application standard AIS channels as defined by Recommendation [12], the following main sources of errors in positioning and timing can be listed and identified in the next manner:</p>
+<ol><li>time uncertainties of AIS transmissions from other vessels, which are used as reference stations;</li><li>errors in measuring the moments of signal arriving on our ship;</li><li>errors caused by the instability of our clock between transmissions from other ships;</li><li>errors caused by reckoning;</li><li>error caused by the “poor” positions of other ships relative to our ship (poor geometry).</li></ol>
+<p>The main problem that we clearly realize is the time uncertainties of transmissions from other AIS ship stations (item 1). Here we rely on the requirements of the de facto AIS standard in the form of Recommendation ITU-R M.1371-5, in particular, concerning the signal requirements at the physical layer of AIS interconnection model. This standard defines bit timing from AIS slot beginning [11, Table 6] not pointing the tolerance to time shift. Herewith slot time borders are tied to the absolute time of GPS accuracy under the condition of direct GPS synchronization. Namely AIS stations with direct synchronization we use as reference ones. The question whether bit transmission accuracy by AIS transponders from different manufacturers practically corresponds to above mentioned parameters is opened and may be the direction of subsequent researches.</p>
+<p>The task of arrival moment measurement (item 2) is settled by the next manner. Firstly we stay in the frames of using standard baseband GMSK signal according with demands to signal on physical layer [12]. To estimate time of arrival we apply sampling frequency to GMSK signal f<sub>s</sub> = 19.66 MHz and FFT processing of in-phase and quadrature components product over a time slot of duration 26.67 ms. In this case, the internal clock is used without pulses per second (PPS) synchronization, which is impossible in jamming conditions. Simulation results yields a 10 m RMS distance error under a signal-to-noise ratio of only 10 dB (see Fig. 5). Application of TDOA method eliminates systematic errors in the time delay signal measurements for different vessels.</p>
+<p>After the loss of GPS synchronization due to jamming, the internal clock is obliged to work without PPS correction. Time gap between consecutive measurements of signal delay leads to an error 3) of the list above under internal clock instability. The system of equations (4) includes the same time error Δt of the internal clock to be corrected for all three measurements. Ideally all delays measurements should be done for all simultaneously transmitted signals. However, AIS time-division transmission protocol does not allow to realize this. Taking short-term stability of a crystal oscillator 10<sup>-9</sup> and the time interval during which signals from three ships can be received 10 seconds (with transmission intervals of 6 s for AIS message 1), we obtain a deviation within 0.01 μs (in terms of a distance it corresponds to 3 m).</p>
+<p>Dead reckoning errors (item 4) in the corrections δ<sub>1i</sub>, δ<sub>2i</sub> in the system of equations (4) are determined by the accuracy characteristics of the gyrocompass and log.</p>
+<p>And, finally, the error caused by the poor relative position of the vessels (item 5) is calculated in accordance with the concept of horizontal dilution of precision (HDOP).</p>
+<p>Technically, the proposed method can be implemented as a separate unit, working for receiving in parallel with the mandatory AIS transponder. A certain computational burden should not be an obstacle to the device implementation in the conditions of modern software and technological level.</p>
+</section>
+<section>
+<h2>REFERENCE</h2>
+<ul class="refs">
+<li>[1] Bhatti J., Humphreys T. “Hostile Control of Ships via False GPS Signals: Demonstration and Detection,” Navigation, Journal of the Institute of Navigation, vol. 64, no. 1, 2017, pp. 51–66.</li>
+<li>[2] Bronk K., Koncicki P., Lipka A., Niski R., Wereszko B. “Concept, signal design, and measurement studies of the R-mode Baltic system”. NAVIGATION: Journal of the Institute of Navigation. Vol. 68(3), 2021, pp. 465-483.</li>
+<li>[3] Carrillo A. P. “Surface Crews Need More Tools to Navigate without GPS”. U.S. Naval Institute Proceedings, July 2022, Vol. 148/7/1,433. Surface Crews Need More Tools to Navigate without GPS | Proceedings - July 2022 Vol. 148/7/1,433 (usni.org)</li>
+<li>[4] COM-1827SOFT GMSK DEMODULATOR https://comblock.com/download/com1827soft_GMSK_demod.pdf</li>
+<li>[5] Huai S., Zhang S., Zhang J., Huang K. “Holographic detection of AIS real-time signals based on sparse representation”. EURASIP Journal on Wireless Communications and Networking, 2019.</li>
+<li>[6] IMO MSC.1/Circular.1575. Guidelines for Shipborne Position, Navigation And Timing (PNT) Data Processing. 2017.</li>
+<li>[7] Jamming and Spoofing of Global Navigation Satellite Systems (GNSS). INTERTANKO, 2019.</li>
+<li>[8] Johnson G., Swaszek P. “Feasibility Study of R-Mode using AIS Transmissions Investigation of possible methods to implement a precise GNSS independent timing signal for AIS transmissions”. ACCSEAS Project. 2014.</li>
+<li>[9] Major F.G. Quo Vadis: Evolution of Modern Navigation. The Rise of Quantum Techniques. Springer. 2013. 440 p.</li>
+<li>[10] Marcos E. Pérez, Konovaltsev A., Caizzone, S., et al. “Interference and Spoofing Detection for GNSS Maritime Applications using Direction of Arrival and Conformal Antenna Array”. 31st International Technical Meeting of the Satellite Division of The Institute of Navigation: conference paper. ION GNSS+, 2018. pp. 2907-2922.</li>
+<li>[11] Neumann T. “Automotive and telematics transportation systems”, 2017 International Siberian Conference on Control and Communications, SIBCON, 2017, 10.1109/SIBCON.2017.7998555.</li>
+<li>[12] Recommendation ITU-R M.1371-5 (2014) Technical characteristics for an automatic identification system using time division multiple access in the VHF maritime mobile frequency band.</li>
+<li>[13] Rieck C., Gewies S., Grundhöfer L., Hoppe M. “Synchronization of R-Mode Base Stations”. 2020 Joint Conference of the IEEE International Frequency Control Symposium and International Symposium on Applications of Ferroelectrics (IFCS-ISAF), 2020.</li>
+<li>[14] Satellite-derived Time and Position: A Study of Critical Dependencies, edited by S. Battersby, U.K. Government Office for Science, London, U.K., 2018.</li>
+<li>[15] Sirola N. “Closed-form Algorithms in Mobile Positioning: Myths and Misconceptions”, Positioning Navigation and Communication (WPNC), 2010.</li>
+<li>[16] Weintrit A. “The Concept of Time in Navigation”. TransNav, The International Journal on Marine Navigation and Safety of Sea Transportation, 11(2), 2017, June, pp. 209-219.</li>
+</ul>
+</section>
+</div>
+
+</div><!-- /paper-content -->
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.12716/1001.18.02.13">10.12716/1001.18.02.13</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  // Update buttons
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+
+  // Remove comparison wrappers if any
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+
+  // Show/hide content
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+
+  document.getElementById('paper-content').classList.remove('side-by-side');
+
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    // Section-by-section comparison
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+
+  // Update html dir
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  // Update toggle button labels
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>
