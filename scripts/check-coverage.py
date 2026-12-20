@@ -161,8 +161,13 @@ def main():
                 print('  --                        %s  [%s]' % (slug, status))
         print()
 
+    skipped = [r for r in rows if r[4] != 'ok']
     print('Coverage gate: %d papers measured, band %.2f-%.2f, '
           '%d baseline exemptions' % (measured, THRESHOLD, UPPER, len(baseline)))
+    if skipped:
+        print('  NOT MEASURED (%d): faithfulness unverified -- %s'
+              % (len(skipped), ', '.join('%s[%s]' % (r[0], r[4]) for r in skipped[:8])
+                 + (' ...' if len(skipped) > 8 else '')))
 
     if failures:
         print('\nFAIL: %d paper(s) outside the coverage band and not in '
