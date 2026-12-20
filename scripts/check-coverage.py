@@ -83,13 +83,24 @@ def en_words(path):
 
 
 def load_baseline():
+    """{slug: section}.
+
+    The baseline has two headings and they mean different things:
+      'below threshold'  -> measured, condensed, owed a rebuild
+      'no paper.pdf'     -> never measured, faithfulness unknown
+    A flat set of slugs is what let 30 viewers with no source PDF hide inside
+    the exemption count for months: every exemption looked alike.
+    """
     if not os.path.exists(BASELINE):
-        return set()
-    out = set()
+        return {}
+    out, section = {}, 'condensed'
     for line in open(BASELINE, encoding='utf-8'):
-        line = line.split('#', 1)[0].strip()
-        if line:
-            out.add(line)
+        if line.lstrip().startswith('# ---'):
+            section = 'unmeasurable' if 'no paper.pdf' in line else 'condensed'
+            continue
+        slug = line.split('#', 1)[0].strip()
+        if slug:
+            out[slug] = section
     return out
 
 
@@ -104,8 +115,10 @@ def main():
 
     baseline = load_baseline()
     failures = []
+    stale = []
     measured = 0
     rows = []
+    total_viewers = 0
 
     for slug in sorted(os.listdir(PAPERS)):
         pdir = os.path.join(PAPERS, slug)
@@ -113,11 +126,16 @@ def main():
         pdf = os.path.join(pdir, 'paper.pdf')
         if not os.path.isfile(viewer):
             continue
+        total_viewers += 1
+        section = baseline.get(slug)
 
         if not os.path.isfile(pdf):
             rows.append((slug, None, 0, 0, 'no_pdf'))
-            if slug not in baseline:
+            if section is None:
                 failures.append((slug, 'missing paper.pdf (cannot verify faithfulness)'))
+            elif section != 'unmeasurable':
+                failures.append((slug, 'missing paper.pdf but listed under '
+                                        '"below threshold" — it has never been measured'))
             continue
 
         try:
@@ -126,13 +144,13 @@ def main():
             doc.close()
         except Exception as exc:                     # unreadable PDF
             rows.append((slug, None, 0, 0, 'pdf_error'))
-            if slug not in baseline:
+            if section is None:
                 failures.append((slug, 'paper.pdf unreadable: %s' % str(exc)[:60]))
             continue
 
         if not pdf_words:
             rows.append((slug, None, 0, 0, 'empty_pdf'))
-            if slug not in baseline:
+            if section is None:
                 failures.append((slug, 'paper.pdf has no text layer '
                                        '(unmeasurable — add to the baseline or replace the PDF)'))
             continue
@@ -142,14 +160,16 @@ def main():
         measured += 1
         rows.append((slug, ratio, viewer_words, pdf_words, 'ok'))
 
-        if ratio < THRESHOLD and slug not in baseline:
+        if ratio < THRESHOLD and section is None:
             failures.append(
                 (slug, 'ratio %.3f (%d EN words vs %d PDF words)'
                  % (ratio, viewer_words, pdf_words)))
-        elif ratio > UPPER and slug not in baseline:
+        elif ratio > UPPER and section is None:
             failures.append(
                 (slug, 'ratio %.3f is ABOVE the %.2f ceiling (%d EN words vs %d PDF words)'
                  % (ratio, UPPER, viewer_words, pdf_words)))
+        elif THRESHOLD <= ratio <= UPPER and section is not None:
+            stale.append((slug, ratio, section))
 
     if report:
         for slug, ratio, vw, pw, status in sorted(
@@ -162,21 +182,48 @@ def main():
         print()
 
     skipped = [r for r in rows if r[4] != 'ok']
-    print('Coverage gate: %d papers measured, band %.2f-%.2f, '
-          '%d baseline exemptions' % (measured, THRESHOLD, UPPER, len(baseline)))
+    in_unmeasurable = sum(1 for s, sec in baseline.items() if sec == 'unmeasurable')
+    print('Coverage gate: band %.2f-%.2f' % (THRESHOLD, UPPER))
+    print('  viewers on disk        : %d' % total_viewers)
+    print('  measured against PDF   : %d' % measured)
+    print('  exemptions, condensed  : %d  (measured, ratio below %.2f, owed a rebuild)'
+          % (measured - sum(1 for r in rows if r[4] == 'ok' and r[0] not in baseline),
+             THRESHOLD))
+    print('  exemptions, unmeasured : %d  (no usable paper.pdf: faithfulness UNKNOWN)'
+          % len(skipped))
     if skipped:
-        print('  NOT MEASURED (%d): faithfulness unverified -- %s'
-              % (len(skipped), ', '.join('%s[%s]' % (r[0], r[4]) for r in skipped[:8])
-                 + (' ...' if len(skipped) > 8 else '')))
+        print('  NOT MEASURED (%d): %s'
+              % (len(skipped), ', '.join('%s[%s]' % (r[0], r[4]) for r in skipped)))
+    if stale:
+        print('  STALE EXEMPTIONS (%d) — listed in the baseline but now inside the band: %s'
+              % (len(stale), ', '.join('%s %.3f' % (s, r) for s, r, _ in stale)))
+    orphans = sorted(set(baseline) - {r[0] for r in rows})
+    if orphans:
+        print('  ORPHAN BASELINE ENTRIES (%d) — no viewer on disk: %s'
+              % (len(orphans), ', '.join(orphans)))
+
+    missing_from_baseline = [r[0] for r in skipped
+                             if baseline.get(r[0]) != 'unmeasurable']
+    if missing_from_baseline:
+        failures.append(('%d unmeasured viewer(s)' % len(missing_from_baseline),
+                         'not declared under the "no paper.pdf" heading: '
+                         + ', '.join(missing_from_baseline[:6])
+                         + (' ...' if len(missing_from_baseline) > 6 else '')))
+
+    if measured + len(skipped) != total_viewers:
+        failures.append(('accounting', 'measured (%d) + unmeasured (%d) != viewers on disk (%d)'
+                         % (measured, len(skipped), total_viewers)))
 
     if failures:
-        print('\nFAIL: %d paper(s) outside the coverage band and not in '
-              'scripts/coverage-baseline.txt:' % len(failures))
+        print('\nFAIL: %d problem(s) — every viewer must be either measured inside the band, '
+              'or named in scripts/coverage-baseline.txt under the right heading:'
+              % len(failures))
         for slug, why in failures:
             print('  %s -- %s' % (slug, why))
         return 1
 
-    print('All measured papers pass, or are recorded in the baseline.')
+    print('All %d viewers accounted for: %d measured (inside the band or listed as condensed '
+          'debt), %d unmeasured and declared.' % (total_viewers, measured, len(skipped)))
     return 0
 
 
