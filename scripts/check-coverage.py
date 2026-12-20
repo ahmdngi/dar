@@ -10,10 +10,16 @@ Ratio = EN viewer words / source PDF words.
   faithful viewers cluster near or above 0.9
   condensed viewers fall well below
 
-Threshold is 0.7. Papers below it, or missing paper.pdf, must be listed in
-scripts/coverage-baseline.txt (the known-debt allowlist). Anything not in the
-baseline that breaks the threshold fails the build, so new debt cannot land
-silently.
+Two-sided threshold, after the pipeline audit: below 0.70 is condensed debt, and
+above 1.10 means the viewer carries substantially more running text than the
+source PDF, which is the signature of the wrong PDF, a duplicated block, or a
+viewer rendering its own boilerplate as body text. An empty-text PDF (a scan with
+no text layer) is unmeasurable and fails rather than passing silently.
+
+Papers breaking either bound, missing paper.pdf, carrying an unreadable or
+empty-text PDF, must be listed in scripts/coverage-baseline.txt (the known-debt
+allowlist). Anything not in the baseline fails the build, so new debt cannot
+land silently.
 
 Usage:
   /usr/bin/python3 scripts/check-coverage.py            # gate (exit 1 on new debt)
@@ -34,16 +40,45 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAPERS = os.path.join(ROOT, 'papers')
 BASELINE = os.path.join(ROOT, 'scripts', 'coverage-baseline.txt')
 THRESHOLD = 0.7
+UPPER = 1.10
+
+SCRIPT_STYLE = re.compile(r'<script.*?</script>|<style.*?</style>', re.S | re.I)
+TAG_RE = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+
+
+def lang_block(raw, lang):
+    """Inner HTML of the <div class="lang-content <lang> ..."> block, by div depth.
+
+    The audit found the old version split at the first `</div>`, so any nested
+    div (a table wrapper, say) cut the block short, and when the EN block came
+    last the fallback `start + 400000` swallowed the trailing <script> and
+    <footer> text into the word count.
+    """
+    open_tag = re.search(r'<div[^>]*class="lang-content %s[^"]*"[^>]*>' % lang, raw)
+    if not open_tag:
+        return ''
+    start = open_tag.end()
+    skip = [(m.start(), m.end()) for m in SCRIPT_STYLE.finditer(raw)]
+    depth, i = 1, start
+    while depth > 0:
+        m = TAG_RE.search(raw, i)
+        if not m:
+            break
+        if any(a <= m.start() < b for a, b in skip):
+            i = m.end()
+            continue
+        depth += 1 if m.group(0).lower().startswith('<div') else -1
+        i = m.end()
+    inner = raw[start:i]
+    cut = inner.rfind('</div>')
+    return inner[:cut] if cut != -1 else inner
 
 
 def en_words(path):
     """Word count of the English language block only."""
     raw = open(path, encoding='utf-8', errors='ignore').read()
-    start = raw.find('lang-content en')
-    if start < 0:
-        return 0
-    end = raw.find('lang-content ar', start)
-    seg = raw[start:end if end > start else start + 400000]
+    seg = lang_block(raw, 'en')
+    seg = SCRIPT_STYLE.sub(' ', seg)
     return len(html.unescape(re.sub(r'<[^>]+>', ' ', seg)).split())
 
 
@@ -97,6 +132,9 @@ def main():
 
         if not pdf_words:
             rows.append((slug, None, 0, 0, 'empty_pdf'))
+            if slug not in baseline:
+                failures.append((slug, 'paper.pdf has no text layer '
+                                       '(unmeasurable — add to the baseline or replace the PDF)'))
             continue
 
         viewer_words = en_words(viewer)
@@ -108,21 +146,26 @@ def main():
             failures.append(
                 (slug, 'ratio %.3f (%d EN words vs %d PDF words)'
                  % (ratio, viewer_words, pdf_words)))
+        elif ratio > UPPER and slug not in baseline:
+            failures.append(
+                (slug, 'ratio %.3f is ABOVE the %.2f ceiling (%d EN words vs %d PDF words)'
+                 % (ratio, UPPER, viewer_words, pdf_words)))
 
     if report:
         for slug, ratio, vw, pw, status in sorted(
                 rows, key=lambda r: (r[1] is None, r[1] or 0)):
             if status == 'ok':
-                print('%-6.3f  %6d/%-6d  %s' % (ratio, vw, pw, slug))
+                mark = '  ' if ratio <= UPPER else '! '
+                print('%s%-6.3f  %6d/%-6d  %s' % (mark, ratio, vw, pw, slug))
             else:
                 print('  --                        %s  [%s]' % (slug, status))
         print()
 
-    print('Coverage gate: %d papers measured, threshold %.2f, '
-          '%d baseline exemptions' % (measured, THRESHOLD, len(baseline)))
+    print('Coverage gate: %d papers measured, band %.2f-%.2f, '
+          '%d baseline exemptions' % (measured, THRESHOLD, UPPER, len(baseline)))
 
     if failures:
-        print('\nFAIL: %d paper(s) below the coverage gate and not in '
+        print('\nFAIL: %d paper(s) outside the coverage band and not in '
               'scripts/coverage-baseline.txt:' % len(failures))
         for slug, why in failures:
             print('  %s -- %s' % (slug, why))
