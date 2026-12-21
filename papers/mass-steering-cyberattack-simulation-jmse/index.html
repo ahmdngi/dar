@@ -67,6 +67,7 @@ window.i18n = {
     <h2>الملخص</h2>
     <p>تقدم هذه الورقة تحقيقًا قائمًا على المحاكاة في استراتيجيات التحكم للتخفيف من عواقب الاعتداء السيبراني على أنظمة توجيه السفن السطحية البحرية المستقلة (MASS). تركز الدراسة على تجربتي محاكاة أُجريتا في بيئة Simulink/MATLAB، باستخدام النموذج الرياضي لطوف «Nymo» من نوع catamaran لتمثيل ديناميكيات السفينة. تُنمذج الهجمات السيبرانية كاضطرابات خارجية تؤثر على إشارة التحكم في الدفة، محاكيةً سيناريوهات تدخل واقعية. ولتقييم مرونة التحكم، تُقارن تهيئتان أثناء مناورة التفاف تمثيلية نحو اتجاه محدد: (1) منظم تناسبي-تكاملي-تفاضلي (PID) معزز بمرشح تكيفي للمربعات الصغرى (LMS)، و(2) منظم شبكة عصبية للمتوسط المتحرك غير الخطي ذات الانحدار الذاتي مع مدخلات خارجية (NARMA-L2). تهدف تهيئتا PID وLMS إلى تعزيز قدرات رفض الاضطرابات للمتحكم الكلاسيكي عبر الترشيح التكيفي، بينما يمثل نهج NARMA-L2 بديل تحكم غير خطي قائم على البيانات. وتشير نتائج المحاكاة إلى أنه على الرغم من أن إعدادات PID وLMS تُظهر أداءً محسنًا مقارنةً بمنظم PID المستقل في ظل الاضطرابات المستحثة سيبرانيًا، فإن متحكم NARMA-L2 يُظهر قدرة تكيف ودقة ومتانة متفوقة في الظروف العدائية. وتشير هذه النتائج إلى أن التحكم القائم على الشبكات العصبية يوفر مسارًا واعدًا لتطوير أنظمة توجيه مرنة سيبرانيًا في السفن البحرية المستقلة.</p>
     <p>الكلمات المفتاحية: catamaran؛ MASS؛ هجوم سيبراني؛ نظام غير خطي؛ متحكم PID؛ مرشح LMS؛ متحكم NARMA-L2</p>
+  </section>
 
   <section>
     <h2>1. المقدمة</h2>
@@ -81,6 +82,7 @@ window.i18n = {
     <p>(1) كيف تؤثر الهجمات السيبرانية، المُنمذجة كاضطرابات إشارة، على مسار أنظمة التوجيه واستقرارها في MASS؟</p>
     <p>(2) إلى أي مدى يمكن لطرق التحكم الكلاسيكية (مثل PID مع ترشيح LMS) التخفيف من مثل هذه التهديدات السيبرانية في البيئات المحاكاة؟ (3) ما مدى فعالية متحكم NARMA-L2 القائم على التعلم الآلي في الحفاظ على استقرار الملاحة في الظروف السيبرانية العدائية مقارنةً بالطرق الكلاسيكية؟</p>
     <p>لمعالجة هذه القضية البحثية، تبدأ الورقة بنظرة عامة على الموضوع، تليها مراجعة أدبيات، ونمذجة رياضية لسفينة Nymo MASS، وتجارب محاكاة مصممة لتحييد الهجمات السيبرانية على نظام التحكم في توجيهها. ويحتوي الجزء المتبقي من الورقة على مقارنة بين متحكم PID كلاسيكي، ومتحكم PID معزز بمرشحات LMS تكيفية، ومتحكم شبكة عصبية NARMA-L2، مُظهرًا أن نهج NARMA-L2 يقدم أداءً متفوقًا في ظروف التهديد السيبراني. وتختتم المقالة بالنتائج الرئيسية وتحدد اتجاهات البحث المستقبلي في تعزيز المرونة السيبرانية وقدرات التحكم في الأنظمة البحرية المستقلة.</p>
+  </section>
 
   <section>
     <h2>2. مراجعة الأدبيات</h2>
@@ -94,6 +96,7 @@ window.i18n = {
     <p>ومكملًا للدفاعات التقنية، تسلط اعتبارات أوسع لأمن سلسلة الإمداد الضوء على انتشار هجمات الحرمان من الخدمة الموزعة (DDoS) والبرمجيات الخبيثة التي تستهدف البنية التحتية البحرية، ملحةً على تنفيذ أصول الصناعة 4.0 لتعزيز الدفاعات السيبرانية [36]. وأصبحت الموانئ وشركات الشحن وسلاسل الإمداد البحرية أهدافًا متكررة لهجمات الفدية وسرقة البيانات، مما يؤكد أهمية استراتيجيات أمن سيبراني شاملة تتجاوز السفن الفردية [37،38]. كما وُجه اهتمام خاص لثغرات أنظمة SCADA، التي تشكل جزءًا لا يتجزأ من العمليات البحرية. وتتطلب متطلباتها الآنية ودورها الحرج في السلامة التشغيلية حلول أمن سيبراني مصممة خصيصًا، بما فيها كشف الشذوذ وقدرات الاستجابة السريعة [39،40].</p>
     <p>أظهرت دراسات المحاكاة على متحكمات السفن المستقلة أن التسللات السيبرانية التي تستهدف أنظمة التحكم في الدفة والدافعات يمكن أن تسبب اضطرابات شديدة في قدرة السفينة على المناورة وسلامتها. واقتُرحت مرشحات كالمان مدمجة مع متحكمات PID وتحقق منها عبر تجارب Simulink/MATLAB ودراسات حالة لسفن حقيقية كتقنيات تخفيف فعالة للحفاظ على التحكم في ظروف الهجوم السيبراني [41–43]. وتبرز هذه المناهج ضرورة تضمين مرونة الأمن السيبراني مباشرة في بنى أنظمة التحكم. ويكشف الجسم المتنامي من الأبحاث في الأمن السيبراني لسفن MASS مشهدًا متعدد الأوجه، يجمع جهودًا تنظيمية وابتكارًا تقنيًا ومنهجيات تقييم مخاطر نظامية. ويشكل دمج ML/AI ونمذجة التهديدات الشاملة والاختبار القائم على المحاكاة الأساس للنهوض بسلامة العمليات البحرية المستقلة وموثوقيتها. وسيتطلب التعاون المستمر بين العلماء وعالم الأعمال والجهات الحكومية تطوير أطر مدونة ومجموعات بيانات وآليات دفاع لمواجهة بيئة التهديد السيبراني المتغيرة التي تواجه الأنظمة البحرية المستقلة.</p>
     <p>بينما استكشفت أبحاث سابقة الأمن السيبراني البحري على نطاق واسع، بما فيه انتحال GNSS والتلاعب بنظام AIS وثغرات SCADA، فقد حظيت التأثيرات على مستوى التحكم للتسللات السيبرانية التي تستهدف تحديدًا أنظمة توجيه MASS باهتمام محدود. وتميل الدراسات القائمة إلى التركيز على ثغرات الشبكات أو الملاحة العامة بدلًا من التلاعب بسطوح التحكم. وعلاوة على ذلك، ورغم اقتراح التعلم الآلي والترشيح التكيفي في تطبيقات CPS الصناعية، فإن دورهما في مرونة التوجيه البحري ما يزال غير مستكشف بما يكفي. وتضيّق هذه الدراسة هذه الفجوة عبر تطبيق هجمات محاكاة مباشرة على إشارة التحكم في الدفة ومقارنة تقنيات PID الكلاسيكية وترشيح LMS مقابل متحكم NARMA-L2 العصبي في بيئة بحرية ديناميكية.</p>
+  </section>
 
   <section>
     <h2>3. المنهجية</h2>
@@ -189,6 +192,7 @@ window.i18n = {
     <p>الشكل 17. شبكة عصبية متعددة الطبقات.</p>
     <p>الشكل 18. إشارة التحكم المدخلة لسفينة MASS باستخدام متحكم NARMA-L2.</p>
     <p>الشكل 19. مسار MASS باستخدام متحكم NARMA-L2.</p>
+  </section>
 
   <section>
     <h2>4. المناقشة</h2>
@@ -200,6 +204,7 @@ window.i18n = {
     <p>وتطلعًا للمستقبل، يمكن أن يسير البحث المستقبلي في عدة اتجاهات واعدة:</p>
     <p>• توسيع استراتيجية التحكم إلى تنسيق متعدد السفن في الظروف العدائية. • دمج ظروف البحر، مثل الرياح والأمواج والتيارات، في النموذج لواقعية أكثر شمولًا. • تطبيق تقنيات التعلم الآني على NARMA-L2 أو بنى شبكات عصبية اصطناعية بديلة لتمكين التكيف الآني مع التهديدات المتطورة. • بحث بنى تحكم هجينة تجمع الشبكات العصبية مع متحكمات متينة أو منزلقة لتحسين ضمانات السلامة.</p>
     <p>بمعالجة هذه الاتجاهات، يمكن للباحثين تضييق الفجوة بين المتانة النظرية والقابلية التطبيقية الواقعية، مما ينهض في النهاية بالنشر الآمن والموثوق للسفن المستقلة في البيئات البحرية المعقدة.</p>
+  </section>
 
   <section>
     <h2>5. الاستنتاجات</h2>
@@ -211,6 +216,7 @@ window.i18n = {
     <p>قد تقود الأبحاث المقبلة في الاتجاهات الرئيسية التالية:</p>
     <p>• التحقق والنشر الواقعي لمخطط التحكم NARMA-L2 على منصات فيزيائية، مع تقييم الأداء في ظل ضجيج حساسات حقيقي وزمن استجابة وقيود مشغلات. • دراسات قابلية التوسع لفحص أداء إطار التحكم المقترح مع سفن أكبر أو تحت مهام مناورة أكثر تعقيدًا، مثل تجنب الاصطدام وإعادة تخطيط المسار الديناميكية. • دمج أنظمة كشف الهجمات والتخفيف القائمة على ML/AI (مثل كشف الشذوذ باستخدام التعلم غير الموجه، والتكيف القائم على التعلم المعزز) لتكميل متانة طبقة التحكم بالوعي الظرفي والدفاع الاستباقي. • بنى تحكم هجينة تجمع الشبكات العصبية مع عناصر تحكم كلاسيكية أو متينة لضمان قابلية التفسير والسلامة والامتثال للوائح البحرية. • بيئات محاكاة معيارية تتيح التجريب بالتوصيل والتشغيل مع نماذج هجوم وخوارزميات تحكم وأنواع سفن مختلفة، مما يعزز أبحاثًا قابلة للتكرار والتوسيع.</p>
     <p>ستعزز متابعة هذه الاتجاهات بشكل كبير القابلية التطبيقية الواقعية والأثر العلمي للأنظمة البحرية المستقلة في مواجهة تهديدات الأمن السيبراني المتنامية.</p>
+  </section>
 
   <section>
     <h2>بيانات النشر والمختصرات</h2>
@@ -224,6 +230,7 @@ window.i18n = {
     <p>NARMA-L2</p>
     <p>الانتحال والعبث والتنصل وكشف المعلومات والحرمان من الخدمة ورفع الامتياز XLUUV مركبة كبيرة جدًا غير مأهولة تحت الماء</p>
     <p>STRIDE</p>
+  </section>
 </div>
 
 <!-- ENGLISH -->
@@ -232,6 +239,7 @@ window.i18n = {
     <h2>Abstract</h2>
     <p>This paper presents a simulation-based investigation into control strategies for mitigating the consequences of cyber-assault on the steering systems of the Maritime Autonomous Surface Ships (MASS). The study focuses on two simulation experiments conducted within the Simulink/MATLAB environment, utilizing the catamaran “Nymo” MASS mathematical model to represent vessel dynamics. Cyber-attacks are modeled as external disturbances affecting the rudder control signal, emulating realistic interference scenarios. To assess control resilience, two configurations are compared during a representative turning maneuver to a specified heading: (1) a Proportional–Integral–Derivative (PID) regulator augmented with a Least Mean Squares (LMS) adaptive filter, and (2) a Nonlinear Autoregressive Moving Average with Exogenous Input (NARMA-L2) neural network regulator. The PID and LMS configurations aim to enhance the disturbance rejection capabilities of the classical controller through adaptive filtering, while the NARMA-L2 approach represents a datadriven, nonlinear control alternative. Simulation results indicate that although the PID and LMS setups demonstrate improved performance over standalone PID in the presence of cyber-induced disturbances, the NARMA-L2 controller exhibits superior adaptability, accuracy, and robustness under adversarial conditions. These findings suggest that neural network-based control offers a promising pathway for developing cyber-resilient steering systems in autonomous maritime vessels.</p>
     <p>Keywords: catamaran; MASS; cyber-attack; nonlinear system; PID controller; LMS filter; NARMA-L2 controller</p>
+  </section>
 
   <section>
     <h2>1. Introduction</h2>
@@ -246,6 +254,7 @@ window.i18n = {
     <p>(1) How do cyber-attacks, modeled as signal disturbances, affect the trajectory and stability of steering systems in the MASS?</p>
     <p>(2) To what extent can classical control methods (e.g., PID with LMS filtering) mitigate such cyber threats in simulated environments? (3) How effective is a machine-learning-based NARMA-L2 controller in maintaining navigation stability under adversarial cyber conditions compared to classical methods?</p>
     <p>To address this research issue, the paper begins with an overview of the topic, followed by a literature review, mathematical modeling of the Nymo MASS, and simulation experiments designed to neutralize cyber-attacks on its steering control system. The remaining part of the paper contains a comparison of a classical PID controller, a PID controller enhanced with LMS adaptive filters, and a NARMA-L2 neural network controller, demonstrating that the NARMA-L2 approach delivers superior performance under cyber-threat conditions. The article concludes with key findings and outlines directions for further research in enhancing the cyber-resilience and control capabilities of autonomous maritime systems.</p>
+  </section>
 
   <section>
     <h2>2. Literature Review</h2>
@@ -259,6 +268,7 @@ window.i18n = {
     <p>Complementary to technical defenses, broader supply chain security considerations highlight the prevalence of Distributed Denial of Service (DDoS) attacks and malware targeting maritime infrastructure, urging the implementation of Industry 4.0 assets to enhance cyber defenses [36]. Ports, shipping companies, and maritime supply chains have become frequent targets of ransomware and data exfiltration attacks, underscoring the importance of comprehensive cybersecurity strategies extending beyond individual vessels [37,38]. Special attention has also been directed towards the vulnerabilities of SCADA systems, which are integral to maritime operations. Their real-time requirements and critical role in operational safety demand tailored cybersecurity solutions, including anomaly detection and rapid response capabilities [39,40].</p>
     <p>Simulation studies on autonomous vessel controllers have demonstrated that cyber intrusions targeting rudder and thruster control systems can cause severe disruptions in vessel maneuverability and safety. Kalman filters combined with PID controllers have been proposed and validated through Simulink/MATLAB experiments and real-vessel case studies as effective mitigation techniques to maintain control under cyber-attack conditions [41–43]. These approaches highlight the necessity of embedding cybersecurity resilience directly into control system architectures. The growing body of research into MASS cybersecurity reveals a multifaceted landscape, combining regulatory efforts, technical innovation, and systemic risk assessment methodologies. The integration of ML/AI, comprehensive threat modeling, and simulation-based testing forms the foundation for advancing autonomous maritime operations’ safety and reliability. Continuous collaboration among scholars, the business world, and government entities will be required to develop codified frameworks, datasets, and defense mechanisms to address the changing cyber threat environment confronting autonomous maritime systems.</p>
     <p>While prior research has explored maritime cybersecurity broadly, including GNSS spoofing, AIS manipulation, and SCADA vulnerabilities, limited attention has been given to the control-level impacts of cyber intrusions specifically targeting the steering systems of MASS. Existing studies tend to focus on general network or navigation vulnerabilities rather than control surface manipulation. Furthermore, although machine learning and adaptive filtering have been proposed in industrial CPS applications, their role in maritime steering resilience remains underexplored. This study narrows this gap by applying simulationbased attacks directly to the rudder control signal and benchmarking classical PID and LMS filtering techniques against a neural-based NARMA-L2 controller in a dynamic marine setting.</p>
+  </section>
 
   <section>
     <h2>3. Methodology</h2>
@@ -354,6 +364,7 @@ window.i18n = {
     <p>Figure 17. Multilayer neural network.</p>
     <p>Figure 18. MASS input control signal using NARMA-L2 controller.</p>
     <p>Figure 19. MASS path using NARMA-L2 controller.</p>
+  </section>
 
   <section>
     <h2>4. Discussion</h2>
@@ -365,6 +376,7 @@ window.i18n = {
     <p>Looking ahead, future research can go in several promising directions:</p>
     <p>• Expanding the control strategy to multi-vessel coordination under adversarial conditions. • Integrating conditions at sea, such as wind, waves, and currents, into the model for more comprehensive realism. • Applying online learning techniques to NARMA-L2 or alternative artificial neural network architectures to enable real-time adaptation to evolving threats. • Investigating hybrid control architectures combining neural networks with robust or sliding-mode controllers for improved safety guarantees.</p>
     <p>By addressing these directions, researchers can further bridge the gap between theoretical robustness and real-world applicability, ultimately advancing the safe and reliable deployment of autonomous vessels in complex maritime environments.</p>
+  </section>
 
   <section>
     <h2>5. Conclusions</h2>
@@ -376,6 +388,7 @@ window.i18n = {
     <p>Forthcoming research might lead in the following key directions:</p>
     <p>• Real-world validation and deployment of the NARMA-L2 control scheme on physical platforms, assessing performance in the presence of real sensor noise, latency, and actuator constraints. • Scalability studies to examine how the proposed control framework performs with larger vessels or under more complex maneuvering tasks, such as collision avoidance and dynamic route re-planning. • Integration of ML/AI-based attack detection and mitigation systems (e.g., anomaly detection using unsupervised learning, reinforcement learning-based adaptation) to complement control-layer robustness with situational awareness and proactive defense. • Hybrid control architectures that combine neural networks with classical or robust control elements to ensure interpretability, safety, and compliance with maritime regulations. • Modular simulation environments that allow for plug-and-play experimentation with various attack models, control algorithms, and vessel types, thereby promoting repeatable and extensible research.</p>
     <p>Pursuing these directions will significantly enhance the real-world applicability and scientific impact of autonomous maritime systems in the face of growing cybersecurity threats.</p>
+  </section>
 
   <section>
     <h2>Back Matter</h2>
@@ -389,6 +402,7 @@ window.i18n = {
     <p>NARMA-L2</p>
     <p>Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege XLUUV Extra Large Unmanned Undersea Vehicle</p>
     <p>STRIDE</p>
+  </section>
 </div>
 
 </div><!-- /paper-content -->
