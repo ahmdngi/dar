@@ -123,7 +123,7 @@ window.i18n = {
   <section>
     <h2>3. المنهجية</h2>
     <p>يقدم هذا القسم الخطوات اللازمة للإجابة عن أسئلة البحث ولتحقيق هدف هذه الورقة، وهو إبراز أثر اختلال توازن مجموعات البيانات على تطوير أنظمة كشف التسلل في أنظمة سكادا. ونُظّم هذا القسم على النحو التالي: أولًا، تدريب CNN-LSTM بمجموعات بيانات مختلة التوازن؛ وثانيًا، تدريب النموذج ببيانات تدريب متوازنة؛ وثالثًا، وصف موجز لمجموعات البيانات المستخدمة في هذه الورقة؛ وأخيرًا، تُناقَش بيئة التجارب وإعداداتها.</p>
-    <p>3.1. CNN-LSTM مع مجموعات البيانات المختلة التوازن</p>
+    <h3>3.1. CNN-LSTM مع مجموعات البيانات المختلة التوازن</h3>
     <p>يوضح الشكل 1 سير هذه التجربة. إذ ضُبطت مجموعات بيانات سكادا غير المتوازنة باستخدام MinMaxScaler مع استخدام 70% من البيانات للتدريب و30% للاختبار. وتتكون هذه التجربة من ثلاث خطوات، وهي كالتالي:</p>
     <p>1. المعالجة المسبقة لمجموعة البيانات. في هذه الخطوة، تُحوَّل الخصائص الفئوية إلى خصائص عددية. ثم تُطبَّع قيم البيانات بين 0 و1؛</p>
     <p>2. التدريب والاختبار. يُطوَّر نموذج CNN-LSTM، وتُختار أفضل المعاملات لتدريب مجموعة البيانات؛</p>
@@ -132,7 +132,7 @@ window.i18n = {
     <p>xi = (xi − Min)/(Max − Min) (1)</p>
     <p>وأُزيلت أي نسخة احتوت على قيم مفقودة، وكذلك أي خاصية لها نفس القيمة في أكثر من 80% من جميع السجلات.</p>
     <p>الشكل 1. مخطط تدفق تدريب نموذج CNN-LSTM ببيانات مختلة التوازن.</p>
-    <p>3.2. CNN-LSTM مع مجموعات البيانات المتوازنة</p>
+    <h3>3.2. CNN-LSTM مع مجموعات البيانات المتوازنة</h3>
     <p>يوضح الشكل 2 مخطط تدفق موازنة مجموعات البيانات وتدريب النموذج. وفي التجارب 2 و3 و4، قُسّمت مجموعة البيانات بناءً على فئتي الأغلبية والأقلية. ولموازنة مجموعة البيانات، أُخذت عينات ناقصة من فئة الأغلبية وعينات زائدة من فئة الأقلية. وفي أخذ العينات الناقص، توجد ثلاث تقنيات:</p>
     <p>• الطرق التي تختار السجلات المراد الاحتفاظ بها، مثل أخذ العينات الناقص بالقريب الأدنى وقاعدة الجار الأقرب المكثف لأخذ العينات الناقص؛</p>
     <p>• الطرق التي تختار المثيلات المراد حذفها، بما فيها روابط توميك (Tomek links) لأخذ العينات الناقص وقاعدة الجيران الأقرب المحرَّرة لأخذ العينات الناقص؛</p>
@@ -144,7 +144,7 @@ window.i18n = {
     <p>• أخذ العينات الزائد الحدّي باستخدام SVM؛</p>
     <p>• أخذ العينات الاصطناعية التكيفي (ADASYN).</p>
     <p>الشكل 2. مخطط تدفق موازنة مجموعات البيانات وتدريب نموذج CNN-LSTM ببيانات متوازنة.</p>
-    <p>3.3. وصف مجموعات البيانات</p>
+    <h3>3.3. وصف مجموعات البيانات</h3>
     <p>مجموعة موريس لبيانات الطاقة مختلة التوازن، كما هو موضح في الشكل 3، الذي يوضح توزيع الفئات في مجموعة البيانات. ولفهم مجموعة البيانات، استُخدم تحليل المكونات الرئيسية (PCA) لتصور البيانات. ومن التصور، يمكننا تحديد ما إذا كان يمكن رؤية نمط واضح، وإذا كان الأمر كذلك، تحديد نموذج تعلم الآلة/التعلم العميق الأنسب. ويمكن أن يقدم ناتج PCA صورة واضحة عن مجموعة البيانات الكلية.</p>
     <p>ورغم أن PCA يقلل أبعاد مجموعة البيانات، ويفقد بالتالي بعض البيانات. فهو ببساطة يجمّع الخصائص شديدة الارتباط معًا. ونحتاج إلى دقة تقارب 70% لفهم مجموعة البيانات الكلية؛ فلا نحتاج إلى رؤية كل شارع لنعرف المدينة.</p>
     <p>تحتوي مجموعة البيانات الأصلية على 129 خاصية. أولًا، نُظّفت البيانات بإزالة الأعمدة منخفضة التباين. إذ كان هناك 36 عمودًا لها نفس البيانات عبر 80% من الصفوف، مما لا يسهم في أداء النموذج. كما فُحصت مجموعة بيانات سكادا بحثًا عن أي قيم مفقودة. وباستخدام PCA، خُفّضت الخصائص الـ93 المتبقية إلى 6 مكونات رئيسية. وعُرض أول مكونين رئيسيين في الشكل 4؛ ويُظهر ذلك عدم وجود حد فاصل واضح، وبالتالي يلزم نموذج أكثر تعقيدًا، مثل الشبكة العصبية، لتحديد هذه الحدود. ويمثل المكون الرئيسي الأول حوالي 27% من البيانات، بينما يمثل المكون الرئيسي السادس 3.47% فقط. ومن المفهوم أن هذه المكونات تمثل حوالي 71% من البيانات، لكننا لا نحتاج إلى رؤية 100% من البيانات لرؤية نمط.</p>
@@ -152,7 +152,7 @@ window.i18n = {
     <p>الشكل 4. نتيجة إجراء تحليل المكونات الرئيسية (PCA) على مجموعة موريس لبيانات الطاقة (Ddataset).</p>
     <p>جمع المعهد الكندي للأمن السيبراني مجموعة بيانات CICIDS2017 وأعدّها بمساعدة نظام B-Profile في نهاية 2017 [16]. وتحتوي مجموعة البيانات على 2,830,473 عينة من حركة الشبكة، حيث تمثل الحركة الحميدة 80.30 بالمائة وتمثل حركة الهجوم 19.70 بالمائة. وتشمل الفئات أكثر الهجمات شيوعًا، مثل DoS وDDoS والبوت نت وفحص المنافذ (PortScan) وهجمات الويب، إلخ. وتجمع مجموعة البيانات 84 خاصية من حركة الشبكة المولّدة، حيث يكون تصنيف الفئات المتعددة هو العمود الأخير. وعلاوة على ذلك، وبالمقارنة مع مجموعات البيانات المتاحة للعموم من 1998 إلى 2016، تفي مجموعة البيانات هذه تمامًا بمعايير تقييم الأداء الأحد عشر. وقُسّمت مجموعة بيانات CICIDS2017 بشكل مشابه لمجموعة UNSW-NB15. ويصور الشكل 5 توزيع بيانات CICIDS2017 لكل فئة.</p>
     <p>الشكل 5. توزيع الفئات في مجموعة بيانات CICIDS2017.</p>
-    <p>3.4. إعدادات التجارب</p>
+    <h3>3.4. إعدادات التجارب</h3>
     <p>أُجريت أربع تجارب لتحديد أثر اختلال توازن مجموعات البيانات. ففي الأولى، كشف CNN-LSTM التسللات باستخدام بيانات مختلة التوازن. وفي التجربة الثانية، وُزنت البيانات باستخدام أخذ العينات الناقص فقط. ودُرّب النموذج ببيانات متوازنة باستخدام نهج أخذ العينات الزائد في التجربة الثالثة. واستُخدمت تقنية موازنة هجينة في التجربة الرابعة، بأخذ عينات ناقصة من فئة الأغلبية وعينات زائدة من فئة الأقلية. ثم استُخدم نموذج CNN-LSTM لكشف الشذوذ في مجموعة البيانات.</p>
     <p>استُخدم Google Colab لهذه التجارب لأنه سهل الاستخدام ويوفر الوصول إلى وحدة معالجة الرسومات لتحسين تدريب النموذج. وأُبلغ عن القيم المتوسطة لكل تجربة بعد إجرائها عدة مرات. وبُني نموذج التعلم العميق بأطر TensorFlow وPandas وKeras. وتُوصف في القسم التالي المقاييس التي استخدمناها لتقييم أداء هذه التجارب.</p>
     <p>تُناقَش باختصار في هذا القسم مقاييس التقييم المستخدمة في هذه التجارب. إذ تقيّم جميع التجارب النموذج بناءً على الدقة (ACC) والاستدعاء والإحكام ودرجة F1. ولمسائل التصنيف الثنائي ومتعدد الفئات، تُعدّ الدقة مقياس الأداء الأكثر شيوعًا. ويقيس معدل دقة نظام كشف التسلل مدى دقة كشفه لحركة الشبكة العادية أو غير العادية [13]. ومعدل الإيجابيات الحقيقية (TPR) هو نسبة شذوذ الشبكة المتوقعة بشكل صحيح إلى العدد الإجمالي لشذوذ الشبكة. ويُسمى TPR الاستدعاء أو الحساسية. ومعدل الإحكام مؤشر على الدقة، ويشير إلى نسبة عدد الحالات الإيجابية المصنفة بشكل صحيح من قبل المصنّف إلى عدد الحالات الإيجابية. ودرجة F1 هي المتوسط التوافقي المرجح للإحكام والاستدعاء، وهي فعّالة للغاية لمشكلة التصنيف مختل التوازن.</p>
@@ -160,15 +160,15 @@ window.i18n = {
   <section>
     <h2>4. النتائج والتحليل</h2>
     <p>في هذا القسم، نعرض النتائج العددية لتجاربنا في كشف الهجمات عبر نُهج موازنة مجموعات البيانات المختلفة، كما ذُكر في القسم الفرعي السابق. والهدف الرئيسي من هذا القسم هو تقديم الإجابات عن أسئلة البحث. وقد ناقشنا تفاصيل الدراسة، بما فيها مقاييس التقييم المستخدمة والنتيجة. واستخدمنا نموذج CNN-LSTM لتصنيف الهجمات في بيانات شبكة سكادا للإجابة عن أسئلة البحث.</p>
-    <p>4.1. نتائج مجموعات البيانات المختلة التوازن</p>
+    <h3>4.1. نتائج مجموعات البيانات المختلة التوازن</h3>
     <p>بدايةً، قارنّا أداء مجموعات البيانات دون استخدام أي استراتيجية موازنة. إذ قُسّمت مجموعات البيانات إلى مجموعتين للتصنيف الثنائي: حميدة وهجوم؛ ويوضح ذلك الجدول 1. ويعرض الجدول 2 القيم الدقيقة لمقاييس التقييم، وهي الدقة والإحكام والاستدعاء ودرجة F1. وفي مجموعة موريس لبيانات الطاقة، كانت الدقة أعلى عندما أُزيلت الخصائص التي تحتوي على نفس القيمة في أكثر من 70% من المثيلات. ومن ناحية أخرى، ظلت دقة مجموعة بيانات CICIDS2017 ثابتة مع عتبات مختلفة. غير أن الدقة ليست أفضل مقياس لتقييم الأداء في سيناريوهات كشف التسلل مع مجموعة بيانات مختلة التوازن. ولأن جزءًا كبيرًا من بيانات التدريب حركة عادية، فإن الخوارزميات تنحاز نحو تقدير جميع البيانات على أنها عادية وتتجاهل النسبة الضئيلة من أحداث الهجوم [8].</p>
     <p>الجدول 1. التصنيف الثنائي باستخدام CNN-LSTM.</p>
     <p>مجموعة البيانات | عدد السجلات | نوع السجلات | عدد الفئات | موريس للطاقة | 72,073 | عادي وهجوم | 2 | CICIDS2017 | 1,161,344 | عادي وهجوم | 2</p>
     <p>الجدول 2. مقاييس التقييم لمجموعات البيانات غير المتوازنة.</p>
     <p>التقنية | الدقة ACC | الإحكام | الاستدعاء | درجة F1 | موريس للطاقة | 73.63 | 73.22 | 74.84 | 58.06 | CICIDS2017 | 98.42 | 98.03 | 98.12 | 98.44</p>
     <p>مقاييس أداء CICIDS2017 أفضل بكثير من مقاييس مجموعة موريس للطاقة، بنحو 97% و75% لدرجتي F1. وبعد مقارنة أربع قيم لعتبة التباين، واصلنا بحثنا باستخدام عتبة 70%.</p>
-    <p>4.2. نتائج مجموعات البيانات المتوازنة</p>
-    <p>4.2.1. أخذ العينات الناقص</p>
+    <h3>4.2. نتائج مجموعات البيانات المتوازنة</h3>
+    <h3>4.2.1. أخذ العينات الناقص</h3>
     <p>كانت المرحلة الثانية من تجربتنا أخذ عينات من البيانات باستخدام تقنيات أخذ العينات الناقص، بموازنة مجموعة CIC-IDS2017 بدايةً بأخذ العينات الناقص العشوائي وCNN-LSTM. وحُدّد اختيار الخصائص بقيمة ANOVA F، التي اختارت أعلى درجة. ووُزنت مجموعة البيانات باستخدام خوارزميات أخذ العينات الناقص، مثل أخذ العينات الناقص العشوائي (RUS)، والاختيار أحادي الجانب، وخوارزميات القريب الأدنى. ثم قُسّمت البيانات إلى مقطعي تدريب واختبار بتقسيم 70:30. ودُرّب نموذج CNNLSTM بمجموعات بيانات متوازنة.</p>
     <p>تُعرض نتائج موازنة مجموعة موريس لبيانات الطاقة في الجدول 3. إذ خُفّضت فئة الهجوم بنسبة 35.3 بالمائة عند استخدام أخذ العينات الناقص العشوائي. وخفّض نهج الاختيار أحادي الجانب فئة الأغلبية بنسبة 2.3 بالمائة فقط. وحققت طريقة القريب الأدنى أفضل النتائج، إذ خفّضت فئة الهجوم إلى النصف. ويعرض الجدول 4 نتيجة التصنيف الثنائي باستخدام مجموعة موريس للطاقة المتوازنة. ورغم أن أخذ العينات الناقص العشوائي أنتج درجة F1 أكبر من الخوارزميات الأخرى، فإن نهج القريب الأدنى أنتج درجة F1 أعلى، وهو المقياس الرئيسي في بحثنا. وتحسّن الأداء بنسبة 9 بالمائة مقارنة بمجموعة البيانات غير المتوازنة. إذ تبلغ درجة F1 لمجموعة البيانات غير المتوازنة 57% بينما تبلغ درجة F1 لمجموعة البيانات المتوازنة 66%.</p>
     <p>الجدول 3. موازنة مجموعة موريس لبيانات الطاقة بأخذ العينات الناقص.</p>
@@ -180,7 +180,7 @@ window.i18n = {
     <p>التقنية | قبل | بعد | عادي | هجوم | عادي | هجوم | أخذ العينات الناقص العشوائي | 652,757 | 218,251 | 250,000 | 218,251 | الاختيار أحادي الجانب | 652,757 | 218,251 | 648,519 | 218,251 | القريب الأدنى | 652,757 | 218,251 | 291,001 | 218,251</p>
     <p>الجدول 6. مقاييس التقييم لمجموعة بيانات CICIDS2017 مع أخذ العينات الناقص.</p>
     <p>التقنية | الدقة ACC | الإحكام | الاستدعاء | درجة F1 | عشوائي | 96.65 | 94 | 98 | 96 | الاختيار أحادي الجانب | 97.34 | 96.62 | 98.04 | 97.67 | القريب الأدنى | 99.25 | 99.44 | 99.25 | 99.34</p>
-    <p>4.2.2. أخذ العينات الزائد</p>
+    <h3>4.2.2. أخذ العينات الزائد</h3>
     <p>يصف هذا القسم التجربة الثالثة، التي استخدمت فقط نُهج أخذ العينات الزائد لموازنة مجموعات البيانات. وكانت الخوارزميات المستخدمة لموازنة البيانات هي أخذ العينات الزائد العشوائي (ROS)، وتقنية أخذ العينات الزائد للأقلية الاصطناعية (SMOTE)، وأخذ العينات الاصطناعية التكيفية (ADASYN). وكانت الخطوات المتبقية كما هي مفصلة في القسم 3.2.</p>
     <p>يعرض الجدول 7 النتائج لمجموعة موريس لبيانات الطاقة؛ وباستخدام ROS، تضاعف حجم فئة الأقلية. وتُفرط SMOTE في أخذ العينات من الفئة العادية، مما يؤدي إلى مجموعة بيانات متوازنة تقريبًا. وكان أداء ADASYN جيدًا عند الإفراط في أخذ العينات من فئة الأقلية لكنه لم يكن مثاليًا. ومن حيث الأداء، فإن دقة جميع الخوارزميات حوالي 71%. ويظهر الفرق في المقاييس الأخرى؛ فعلى سبيل المثال، كانت خوارزمية SMOTE الأفضل في درجة F1، مسجلة 64%؛ وتُعرض النتائج التفصيلية في الجدول 8.</p>
     <p>الجدول 7. موازنة مجموعة موريس لبيانات الطاقة بأخذ العينات الزائد.</p>
@@ -192,7 +192,7 @@ window.i18n = {
     <p>التقنية | قبل | بعد | عادي | هجوم | عادي | هجوم | عشوائي | 652,757 | 218,251 | 652,757 | 476,512 | SMOTE | 652,757 | 218,251 | 652,757 | 522,205 | ADASYN | 652,757 | 218,251 | 652,757 | 457,547</p>
     <p>الجدول 10. مقاييس التقييم لمجموعة بيانات CICIDS2017 مع أخذ العينات الزائد.</p>
     <p>التقنية | الدقة ACC | الإحكام | الاستدعاء | درجة F1 | عشوائي | 99.63 | 99.04 | 99.78 | 99.41 | SMOTE | 99.47 | 99.43 | 99.49 | 99.46 | ADASYN | 93.62 | 92.37 | 99.18 | 93.25</p>
-    <p>4.2.3. أخذ العينات الهجين</p>
+    <h3>4.2.3. أخذ العينات الهجين</h3>
     <p>وُزنت مجموعات البيانات في التجربة الرابعة والأخيرة باستخدام مزيج من أساليب أخذ العينات الناقص والزائد. وكما هو موضح في الجدول 11، بالنسبة لمجموعة موريس لبيانات الطاقة، كانت الخوارزمية المقترنة الأولى هي SMOTE والقريب الأدنى. ونجح هذا الأسلوب في موازنة مجموعة موريس لبيانات الطاقة. وتُعرض القيم التفصيلية لمقاييس التقييم في الجدول 12. وفي مجموعة موريس لبيانات الطاقة، انخفضت الدقة بشكل كبير من 75% إلى 59% فقط.</p>
     <p>الجدول 11. موازنة مجموعة موريس لبيانات الطاقة بأخذ العينات الهجين.</p>
     <p>التقنية | قبل | بعد | عادي | هجوم | عادي | هجوم | SMOTE والقريب الأدنى | 15,471 | 38,583 | 27,008 | 31,774 | ADASYN والقريب الأدنى | 15,471 | 38,583 | 33,252 | 23,277</p>
@@ -262,7 +262,7 @@ window.i18n = {
   <section>
     <h2>3. Methodology</h2>
     <p>This section provides the steps needed to answer the research questions and to achieve the goal of this paper, which is to understate the impact of datasets imbalance on the development of IDS in SCADA systems. This section is organized as follows: firstly, training the CNN-LSTM with imbalanced datasets; secondly, training the model with balanced training data; thirdly, a brief description of the datasets used in this paper; and finally, the experiment environment and settings are discussed.</p>
-    <p>3.1. CNN-LSTM with Imbalanced Datasets</p>
+    <h3>3.1. CNN-LSTM with Imbalanced Datasets</h3>
     <p>Figure 1 shows the flow of this experiment. The unbalanced SCADA datasets were adjusted using the MinMaxScaler with 70% of the data used for training and 30% for testing. This experiment consists of three steps, which are as follows:</p>
     <p>1. Dataset preprocessing. In this step, categorical features are converted to numerical features. The data values are then normalized between 0 and 1;</p>
     <p>2. Training and testing. The CNN-LSTM model is developed, and the best parameters for training the dataset are chosen;</p>
@@ -271,7 +271,7 @@ window.i18n = {
     <p>xi = (xi − Min)/(Max − Min) (1)</p>
     <p>Any instance that contained missing values was removed as well as any feature with the same value for more than 80% of all records.</p>
     <p>Figure 1. The flowchart of training the CNN-LSTM model with imbalanced data.</p>
-    <p>3.2. CNN-LSTM with Balanced Datasets</p>
+    <h3>3.2. CNN-LSTM with Balanced Datasets</h3>
     <p>Figure 2 illustrates the flowchart of balancing the datasets and training the model. In Experiments 2, 3, and 4, the dataset was divided based on its majority and minority classes. To balance the dataset, the majority class was undersampled and the minority class was oversampled. In undersampling, there are three techniques:</p>
     <p>• Methods that select records to keep, such as near miss under sampling and condensed nearest neighbor rule for undersampling;</p>
     <p>• Methods that select instances to delete, including Tomek links for undersampling and edited nearest neighbors rule for undersampling;</p>
@@ -283,7 +283,7 @@ window.i18n = {
     <p>• Borderline oversampling with SVM;</p>
     <p>• Adaptive synthetic sampling (ADASYN).</p>
     <p>Figure 2. The flowchart of balancing the datasets and training the CNN-LSTM model with balanced data.</p>
-    <p>3.3. Datasets Description</p>
+    <h3>3.3. Datasets Description</h3>
     <p>The Morris power dataset is imbalanced, as shown in Figure 3, which shows the class distribution in the dataset. To understand the dataset, principal component analysis (PCA) was used to visualize the data. From the visualization, we can determine whether a clear pattern can be seen and if so, determine which ML/DL model is most appropriate. The output of the PCA can provide a clear picture of the overall dataset.</p>
     <p>Although PCA reduces the dimensionality of the dataset, hence losing some data. It simply groups together features that are strongly correlated. We need an accuracy of approximately 70% to understand the overall dataset; we do not need to see every street to know the city.</p>
     <p>The original dataset contains 129 features. First, the data were cleaned by removing columns that had low variance. There were 36 columns with the same data across 80% of the rows, which would not contribute to the model performance. The SCADA dataset was also checked for any missing values. Using PCA, the remaining 93 features were reduced to 6 principal components. The first two principal components are visualized in Figure 4; it shows that there is no distinct boundary, and therefore it needs a more complicated model, such as a neural network, to define these boundaries. The first principal component represents around 27% of the data, and the 6th principal component represents only 3.47%. It is understood that these components represent around 71% of the data, but we do not need to see all 100% of the data to see a pattern.</p>
@@ -291,7 +291,7 @@ window.i18n = {
     <p>Figure 4. The result of conducting principal component analysis (PCA) on the Morris power Ddataset.</p>
     <p>The Canadian Cyber Security Institute collected and assembled the CICIDS2017 dataset with the help of the B-Profile system at the end of 2017 [16]. The dataset contains 2,830,473 network traffic samples, with benign traffic accounting for 80.30 percent and attack traffic accounting for 19.70 percent. The categories include the most prevalent attacks, such as DoS, DDoS, Botnet, PortScan, web attacks, etc. The dataset collects 84 features from the generated network traffic, with the multiclass label being the last column. Furthermore, compared to publicly available datasets from 1998 to 2016, this dataset entirely fits the 11 performance evaluation criteria. The CICIDS2017 dataset is divided similarly to the UNSW-NB15 dataset. Figure 5 depicts the CICIDS2017 data distribution for each class.</p>
     <p>Figure 5. The class distribution in the CICIDS2017 dataset.</p>
-    <p>3.4. Experiment Settings</p>
+    <h3>3.4. Experiment Settings</h3>
     <p>Four experiments were conducted to determine the effect of dataset imbalance. In the first one, CNN-LSTM detected intrusions using imbalanced data. In the second experiment, the data were balanced using undersampling only. The model was trained with balanced data using an oversampling approach in the third experiment. A hybrid balancing technique was used in the fourth experiment, undersampling the majority class and oversampling the minority class. Next, the CNN-LSTM model was used to detect anomalies in the dataset.</p>
     <p>Google Colab was used for these experiments because it is easy to use and provides GPU access to improve the model’s training. Average values were reported for each experiment after it was conducted several times. The deep learning model was built with the TensorFlow, Pandas, and Keras frameworks. The measures we used to assess the performance of these experiments are described in the next section.</p>
     <p>The evaluation metrics used in these experiments are briefly discussed in this section. All experiments evaluate the model based on accuracy (ACC), recall, precision, and F1score. For binary and multiclass classification problems, accuracy is the most common performance metric. An IDS accuracy rate measures how accurately it detects normal or abnormal network traffic [13]. The true positive rate (TPR) is the ratio of correctly predicted network anomalies and the total number of network anomalies. The TPR is called recall or sensitivity. The precision rate is an indicator of accuracy, which indicates the proportion of the number of positive cases correctly classified by the classifier to the number of positive cases. The F1-score is the weighted harmonic average of precision and recall, which is quite effective for the imbalanced classification problem.</p>
@@ -299,15 +299,15 @@ window.i18n = {
   <section>
     <h2>4. Results and Analysis</h2>
     <p>In this section, we present the numerical results of our experiments in detecting the attacks through different dataset-balancing approaches, as mentioned in the previous subsection. The main goal of this section is to provide the answers to the research questions. We discussed the details of the study, including the evaluation metrics used and the outcome. We used the CNN-LSTM model to classify attacks in SCADA network data to answer the research questions.</p>
-    <p>4.1. Results of the Imbalanced Datasets</p>
+    <h3>4.1. Results of the Imbalanced Datasets</h3>
     <p>Initially, we compared dataset performance without employing any balancing strategy. The datasets were divided into two groups for binary classification: benign and attack; this is illustrated in Table 1. Table 2 presents the exact values for the evaluation metrics, which are the accuracy, precision, recall, and F1-score. In the Morris power dataset, the accuracy was the highest when the features containing the same value in more than 70% of the instances were removed. On the other hand, the accuracy of the CICIDS2017 dataset remained constant with different thresholds. However, accuracy is not the best measure to evaluate performance in intrusion detection scenarios with an imbalanced dataset. Because a large portion of training data is regular traffic, the algorithms are skewed toward estimating all data as usual and disregarding the small percentage of attack events [8].</p>
     <p>Table 1. The binary classification with CNN-LSTM.</p>
     <p>Dataset | No. of Records | Type of Records | No. of Classes | Morris Power | 72,073 | Normal and Attack | 2 | CICIDS2017 | 1,161,344 | Normal and Attack | 2</p>
     <p>Table 2. Evaluation metrics for the unbalanced datasets.</p>
     <p>Technique | ACC | Precision | Recall | F1-Score | Morris Power | 73.63 | 73.22 | 74.84 | 58.06 | CICIDS2017 | 98.42 | 98.03 | 98.12 | 98.44</p>
     <p>The CICIDS2017 performance metrics are much better than those of the Morris power dataset, with approximately 97% and 75% for F1-scores. After comparing four values for the variance threshold, we continued our research using the threshold of 70%.</p>
-    <p>4.2. Results of the Balanced Datasets</p>
-    <p>4.2.1. Undersampling</p>
+    <h3>4.2. Results of the Balanced Datasets</h3>
+    <h3>4.2.1. Undersampling</h3>
     <p>The second phase of our experiment was to sample the data using undersampling techniques, initially, balancing the CIC-IDS2017 dataset with random undersampling and CNN-LSTM. The selection of features was determined by the ANOVA F-value, which selected the highest score. The dataset was balanced using undersampling algorithms, such as the random undersampler (RUS), one-sided selection, and near miss algorithms. The data were then divided into training and testing segments with a 70:30 split. The CNNLSTM model was trained with balanced datasets.</p>
     <p>The results of balancing the Morris power dataset are shown in Table 3. The attack class was cut by 35.3 percent when a random undersampler was used. The one-sided selection approach reduced the majority class by only 2.3 percent. The near miss method produced the best results, reducing the attack class by half. Table 4 shows the binary classification result using the balanced Morris Power dataset. Although the random undersampler produced a greater F1-score than the other algorithms, the near miss approach produced a higher F1-score, which is the primary metric in our research. The performance improved by 9 percent compared to the unbalanced dataset. The unbalanced dataset has an F1-score of 57% while the balanced dataset has an F1-score of 66%.</p>
     <p>Table 3. Balancing Morris power dataset with undersampling.</p>
@@ -319,7 +319,7 @@ window.i18n = {
     <p>Technique | Before | After | Normal | Attack | Normal | Attack | Random Under Sampling | 652,757 | 218,251 | 250,000 | 218,251 | One Sided Selection | 652,757 | 218,251 | 648,519 | 218,251 | Near Miss | 652,757 | 218,251 | 291,001 | 218,251</p>
     <p>Table 6. Evaluation metrics for the CICIDS2017 dataset with undersampling.</p>
     <p>Technique | ACC | Precision | Recall | F1-Score | Random | 96.65 | 94 | 98 | 96 | One Sided Selection | 97.34 | 96.62 | 98.04 | 97.67 | Near Miss | 99.25 | 99.44 | 99.25 | 99.34</p>
-    <p>4.2.2. Oversampling</p>
+    <h3>4.2.2. Oversampling</h3>
     <p>This section describes the third experiment, which only used oversampling approaches to balance the datasets. Random oversampler (ROS), the synthetic minority oversampling technique (SMOTE), and adaptive synthetic sampling were the algorithms used to balance the data (ADASYN). The remaining steps were the same as detailed in Section 3.2.</p>
     <p>Table 7 displays the outcomes for the Morris power dataset; employing ROS, the minority class doubled in size. SMOTE oversamples the normal class, resulting in a nearly balanced dataset. ADASYN performed well when oversampling the minority category but did not perform optimally. In terms of performance, the accuracy of all algorithms is around 71%. The difference is evident in the other metrics; for example, the SMOTE algorithm performed best in the F1-score, scoring 64%; the detailed findings are shown in Table 8.</p>
     <p>Table 7. Balancing Morris power dataset with oversampling.</p>
@@ -331,7 +331,7 @@ window.i18n = {
     <p>Technique | Before | After | Normal | Attack | Normal | Attack | Random | 652,757 | 218,251 | 652,757 | 476,512 | SMOTE | 652,757 | 218,251 | 652,757 | 522,205 | ADASYN | 652,757 | 218,251 | 652,757 | 457,547</p>
     <p>Table 10. Evaluation metrics for the CICIDS2017 dataset with oversampling.</p>
     <p>Technique | ACC | Precision | Recall | F1-Score | Random | 99.63 | 99.04 | 99.78 | 99.41 | SMOTE | 99.47 | 99.43 | 99.49 | 99.46 | ADASYN | 93.62 | 92.37 | 99.18 | 93.25</p>
-    <p>4.2.3. Hybrid Sampling</p>
+    <h3>4.2.3. Hybrid Sampling</h3>
     <p>The datasets were balanced in the fourth and final experiment using a combination of undersampling and oversampling methods. As shown in Table 11, for the Morris power dataset, the first coupled algorithm was SMOTE and near miss. This method succeeded in balancing the Morris power dataset. The detailed values for the evaluation metrics are provided in Table 12. In the Morris power dataset, accuracy significantly reduced from 75% to only 59%.</p>
     <p>Table 11. Balancing Morris power dataset with hybrid sampling.</p>
     <p>Technique | Before | After | Normal | Attack | Normal | Attack | SMOTE and Near Miss | 15,471 | 38,583 | 27,008 | 31,774 | ADASYN and Near Miss | 15,471 | 38,583 | 33,252 | 23,277</p>

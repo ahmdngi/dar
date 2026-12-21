@@ -324,6 +324,14 @@ nav .nav-links a:hover { color: var(--accent-2); text-decoration: none; }
   padding-left: 1.5rem;
 }
 .paper-view .paper-body .ref-section li { margin-bottom: 0.5rem; }
+/* Long unbroken URLs (e.g. in .refs) must wrap inside their column; scoped
+   to refs/list items so body prose metrics are untouched. `overflow-wrap:
+   anywhere` (not `word-break: break-word`) breaks a token only when it would
+   overflow, and unlike word-break: break-word it does not force mid-word
+   breaks in hyphenated prose -- break opportunities still fall at soft
+   hyphens normally, and anywhere only engages for tokens that do not fit. */
+.paper-view .refs, .paper-view .paper-body .ref-section ol, .paper-view .paper-body .ref-section ul { overflow-wrap: anywhere; }
+.paper-view .refs li, .paper-view .paper-body .ref-section li a { overflow-wrap: anywhere; }
 .paper-view .paper-body .ref-section li a { color: var(--accent-2); }
 .paper-view .side-by-side {
   display: grid;
