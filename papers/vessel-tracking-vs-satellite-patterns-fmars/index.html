@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقارنة الأنماط المكانية للسفن البحرية بين بيانات تتبع السفن وصور الأقمار الصناعية — DAR</title>
+<meta name="description" content="Comparing spatial patterns of marine vessels between vessel-tracking data and satellite imagery">
+<link rel="canonical" href="https://dararchive.com/papers/vessel-tracking-vs-satellite-patterns-fmars/">
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+window.i18n = {
+  ar: {
+    nav_browse: "تصفح",
+    nav_search: "بحث",
+    nav_submit: "تقديم"
+  },
+  en: {
+    nav_browse: "Browse",
+    nav_search: "Search",
+    nav_submit: "Submit"
+  }
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.ar { direction: rtl; }
+.en { direction: ltr; }
+
+/* Comparison mode */
+.compare-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.compare-section:last-child { border-bottom: none; }
+.compare-ar { direction: rtl; }
+.compare-en { direction: ltr; }
+.compare-section .section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .compare-section { grid-template-columns: 1fr; }
+}
+.paper-body figure { margin: 1.25rem 0; }
+.paper-body figcaption { font-size: 0.85rem; color: var(--text-2); margin-bottom: 0.5rem; line-height: 1.6; }
+.paper-body .table-note { font-size: 0.8rem; color: var(--text-2); margin-top: 0.5rem; line-height: 1.5; }
+.ar th, .ar td { text-align: right; }
+.paper-body .refs { list-style: none; padding-left: 0; font-size: 0.82rem; color: var(--text-2); line-height: 1.6; }
+.paper-body .refs li { margin-bottom: 0.65rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../../" class="logo">
+    <img src="../../assets/logo.png" alt="DAR" style="height:32px;width:auto;vertical-align:middle">
+    <small>Arabic Research Archive</small>
+  </a>
+  <div class="nav-links">
+    <a href="../../" data-i18n="nav_browse">Browse</a>
+    <a href="../../search.html" data-i18n="nav_search">Search</a>
+    <a href="../../submit.html" data-i18n="nav_submit">Submit</a>
+    <a href="https://github.com/ahmdngi/dar" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="container paper-view">
+
+<div class="paper-header">
+  <h1 dir="ltr">Comparing spatial patterns of marine vessels between vessel-tracking data and satellite imagery</h1>
+  <h2 dir="rtl" style="font-family:'Amiri',serif;font-size:1.2rem;color:var(--accent-2);margin-top:0.5rem;line-height:1.5">مقارنة الأنماط المكانية للسفن البحرية بين بيانات تتبع السفن وصور الأقمار الصناعية</h2>
+
+  <div class="paper-meta">
+    <span>👤 Shinnosuke Nakayama, WenXin Dong, Richard G. Correro, Elizabeth R. Selig, Colette C.C. Wabnitz, Trevor J. Hastie, Jim Leape, Serena Yeung, Fiorenza Micheli</span>
+    <span>📄 Frontiers in Marine Science 2023 · Vol. 9, 1076775</span>
+    <span>🔗 <a href="https://doi.org/10.3389/fmars.2022.1076775">10.3389/fmars.2022.1076775</a></span>
+    <span class="license-badge">✓ CC BY 4.0</span>
+  </div>
+
+  <div class="lang-toggle" dir="ltr">
+    <button class="active" onclick="setLang('ar')" id="toggle-ar">🇸🇦 العربية</button>
+    <button onclick="setLang('en')" id="toggle-en">🇬🇧 English</button>
+    <button onclick="setLang('both')" id="toggle-both">⇄ <span class="tog-label-side">Side by Side</span></button>
+    <button onclick="setLang('compare')" id="toggle-compare">⇌ <span class="tog-label-compare">Compare Sections</span></button>
+  </div>
+</div>
+
+<div id="paper-content" class="paper-body">
+
+<!-- ==================== ARABIC ==================== -->
+<div class="lang-content ar active">
+  <section>
+    <h2 dir="rtl">الملخص</h2>
+    <p>يُعد رصد الاستخدام البحري أمراً جوهرياً للإدارة الفعّالة، غير أنه بالغ الصعوبة، ولا سيما في المواضع التي تكون فيها القدرات والموارد محدودة. ولتجاوز هذه القيود، برزت صور الأقمار الصناعية بوصفها أداة واعدة لرصد أنشطة السفن البحرية التي يصعب ملاحظتها عبر بيانات تتبع السفن المتاحة للجمهور. بيد أن التوسع في استخدام صور الأقمار الصناعية يعوقه غياب فهم واضح لمواضع وأوقات إضافتها لمعلومات جديدة إلى بيانات تتبع السفن القائمة. وهنا، نعرض إطاراً تحليلياً يهدف إلى (1) الكشف الآلي عن السفن البحرية في صور الأقمار الصناعية البصرية باستخدام التعلم العميق و(2) المقارنة الإحصائية للتوزيعات الجغرافية المكانية للسفن مع بيانات تتبع السفن. وبوصفه إثباتاً للمفهوم، طبّقنا إطارنا على المناطق الساحلية في بيرو، حيث تسود السفن غير المزودة بنظام المعلومات الآلي (AIS). إن التقدير الكمي للفروق في المعلومات المكانية بين مجموعات بيانات متباينة — صور الأقمار الصناعية وبيانات تتبع السفن — يمنح رؤى حول تحيزات كل مجموعة بيانات وإمكانات اكتساب معرفة إضافية عبر تكامل البيانات. وترسي دراستنا الأساس لفهم الكيفية التي يمكن بها لصور الأقمار الصناعية أن تكمل بيانات تتبع السفن القائمة من أجل تحسين الرقابة البحرية والعناية الواجبة.</p>
+    <p>الكلمات المفتاحية: نظام المعلومات الآلي (AIS)، الكشف الآلي عن السفن، تكامل البيانات، التعلم العميق، إدارة مصايد الأسماك، عملية كوكس اللوغاريتمية-الغاوسية، صور الأقمار الصناعية، الإحصاء المكاني</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المقدمة</h2>
+    <p>توفر المعلومات الجغرافية المكانية عن السفن البحرية رؤى قوية يمكن توظيفها في المراقبة البحرية لتعزيز الأمن القومي، والسلامة في البحر، وإدارة مصايد الأسماك، والرصد البيولوجي. ويتمثل أحد المصادر المتاحة على نطاق واسع لمثل هذه المعلومات في بيانات تتبع السفن المعتمدة على الأقمار الصناعية والمُجمَّعة عبر نظام التعريف الآلي (AIS). وقد صُمِّم هذا النظام في الأصل لتجنب اصطدام السفن، وتُلزَم السفن التي تتجاوز أحجاماً محددة (على سبيل المثال، نحو 20 m في الولايات المتحدة و15 m في الاتحاد الأوروبي) وتقوم برحلات دولية ببث مواقعها الجغرافية إلى نظام AIS ‏(International Maritime Organization, 2015). وبفضل تغطيتها المكانية والزمنية الواسعة، طُبِّقت بيانات AIS بنجاح في جوانب شتى من الرصد البحري، مثل أنشطة الصيد العالمية في أعالي البحار (Kroodsma et al., 2018)، وكشف الشذوذ في سلوك السفن (Zhen et al., 2017)، وحفظ الكائنات الحية (Guzman et al., 2013; Queiroz et al., 2019; Womersley et al., 2022).</p>
+    <p>على الرغم من انتشارها الواسع، تنطوي بيانات AIS على قيود جوهرية في مجال المراقبة البحرية. أولاً، يعاني نظام AIS من تداخل شديد في الإشارات عندما تبث سفن كثيرة جداً إشاراتها في موقع واحد (Eriksen et al., 2006)، مما يجعل من المتعذر التمييز بين المناطق عالية الكثافة والمناطق منخفضة الكثافة. ثانياً، لا تُلزَم السفن التي تقوم برحلات محلية أو ذات الأحجام الصغيرة ببث إشارات AIS، مما يوجه معرفتنا بالاستخدام البحري تحيزاً نحو السفن الكبيرة في أعالي البحار. وعلى الرغم من المساهمة الكبيرة لمصايد الأسماك صغيرة النطاق في صيد المأكولات البحرية (Mills et al., 2011)، وأهميتها لسبل العيش والتغذية (Short et al., 2021)، واحتمال تسببها في آثار بيئية عبر الصيد العرضي أو الصيد الجائر (Peckham et al., 2007)، فإن الانتقائية الحجمية لبيانات AIS تستبعد مصايد الأسماك صغيرة النطاق إلى حد كبير، مما يحد من فهمنا لجهدها على المستوى العالمي. وأخيراً، يمكن للسفن التحايل على النظام عبر إيقاف تشغيل أجهزة إرسال AIS على متنها (Welch et al., 2022) أو عبر انتحال مواقعها أو هوياتها (Katsilieris et al., 2013)، مما يجعل AIS أقل ملاءمة لكشف السلوك غير المشروع (انظر Balduzzi et al., 2014 لمزيد من التفاصيل حول التهديدات الموجهة إلى AIS). وبالنسبة لسفن الصيد التجارية، تفرض العديد من الدول نظام رصد السفن (VMS) لتتبع المواقع الجغرافية للسفن المسجلة لديها عبر الأقمار الصناعية، غير أن الحكومات الوطنية تتولى إدارة هذه البيانات وغالباً لا تتيحها للجمهور. وتشير القيود المرتبطة بهذه البيانات إلى الحاجة إلى بيانات إضافية لتكملة بيانات تتبع السفن من أجل فهم أكثر اكتمالاً لديناميكيات السفن.</p>
+    <p>وقد دفعت الرغبة في تجاوز قيود البيانات الحالية إلى مزيد من الاستكشاف للإمكانات التي تتيحها صور الأقمار الصناعية. وأكثرها شيوعاً هي صور رادار الفتحة التركيبية (SAR) ‏(Pichel and Clemente-Colón, 2000; Bovenga et al., 2014; Snapir et al., 2019)، التي تستخدم راداراً ماسحاً بالحزمة لالتقاط الصور بمعزل عن ظروف الإضاءة والغطاء السحابي. وقد أخذت الصور البصرية تبرز بديلاً لصور SAR بفضل دقتها المكانية الأعلى، وتحديثها الأكثر تواتراً، وتغطيتها الجغرافية المكانية الأوسع، وسهولة الوصول إليها مقارنةً ببيانات SAR ‏(Kanjir et al., 2018). ومع أن صور الأقمار الصناعية البصرية يمكن أن تكمل بيانات تتبع السفن القائمة بتوفير معلومات إضافية، فإن استخدامها في المراقبة البحرية يواجه قيدين رئيسيين. يتمثل الأول في صعوبة تصنيف أنواع السفن (مثل سفن الصيد، وقوارب النزهة، وسفن الركاب، وسفن الشحن، والناقلات) عند دقات الصور النموذجية (على سبيل المثال، 3 m لكل بكسل)، مما يعوق تطبيقها في مجالات بحثية محددة. ويتمثل القيد الآخر في عدم القدرة على تتبع حركة السفن واستنتاج أنشطتها نظراً لانخفاض معدلات التحديث (على سبيل المثال، مرة واحدة يومياً).</p>
+    <p>ويمكن التخفيف من قيود كلٍّ من بيانات تتبع السفن وصور الأقمار الصناعية من خلال تكامل البيانات. وفي الكشف عن السفن القائم على الصور، غالباً ما يُستخدَم تكامل البيانات لتعزيز التغطية الجغرافية المكانية ودقة الكشف عبر مطابقة السفن مع بيانات تتبع السفن عن طريق الاستيفاء (Brekke et al., 2008; Jubelin and Khenchaf, 2014; Mazzarella et al., 2015). ويسهم هذا النهج في تقدير مدى انتشار السفن «المظلمة» العاملة دون إشارات AIS ‏(Hsu et al., 2019; Kurekin et al., 2019)، أو تحديد سفن الصيد العاملة بصورة غير قانونية داخل المناطق الاقتصادية الخالصة (EEZs) الأجنبية (Park et al., 2020a). غير أنه على خلاف تنامي شعبية تكامل البيانات، لم تُستخدَم صور الأقمار الصناعية بعد لتكملة المعلومات الجغرافية المكانية بحيث تشمل الكشف عن السفن الصغيرة التي لا تبث إشارات AIS، أو للقياس الكمي للتفاعلات (مثل التداخل المكاني في مناطق الصيد) بين الأساطيل الصناعية ومصايد الأسماك صغيرة النطاق، على سبيل المثال. ولتمكين استخدام أوسع لصور الأقمار الصناعية في المراقبة البحرية، من المهم فهم ماهية المعلومات التي يمكن أن تضيفها صور الأقمار الصناعية إلى بيانات تتبع السفن القائمة.</p>
+    <p>في هذه الدراسة، نقدم إطاراً تحليلياً لتقييم إمكانات صور الأقمار الصناعية في تكملة بيانات تتبع السفن القائمة. وعلى وجه التحديد، نوضح (1) نهجاً بالتعلم العميق للكشف عن السفن في صور الأقمار الصناعية البصرية و(2) طريقة إحصائية لمقارنة توزيعات السفن المكتشفة في صور الأقمار الصناعية مع بيانات AIS بغية تقييم القيمة المضافة لصور الأقمار الصناعية. وبوصفه إثباتاً للمفهوم، طبّقنا هذا الإطار التحليلي على ميناءين في بيرو واستكشفنا الرؤى الجديدة المتولدة عبر تكامل البيانات.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المنهجية</h2>
+    <h3 dir="rtl">بيانات صور الأقمار الصناعية</h3>
+    <p>استُقيت الصور التي التقطتها أقمار PlanetScope الصناعية من Planet ‏(www.planet.com). وقمنا بتنزيل مشاهد فضائية من أكثر من 40 موقعاً على الساحل البيروفي خلال الفترة من 2016 إلى 2021. وكل مشهد هو صورة RGB-NIR بدقة 3 m لكل بكسل، وبنسبة غطاء سحابي أقل من 3%. وعالجنا البيانات عبر قصّ مناطق اليابسة يدوياً وتقسيم كل مشهد إلى شبكة من صور RGB بأبعاد 299 × 299 × 3. بعد ذلك، أنشأنا مجموعة بياناتنا الخاصة لتدريب النموذج الموصوف أدناه واختباره من خلال توسيم مربعات الإحاطة للسفن يدوياً. ومع أن عدة مجموعات بيانات لصور السفن متاحة في المجال العام (Gallego et al., 2018; Kaggle, 2018)، فإن الصور التي عملنا عليها كانت بدقة أقل، وإضاءة أضعف، واحتوت على سفن أصغر حجماً. لذلك، اخترنا إنشاء مجموعة بياناتنا الخاصة لتحسين أداء النموذج (Quinonero-Candela et al., 2008). وانتهينا إلى 308 صور تحتوي على سفينة واحدة على الأقل و11,538 صورة لا تحتوي على أي سفن. وفي المجموع، كان هناك 3,046 حالة سفينة في مجموعة البيانات.</p>
+
+    <h3 dir="rtl">نموذج الكشف الآلي عن السفن</h3>
+    <p>لتحديد مواقع السفن آلياً في صور الأقمار الصناعية، استخدمنا Faster R-CNN ‏(Ren et al., 2015) بعمود فقري ResNet-50 ‏(He et al., 2016) مُدرَّب مسبقاً على مجموعة بيانات صور COCO ‏(Lin et al., 2014). وقد اخترنا Faster R-CNN لكونه أحد أحدث نماذج التعلم العميق المتقدمة لكشف الأجسام. وتوجد نماذج تعلم عميق أخرى بمعماريات مختلفة لكشف الأجسام، مثل U-Net ‏(Ronneberger et al., 2015) وYOLO ‏(Redmon et al., 2016)، قد تكون ملائمة بالقدر نفسه. ودُرِّب نموذج Faster R-CNN الخاص بنا من الطرف إلى الطرف باستخدام مُحسِّن SGD بمعدل تعلم قدره 0.001، وزخم 0.9، وتناقص أوزان 0.0005، وحجم دفعة 16. ودُرِّب نموذج Faster R-CNN لمدة 20 حقبة، وفق ما حددته أفضل درجة F-1 على مجموعة التحقق. ولتحسين دقة الكشف وسرعته، مررنا الصورة أولاً عبر مصنِّف ثنائي لتحديد ما إذا كانت هناك أي سفن موجودة في الصورة. ونموذج المصنِّف هو نموذج ResNet-50 مُدرَّب مسبقاً على ImageNet1k ومُضبَّط بدقة على مجموعة البيانات نفسها المستخدمة لنموذج الكشف Faster R-CNN. ودُرِّب نموذج المصنِّف لمدة 4 حقب، وفق ما حددته أفضل درجة F-1 على مجموعة التحقق. ولمعالجة عدم توازن مجموعة البيانات، أخذنا عينة متساوية العدد من الصور التي تحتوي على سفن والصور الخالية من السفن لكل دفعة مصغّرة عند تدريب كلا النموذجين. ولتوسيع مجموعة بياناتنا، جرى أولاً قلب كل صورة تدريب أفقياً بصورة عشوائية باحتمال 0.5، ثم رأسياً باحتمال 0.5. واستُمدت مجموعتا التحقق والاختبار كلٌّ منهما من موقع على طول الساحل غير متضمن في مجموعة بيانات التدريب. ونُفِّذ النموذج باستخدام حزمة Python المسماة torchvision الإصدار 0.13.0.</p>
+    <p>وجرى تقييم النموذج على مجموعة الاختبار المحتجزة المؤلفة من 41 سفينة و269 صورة خالية من السفن عند IoU (التقاطع على الاتحاد) = 0.1. وإذا احتاج المرء إلى تقدير أكثر موثوقية لأداء النموذج، فإن التحقق المتقاطع ذو الطيات K يُعد مفضلاً على الاختبار المحتجز، وإن كان يتطلب موارد حاسوبية ووقتاً أكبر.</p>
+
+    <h3 dir="rtl">مقارنة صور الأقمار الصناعية مع بيانات AIS</h3>
+    <p>لتقييم ما إذا كان نهجنا يوفر معلومات إضافية مقارنةً ببيانات تتبع السفن القائمة، استكشفنا أوجه التشابه بين توزيعات السفن المكتشفة في صور الأقمار الصناعية وبيانات AIS باستخدام نموذج عملية كوكس اللوغاريتمية-الغاوسية (LGCP) ‏(Møller et al., 1998). وتكمن فائدة هذا النموذج المكاني في التوصيف المعلمي للعملية الكامنة وراء الأنماط النقطية بغرض التفسير. وبفضل مرونته، يُستخدَم نموذج LGCP على نطاق واسع لنمذجة الأنماط النقطية المكانية في مجالات متنوعة، تشمل علم البيئة (Conn et al., 2014; Waagepetersen et al., 2016)، وعلم الأوبئة (Li et al., 2012; Giorgi et al., 2016)، وعلم الزلازل (D’Angelo et al., 2022)، غير أنه لم يُطبَّق على السفن البحرية بعد. وفي هذه الورقة، نقدم نموذج LGCP بوصفه أداة قوية لمقارنة توزيعات السفن بين بيانات AIS وصور الأقمار الصناعية. ويمكن بسهولة توسيع النموذج لطرح أسئلة أكثر تعقيداً عبر إدماج متغيرات مصاحبة، مثل توزيعات الأسماك وبيانات مناخ المحيطات. وإذا لم تكن مرونة النهج القائم على العملية مطلوبة، يمكن للمرء مقارنة نمطين نقطيين باستخدام طرق أبسط قائمة على المسافة، مثل مسافة أقرب جار ودالة K لريبلي (Diggle, 2013).</p>
+    <p>يصف نموذج LGCP الأنماط النقطية المكانية بوصفها عملية نقطية بواسون تعتمد شرطياً على حقل شدة متغير مكانياً يُنمذَج بوصفه عملية غاوسية. أي أنه لمجموعة من المواقع s في منطقة الاهتمام D، نمثل دالة شدة بواسون λ(s) بالعلاقة log λ(s) = z(s)، حيث z(s) تحقق لعملية غاوسية من أجل s ∈ D. ويمكن توسيع نموذج LGCP أحادي المتغير بصورة طبيعية لنمذجة مجموعتي بيانات بوصفهما عمليتين نقطيتين على D ‏(Møller et al., 1998; Gelfand and Schliep, 2018). وبافتراض أن كل مجموعة بيانات تتبع عملية بواسون مستقلة بشدة λ<sub>1</sub>(s) وλ<sub>2</sub>(s) على التوالي، يمكن نمذجتهما معاً بوصفهما LGCP بشدة لوغاريتمية z(s) = (z<sub>1</sub>(s), z<sub>2</sub>(s))<sup>T</sup>، حيث z(s) متجه عملية غاوسية بمتوسط μ = (μ<sub>1</sub>, μ<sub>2</sub>)<sup>T</sup> ودوال تغاير c(s, s′) = cov(z<sub>1</sub>(s), z<sub>2</sub>(s′)) لكل s ∈ D وs′ ∈ D ‏(Gelfand and Schliep, 2018).</p>
+    <p>وباستخدام النموذج الخطي للإقليمية المشتركة (Gelfand et al., 2004)، يمكننا إعادة كتابة الشدة اللوغاريتمية على الصورة z(s) = β + AV(s)، حيث β = (β<sub>1</sub>, β<sub>2</sub>)<sup>T</sup> متجه من القواطع، وA مصفوفة مثلثية سفلى عناصرها a<sub>ij</sub>، وV(s) = (V<sub>1</sub>(s), V<sub>2</sub>(s))<sup>T</sup> متجه من عمليتين غاوسيتين مستقلتين V<sub>1</sub>(s) وV<sub>2</sub>(s) بمتوسط 0 وتباين 1، على التوالي (Gelfand and Schliep, 2018). وهنا يشير المعامل a<sub>21</sub> في المصفوفة المثلثية السفلى A إلى مقدار الاعتماد بين حقلي الشدة، حيث تدل القيم الموجبة والسالبة على التجمع المكاني والتثبيط لنقاط مجموعتي البيانات، على التوالي. وعندما لا يوجد اعتماد مكاني محلي بين حقلي الشدة، نتوقع أن يكون a<sub>21</sub> قريباً من الصفر.</p>
+    <p>ويمكن لهذا النموذج أيضاً استيعاب متغيرات مصاحبة قد تفسر توزيعات السفن. ويمكننا القيام بذلك بسهولة عبر توسيع الشدة اللوغاريتمية إلى z(s) = X(s)γ + AV(s)، حيث γ متجه يتألف من قاطع وميول المتغيرات محل الاهتمام المقابلة لمصفوفة التصميم X(s).</p>
+
+    <h3 dir="rtl">تطبيق الإطار التحليلي</h3>
+    <p>بوصفه إثباتاً للمفهوم، طبّقنا إطارنا المتمثل في الكشف عن السفن في صور الأقمار الصناعية ومقارنة توزيعات السفن مع بيانات تتبع السفن على مناطق قبالة ميناءي Talara وPaita في شمال بيرو (الشكل 1). واخترنا هذين الموقعين لأن السفن الظاهرة في الصور كان من المرجح أن تتألف من سفن صيد وأن تختلف عن بيانات AIS، نظراً لوقوع كلا الميناءين في إقليم Piura، حيث تسود مصايد الأسماك صغيرة النطاق (Alfaro-Shigueto et al., 2010). ومع أنه لا يُسمَح لسفن الصيد التجارية الكبيرة بالعمل بالقرب من ساحل بيرو، فإن ميناء Talara يشهد حركة كثيفة للسفن الحاملة لنظام AIS (معظمها سفن ركاب وناقلات)، في حين أن استخدام هذه السفن لميناء Paita أقل. ولكل منطقة، قمنا بتجميع مواقع السفن (10 × 10 km<sup>2</sup>) من 1 يناير إلى 31 ديسمبر 2020. ولاستكشاف ما إذا كانت معلومات توزيع السفن مختلفة عن تلك المستقاة من بيانات AIS، حصلنا على بيانات AIS المعالجة مسبقاً من Global Fishing Watch ‏(<a href="https://globalfishingwatch.org">https://globalfishingwatch.org</a>). ولكل سفينة في الأيام التي التُقطت فيها صور الأقمار الصناعية، أخذنا عينة فرعية من بيانات AIS باختيار موقع سفينة واحد قرابة الساعة 10 صباحاً بالتوقيت المحلي (الوقت الذي التُقطت فيه صور الأقمار الصناعية) ضمن هامش زمني قدره ساعة واحدة لمضاهاة تواتر بيانات صور الأقمار الصناعية.</p>
+    <p>ولتطبيق نموذج LGCP ثنائي المتغير، قسّمنا كل منطقة إلى 10 × 10 خلايا شبكية وجمعنا عدد السفن في كل خلية (1 × 1 km<sup>2</sup>) لكل نوع من النقاط (AIS أو صور الأقمار الصناعية). وواءمنا نموذج LGCP ثنائي المتغير مع أعداد السفن باستخدام نواة تربيعية أسّية بوصفها دالة تغاير للعمليتين الغاوسيتين V<sub>1</sub>(s) وV<sub>2</sub>(s). وللتوزيعات المسبقة، استخدمنا توزيعاً منتظماً بين 100 و5,000 لمقياس الطول l للنواة. ولعناصر المصفوفة A، استخدمنا توزيعاً أسياً بمعامل λ = 1 لكلٍّ من a<sub>11</sub> وa<sub>22</sub> وتوزيعاً طبيعياً بمتوسط μ = 0 وانحراف معياري σ = 10 للمعامل a<sub>21</sub>. وللقاطعين β<sub>1</sub> وβ<sub>2</sub>، استخدمنا توزيعاً طبيعياً بمتوسط μ = 0 وانحراف معياري σ = 10. وتحققنا من ملاءمة بنية النموذج والتوزيعات المسبقة عبر تشخيص مخططات التتبع والتوزيع التنبؤي البعدي. وتم الحصول على التوزيعات البعدية عبر سلسلتين، بواقع 1,000 سحبة بعد 1,000 تكرار إحماء لكل سلسلة، باستخدام No-U-Turn Sampler ‏(Hoffman and Gelman 2014). وجرت مواءمة النموذج في حزمة Python المسماة PyMC الإصدار 4.4.0. ويمكن العثور على النص البرمجي وفحوصات أداء النموذج في مستودع GitHub ‏(<a href="https://github.com/stanford-cos/lgcp">https://github.com/stanford-cos/lgcp</a>).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">النتائج</h2>
+    <p>بدأ إطارنا بالكشف الآلي عن السفن البحرية في صور الأقمار الصناعية البصرية. ولتقييم أداء نموذج الكشف عن السفن، نبلغ عن درجة F1 والدقة والاستدعاء وAP (متوسط الدقة) وفق العرف القياسي. وتقيس AP المساحة الواقعة تحت منحنى الدقة-الاستدعاء بتغيير درجة ثقة النموذج من 0 إلى 1. ويحقق خط أنابيبنا المكون من مصنِّف ResNet-50 وكاشف Faster R-CNN أداءً يبلغ F1 = 0.84، والدقة = 0.87، والاستدعاء = 0.80، وAP = 0.72. وتُقاس F1 والدقة والاستدعاء باستخدام عتبة ثقة للمصنِّف مقدارها 0.1 وعتبة ثقة للكاشف مقدارها 0.5 (انظر الشكل 2 على سبيل المثال).</p>
+    <figure>
+      <figcaption id="fig-2-ar">الشكل 2. مثال على الكشف عن السفن. الأعلى: الصور الأصلية. الأسفل: خوارزمية الكشف عن السفن مطبّقة على الصور المقابلة. تشير المربعات إلى السفن التي اكتشفتها خوارزميتنا.</figcaption>
+    </figure>
+    <p>اكتشف النموذج 118 سفينة في Talara و151 سفينة في Paita (الشكل 1). في Talara، تركزت السفن في الجزء الشمالي الشرقي من المنطقة البؤرية بالقرب من مدخل الميناء، وكذلك في الجزء الجنوبي الشرقي. ولاحظنا توزيعاً مماثلاً في سفن AIS. وعلى النقيض من ذلك، في Paita، كان توزيع السفن المكتشفة في صور الأقمار الصناعية مختلفاً عن توزيع بيانات AIS. ففي صور الأقمار الصناعية، جرى الكشف عن تركيز عالٍ من السفن في الجزء الجنوبي من المنطقة البؤرية خارج ميناء Paita، في حين تجمعت سفن AIS في الجزء الجنوبي الشرقي من المنطقة البؤرية بالقرب من مدخل الميناء (الشكل 1).</p>
+    <figure>
+      <figcaption id="fig-1-ar">الشكل 1. مواقع الدراسة وتوزيعات السفن. (A) تشير المربعات الخضراء قرب Talara وPaita في بيرو إلى المناطق التي طبّقنا فيها نموذج الكشف الآلي عن السفن. (B) مواقع السفن من بيانات AIS وصور الأقمار الصناعية البصرية قرب Talara. (C) مواقع السفن قرب Paita. تُعرض بيانات AIS بدوائر حمراء، وصور الأقمار الصناعية بعلامات تقاطع زرقاء. جُمعت البيانات من 1 يناير إلى 31 ديسمبر 2020. وبالنسبة لبيانات AIS، أُخذت عينة فرعية لموقع سفينة واحد لمضاهاة تواتر أخذ العينات في بيانات صور الأقمار الصناعية.</figcaption>
+    </figure>
+    <p>أظهر تحليل الأنماط النقطية أن الفروق في توزيعات السفن بين صور الأقمار الصناعية وبيانات AIS تعتمد على المواقع. ففي نموذج LGCP ثنائي المتغير المُواءَم مع البيانات النقطية في Talara، تشير القيمة الموجبة للمعامل a<sub>21</sub> إلى أن توزيعات السفن من بيانات AIS ومن صور الأقمار الصناعية تتشارك جزئياً في العملية الكامنة المشتركة (الجدول 1). أي أن توزيعات السفن المستقاة من صور الأقمار الصناعية ومن بيانات AIS تُظهر أنماطاً متشابهة نسبياً. أما في Paita، وعلى النقيض من ذلك، فإن القيمة الصغيرة للمعامل a<sub>21</sub> مع تداخل فترة الكثافة العليا بنسبة 94% (94% HDI) مع الصفر تشير إلى اعتماد ضئيل بين التوزيعين (الجدول 1). أي أن الأنماط النقطية المكانية في العينتين كانت على الأرجح مدعومة بعمليتين مختلفتين في هذه المنطقة، وهو ما توصَّف بالمعاملين a<sub>11</sub> وa<sub>22</sub>.</p>
+    <figure class="table-wrap" tabindex="0">
+      <figcaption id="tab-1-ar">الجدول 1. التقديرات البعدية لنموذج عملية كوكس اللوغاريتمية-الغاوسية (LGCP) ثنائي المتغير المُواءَم مع توزيعات السفن في موقعين في بيرو.</figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Talara</th>
+            <th scope="col">Paita</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">l</th>
+            <td>885 (709, 1086)</td>
+            <td>3150 (2077, 4460)</td>
+          </tr>
+          <tr>
+            <th scope="row">β<sub>1</sub></th>
+            <td>−1.307 (−2.242, −0.293)</td>
+            <td>−1.270 (−3.972, 1.599)</td>
+          </tr>
+          <tr>
+            <th scope="row">β<sub>2</sub></th>
+            <td>−1.108 (−1.884, −0.317)</td>
+            <td>0.277 (−2.954, 3.473)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>11</sub></th>
+            <td>2.170 (1.615, 2.733)</td>
+            <td>2.815 (1.347, 4.332)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>22</sub></th>
+            <td>1.128 (0.687, 1.622)</td>
+            <td>3.068 (1.545, 4.894)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>21</sub></th>
+            <td>1.164 (0.678, 1.723)</td>
+            <td>−0.266 (−2.765, 2.336)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">القيم بين قوسين هي فترات الكثافة العليا بنسبة 94% (HDI). وتكشف القيمة الموجبة لـ a<sub>21</sub> في Talara عن تجمع مواقع السفن بين AIS وصور الأقمار الصناعية، في حين تشير القيمة الضعيفة لـ a<sub>21</sub> المتداخلة مع الصفر في Paita إلى عدم وجود اعتماد.</p>
+    </figure>
+    <p>وألقى التمثيل البصري لمعاملات النموذج المقدّرة الضوء على فروق متباينة في العمليات التي استندت إليها توزيعات السفن (الشكل 3). فعند إعادة أخذ عينات التوزيعات التنبؤية البعدية للشدتين المقدرتين λ<sub>1</sub>(s) وλ<sub>2</sub>(s) لخلايا بأبعاد 0.2 × 0.2 km<sup>2</sup> في Talara، نرى توزيعات كثيفة للسفن في الركن الشمالي الشرقي من المنطقة البؤرية وكثافات منخفضة نسبياً في سائر الأنحاء في كلٍّ من بيانات AIS وصور الأقمار الصناعية. وفي Paita، نرى كثافة عالية من السفن الحاملة لنظام AIS بالقرب من مدخل الميناء في الركن الجنوبي الشرقي من المنطقة البؤرية، غير أن السفن المكتشفة في صور الأقمار الصناعية تتركز خارج الميناء (الشكل 3).</p>
+    <figure>
+      <figcaption id="fig-3-ar">الشكل 3. تقديرات النموذج لتوزيعات السفن. (A) بيانات AIS في Talara، و(B) صور الأقمار الصناعية في Talara، و(C) بيانات AIS في Paita، و(D) صور الأقمار الصناعية في Paita. القيم هي متوسطات العينات للتوزيعات التنبؤية البعدية المقابلة لخلايا بأبعاد 0.2 × 0.2 km<sup>2</sup>. وفي جميع الصور، كلما كان اللون أدفأ (أصفر) ارتفع عدد السفن المكتشفة. يُلاحظ أن مقاييس الشدة تتفاوت عبر الصور الأربع.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المناقشة</h2>
+    <p>توضح هذه الدراسة تطبيقاً محتملاً لصور الأقمار الصناعية لتكملة بيانات تتبع السفن المتاحة للجمهور. وعلى وجه التحديد، نبيّن أن صور الأقمار الصناعية يمكن أن توفر معلومات إضافية لمجموعات بيانات AIS بشأن توزيع السفن. وفي إثبات المفهوم الذي أجريناه، وجدنا أن توزيع السفن في صور الأقمار الصناعية كان مستقلاً عن توزيعها في بيانات AIS في Paita. وبالنظر إلى انتشار مصايد الأسماك صغيرة النطاق في المنطقة (Alfaro-Shigueto et al., 2010)، من المحتمل أن صور الأقمار الصناعية قد كشفت عن سفن صغيرة لا تحمل أجهزة AIS. وعلى النقيض من ذلك، في Talara، وجدنا أن توزيعات السفن كانت أكثر تشابهاً بين AIS وصور الأقمار الصناعية. ويشير هذا إلى أن السفن المكتشفة في صور الأقمار الصناعية يرجح أن تكون سفناً حاملة لـ AIS أو سفناً غير حاملة لـ AIS تُظهر توزيعاً جغرافياً مكانياً مشابهاً لسفن AIS. وقد تعتمد الفروق بين توزيعات السفن في AIS وصور الأقمار الصناعية على عوامل عدة، تشمل الموقع والزمن والدقتين المكانية والزمنية محل الاهتمام، ويتيح إطارنا إجراء استقصاء منهجي لاختبار هذه العوامل. ويمكن بعد ذلك توظيف هذه الرؤى الجديدة لتعزيز المراقبة البحرية في ظل محدودية الموارد. فعلى سبيل المثال، يمكن أن تساعد في تحديد المناطق التي تستخدمها أساطيل الصيد صغيرة النطاق بكثافة ومنحها الأولوية لأساليب مراقبة إضافية.</p>
+    <p>ويمكن أيضاً استخدام الإطار التحليلي الذي قدمناه هنا بوصفه أساساً متيناً لاستقصاء العوامل التي تُحدث فروقاً في توزيعات السفن بين مصادر البيانات. فعلى سبيل المثال، يمكننا تعلم ديناميكيات السفن التي لا تبث إشارات AIS واستكشاف العوامل المحتملة التي تقف وراء الفروق في التوزيع عبر المقارنة المنهجية للأنماط الجغرافية المكانية للسفن بين بيانات AIS وصور الأقمار الصناعية عبر المواقع وبمرور الوقت. ويكتسب هذا النهج فائدة خاصة عند محاولة تكوين صورة شاملة لديناميكيات السفن في منطقة معينة. وعلاوة على ذلك، يمكن توسيع نموذج LGCP بسهولة ليشمل متغيرات مصاحبة، مثل درجة حرارة المياه، والكلوروفيل-a، والسمات الباثيمترية، والمسافة إلى المناطق البحرية المحمية، لاستكشاف العوامل التي تحرك التوزيعات الجغرافية المكانية الفعلية للسفن البحرية.</p>
+    <p>يشهد المجال البحثي للكشف الآلي عن السفن تقدماً متسارعاً، مع تحسن تقنيات التعلم العميق لكشف الأجسام (Cheng et al., 2016; Kang et al., 2017; Liu et al., 2021a) واعتماد مناهج مبتكرة، مثل استخدام آثار الأمواج خلف السفن المتحركة (Graziano and Renga, 2021; Liu et al., 2021b) والصور متعددة الأطياف (Wang et al., 2021). وسيتقدم مجال الكشف عن السفن بصورة أكبر مع تزايد إتاحة الصور فائقة الدقة العالية (Jérôme, 2019)، الأمر الذي قد يتيح تصنيف أنواع السفن ومعدات الصيد في المستقبل القريب. وستسهم هذه التطورات في التقنية وجودة البيانات في تسريع إمكانات تطبيقات صور الأقمار الصناعية، وتمثل هذه الدراسة أحد الاتجاهات لاغتنام فرص غير مسبوقة، إضافةً إلى المطابقة التقليدية مع بيانات تتبع السفن.</p>
+    <p>غالباً ما تكون مشكلات المحيطات معقدة ومتعددة الأوجه، مما يجعل معالجتها بمصدر بيانات واحد أمراً صعباً. ويوفر تكامل البيانات إطاراً قوياً يمكن أن يسلط الضوء على المواضع التي تستدعي العناية الواجبة. ويكشف التقدير الكمي للفروق المعلوماتية عن تحيزات كل مجموعة بيانات. ويدعم الفهم الواضح لمثل هذه التحيزات التكامل الفعّال لأنواع البيانات المماثلة، مثل VIIRS ‏(Hsu et al., 2019)، والرادار فوق الأفق (Ponsford et al., 2017; Yang et al., 2022)، والصور فائقة الطيف (Park et al., 2018; Park et al., 2020b). وفي نهاية المطاف، ستساعد معرفة الطابع الفريد لكل مصدر بيانات في تقدير احتمالية توليد معرفة جديدة تتجاوز النطاق الأصلي لكل مجموعة بيانات لمعالجة أسئلة محددة من خلال تكامل البيانات. ومن خلال النظر عبر عدسات متعددة، يمكننا تثليث المشكلات، وتسليط الضوء على جوانب مختلفة، واكتشاف رؤى جديدة. وفي الوقت نفسه، تؤكد دراستنا أهمية النهج متعدد البيانات ومشاركة البيانات في المراقبة البحرية (Dupont et al., 2020).</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">بيان إتاحة البيانات</h2>
+    <p>يمكن العثور على مجموعات البيانات المعروضة في هذه الدراسة في المستودعات عبر الإنترنت على الرابط <a href="https://github.com/stanford-cos/lgcp">https://github.com/stanford-cos/lgcp</a>.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">مساهمات المؤلفين</h2>
+    <p>أسهم جميع المؤلفين في تصميم الدراسة. وقاد WD وRC تحليل صور الأقمار الصناعية وتقييم الأداء. وأجرى SN تحليل البيانات المكانية وكتب مسودة المخطوطة. وأشرف SY وTH وCW وES وFM على التحليل. وأسهم جميع المؤلفين في المقال ووافقوا على النسخة المقدمة.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">التمويل</h2>
+    <p>مُوِّل هذا البحث من قِبل National Science Foundation ‏(OAC #1934578) ومنحة البذرة من Stanford Institute for Human-Centered Artificial Intelligence (HAI). وحظي RC بدعم مالي من Undergraduate Summer Research Program التابع لقسم الإحصاء في Stanford University.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">تضارب المصالح</h2>
+    <p>يُقرّ المؤلفون بأن البحث أُجري في غياب أي علاقات تجارية أو مالية يمكن تفسيرها على أنها تضارب محتمل في المصالح.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">ملاحظة الناشر</h2>
+    <p>جميع الادعاءات الواردة في هذا المقال تخص المؤلفين وحدهم ولا تمثل بالضرورة ادعاءات المؤسسات التي ينتمون إليها، أو ادعاءات الناشر والمحررين والمراجعين. ولا يضمن الناشر أو يؤيد أي منتج قد يُقيَّم في هذا المقال، أو أي ادعاء قد تصدره الجهة المصنّعة له.</p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المواد التكميلية</h2>
+    <p>يمكن العثور على المواد التكميلية لهذا المقال عبر الإنترنت على الرابط: <a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.1076775/full#supplementary-material">https://www.frontiersin.org/articles/10.3389/fmars.2022.1076775/full#supplementary-material</a></p>
+  </section>
+
+  <section>
+    <h2 dir="rtl">المراجع</h2>
+    <ul class="refs" dir="ltr">
+      <li>Alfaro-Shigueto, J., Mangel, J. C., Pajuelo, M., Dutton, P. H., Seminoff, J. A., and Godley, B. J. (2010). Where small can have a large impact: Structure and characterization of small-scale fisheries in Peru. Fish Res. 106, 8–17. doi: 10.1016/j.fishres.2010.06.004</li>
+      <li>Balduzzi, M., Pasta, A., and Wilhoit, K. (2014). “A security evaluation of AIS automated identification system,” in Proceedings of the 30th annual computer security applications conference Association for Computing Machinery. 436–445. doi: 10.1145/2664243.2664257</li>
+      <li>Bovenga, F., Derauw, D., Rana, F. M., Barbier, C., Refice, A., Veneziani, N., et al. (2014). Multi-chromatic analysis of SAR images for coherent target detection. Remote Sens 6, 8822–8843. doi: 10.3390/rs6098822</li>
+      <li>Brekke, C., Weydahl, D. J., Helleren, Ø., and Olsen, R. (2008). “Ship traffic monitoring using multi-polarisation satellite SAR images combined with AIS reports,” in 7th European Conference on Synthetic Aperture Radar (VDE) (VDE). https://ieeexplore.ieee.org/document/5757165</li>
+      <li>Cheng, G., Zhou, P., and Han, J. (2016). Learning rotation-invariant convolutional neural networks for object detection in VHR optical remote sensing images. IEEE Trans. Geosci. Remote Sens 54, 7405–7415. doi: 10.1109/TGRS.2016.2601622</li>
+      <li>Conn, P. B., Ver Hoef, J. M., McClintock, B. T., Moreland, E. E., London, J. M., Cameron, M. F., et al. (2014). Estimating multispecies abundance using automated detection systems: Ice-associated seals in the Bering Sea. Methods Ecol. Evol. 5, 1280–1293. doi: 10.1111/2041-210X.12127</li>
+      <li>D’Angelo, N., Siino, M., D’Alessandro, A., and Adelfio, G. (2022). Local spatial log-Gaussian cox processes for seismic data. AStA Adv. Stat. Anal., 106, 633-671. doi: 10.1007/s10182-022-00444-w</li>
+      <li>Diggle, P. J. (2013). Statistical analysis of spatial and spatio-temporal point patterns (Boca Raton, FL, USA: CRC press).</li>
+      <li>Dupont, C., Gourmelon, F., Meur-Ferec, C., Herpers, F., and Le Visage, C. (2020). Exploring uses of maritime surveillance data for marine spatial planning: A review of scientific literature. Mar. Policy 117, 103930. doi: 10.1016/j.marpol.2020.103930</li>
+      <li>Eriksen, T., Høye, G., Narheim, B., and Meland, B. J. (2006). Maritime traffic monitoring using a space-based AIS receiver. Acta Astronaut 58, 537–549. doi: 10.1016/j.actaastro.2005.12.016</li>
+      <li>Gallego, A.-J., Pertusa, A., and Gil, P. (2018). Automatic ship classification from optical aerial images with convolutional neural networks. Remote Sens 10, 511. doi: 10.3390/rs10040511</li>
+      <li>Gelfand, A. E., and Schliep, E. M. (2018). “Special topics in point pattern analysis,”. Bayesian Inference Computing Spatial Point Patterns (Institute Math. Statistics) 83–111, 83–111. doi: 10.1214/cbms/1530065039</li>
+      <li>Gelfand, A. E., Schmidt, A. M., Banerjee, S., and Sirmans, C. F. (2004). Nonstationary multivariate process modeling through spatially varying coregionalization. Test 13 (2), 263–312.</li>
+      <li>Giorgi, E., Kreppel, K., Diggle, P. J., Caminade, C., Ratsitorahina, M., Rajerison, M., et al. (2016). Modeling of spatio-temporal variation in plague incidence in Madagascar from 1980 to 2007. Spat Spatio-Temporal Epidemiol 19, 125–135. doi: 10.1016/j.sste.2016.10.001</li>
+      <li>Graziano, M. D., and Renga, A. (2021). Towards automatic recognition of wakes generated by dark vessels in sentinel-1 images. Remote Sens 13, 1955. doi: 10.3390/rs13101955</li>
+      <li>Guzman, H. M., Gomez, C. G., Guevara, C. A., and Kleivane, L. (2013). Potential vessel collisions with southern hemisphere humpback whales wintering off pacific Panama. Mar. Mammal Sci. 29, 629–642. doi: 10.1111/j.1748-7692.2012.00605.x</li>
+      <li>He, K., Zhang, X., Ren, S., and Sun, J. (2016). “Deep residual learning for image recognition,” in Proceedings of the IEEE conference on computer vision and pattern recognition (IEEE). 770–778. https://ieeexplore.ieee.org/document/7780459</li>
+      <li>Hsu, F.-C., Elvidge, C. D., Baugh, K., Zhizhin, M., Ghosh, T., Kroodsma, D., et al. (2019). Cross-matching VIIRS boat detections with vessel monitoring system tracks in Indonesia. Remote Sens 11, 995. doi: 10.3390/rs11090995</li>
+      <li>Hoffman, M. D., and Gelman, A. (2014). The no-U-Turn sampler: Adaptively setting path lengths in Hamiltonian Monte Carlo. J. Mach. Learn. Res. 15 (1), 1593–1623.</li>
+      <li>International Maritime Organization (2015). Revised guidelines for the onboard operational use of shipborne automatic identification systems (AIS).</li>
+      <li>Jérôme, S. (2019). “Shaping the future of earth observation with pléiades neo,” in 2019 9th International Conference on Recent Advances in Space Technologies (RAST), IEEE. 399–401. doi: 10.1109/RAST.2019.8767438</li>
+      <li>Jubelin, G., and Khenchaf, A. (2014). “A unified algorithm for ship detection on optical and SAR spaceborne images,” in Image and signal processing for remote sensing XX (SPIE Press), 318–326. doi: 10.1117/12.2067154</li>
+      <li>Kaggle (2018) Dataset for Airbus ship dectection challenge. Available at: https://www.kaggle.com/c/airbus-ship-detection/data.</li>
+      <li>Kang, M., Ji, K., Leng, X., and Lin, Z. (2017). Contextual region-based convolutional neural network with multilayer fusion for SAR ship detection. Remote Sens 9, 860. doi: 10.3390/rs9080860</li>
+      <li>Kanjir, U., Greidanus, H., and Oštir, K. (2018). Vessel detection and classification from spaceborne optical images: A literature survey. Remote Sens Environ. 207, 1–26. doi: 10.1016/j.rse.2017.12.033</li>
+      <li>Katsilieris, F., Braca, P., and Coraluppi, S. (2013). “Detection of malicious AIS position spoofing by exploiting radar information,” in proceedings of the 16th international conference on information fusion. 1196–1203 (IEEE). https://ieeexplore.ieee.org/document/6641132</li>
+      <li>Kroodsma, D. A., Mayorga, J., Hochberg, T., Miller, N. A., Boerder, K., Ferretti, F., et al. (2018). Tracking the global footprint of fisheries. Science 359, 904–908. doi: 10.1126/science.aao5646</li>
+      <li>Kurekin, A. A., Loveday, B. R., Clements, O., Quartly, G. D., Miller, P. I., Wiafe, G., et al. (2019). Operational monitoring of illegal fishing in Ghana through exploitation of satellite earth observation and AIS data. Remote Sens 11, 293. doi: 10.3390/rs11030293</li>
+      <li>Li, Y., Brown, P., Gesink, D. C., and Rue, H. (2012). Log Gaussian cox processes and spatially aggregated disease incidence data. Stat. Methods Med. Res. 21, 479–507. doi: 10.1177/0962280212446326</li>
+      <li>Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., et al. (2014). “Microsoft COCO: Common objects in context,” in European conference on computer vision. 740–755 (Springer). doi: 10.1007/978-3-319-10602-1_48</li>
+      <li>Liu, R. W., Yuan, W., Chen, X., and Lu, Y. (2021a). An enhanced CNN-enabled learning method for promoting ship detection in maritime surveillance system. Ocean Eng 235, 109435. doi: 10.1016/j.oceaneng.2021.109435</li>
+      <li>Liu, Y., Zhao, J., and Qin, Y. (2021b). A novel technique for ship wake detection from optical images. Remote Sens Environ. 258, 112375. doi: 10.1016/j.rse.2021.112375</li>
+      <li>Mazzarella, F., Vespe, M., and Santamaria, C. (2015). SAR ship detection and self-reporting data fusion based on traffic knowledge. IEEE Geosci. Remote Sens Lett. 12, 1685–1689. doi: 10.1109/LGRS.2015.2419371</li>
+      <li>Møller, J., Syversveen, A. R., and Waagepetersen, R. P. (1998). Log Gaussian cox processes. Scand. J. Stat. 25, 451–482. doi: 10.1111/1467-9469.00115</li>
+      <li>Mills, D. J., Westlund, L., de Graaf, G., Kura, Y., Willman, R., and Kelleher, K. (2011). Under-reported and undervalued: Small-scale fisheries in the developing world. Small-Scale Fish Manage. Framew Approaches Dev. World 1, 1-15. doi: 10.1079/9781845936075.0001</li>
+      <li>Park, J.-J., Kim, T.-S., Park, K.-A., Oh, S., Lee, M., and Foucher, P.-Y. (2020b). Application of spectral mixture analysis to vessel monitoring using airborne hyperspectral data. Remote Sens 12, 2968. doi: 10.3390/rs12182968</li>
+      <li>Park, J., Lee, J., Seto, K., Hochberg, T., Wong, B. A., Miller, N. A., et al. (2020a). Illuminating dark fishing fleets in north Korea. Sci. Adv. 6, eabb1197. doi: 10.1126/sciadv.abb1197</li>
+      <li>Park, K.-A., Park, J.-J., Jang, J.-C., Lee, J.-H., Oh, S., and Lee, M. (2018). Multi-spectral ship detection using optical, hyperspectral, and microwave SAR remote sensing data in coastal regions. Sustainability 10, 4064. doi: 10.3390/su10114064</li>
+      <li>Peckham, S. H., Díaz, D. M., Walli, A., Ruiz, G., Crowder, L. B., and Nichols, W. J. (2007). Small-scale fisheries bycatch jeopardizes endangered pacific loggerhead turtles. PloS One 2, e1041. doi: 10.1371/journal.pone.0001041</li>
+      <li>Pichel, W. G., and Clemente-Colón, P. (2000). NOAA CoastWatch SAR applications and demonstration. Johns Hopkins APL Tech Dig 21, 49–57.</li>
+      <li>Ponsford, A., McKerracher, R., Ding, Z., Moo, P., and Yee, D. (2017). Towards a cognitive radar: Canada’s third-generation high frequency surface wave radar (HFSWR) for surveillance of the 200 nautical mile exclusive economic zone. Sensors 17, 1588. doi: 10.3390/s17071588</li>
+      <li>Queiroz, N., Humphries, N. E., Couto, A., Vedor, M., Da Costa, I., Sequeira, A. M., et al. (2019). Global spatial risk assessment of sharks under the footprint of fisheries. Nature 572, 461–466. doi: 10.1038/s41586-019-1444-4</li>
+      <li>Quinonero-Candela, J., Sugiyama, M., Schwaighofer, A., and Lawrence, N. D. (2008). Dataset shift in machine learning (Cambridge, MA, USA: MIT Press).</li>
+      <li>Redmon, J., Divvala, S., Girshick, R., and Farhadi, A. (2016). “You only look once: Unified, real-time object detection,” in Proceedings of the IEEE conference on computer vision and pattern recognition (IEEE). 779–788. doi: 10.1109/CVPR.2016.91</li>
+      <li>Ren, S., He, K., Girshick, R., and Sun, J. (2015). Faster r-CNN: Towards real-time object detection with region proposal networks. Adv. Neural Inf. Process Syst. 28.</li>
+      <li>Ronneberger, O., Fischer, P., and Brox, T. (2015). “U-Net: Convolutional networks for biomedical image segmentation,” in International Conference on Medical image computing and computer-assisted intervention. 234–241 (Springer). doi: 10.1007/978-3-319-24574-4_28</li>
+      <li>Short, R. E., Gelcich, S., Little, D. C., Micheli, F., Allison, E. H., Basurto, X., et al. (2021). Harnessing the diversity of small-scale actors is key to the future of aquatic food systems. Nat. Food 2, 733–741. doi: 10.1038/s43016-021-00363-0</li>
+      <li>Snapir, B., Waine, T. W., and Biermann, L. (2019). Maritime vessel classification to monitor fisheries with SAR: Demonstration in the north Sea. Remote Sens 11, 353. doi: 10.3390/rs11030353</li>
+      <li>Waagepetersen, R., Guan, Y., Jalilian, A., and Mateu, J. (2016). Analysis of multispecies point patterns by using multivariate log-Gaussian cox processes. J. R. Stat. Soc Ser. C Appl. Stat. 65, 77–96. doi: 10.1111/rssc.12108</li>
+      <li>Wang, W., Ren, J., Su, C., and Huang, M. (2021). Ship detection in multispectral remote sensing images via saliency analysis. Appl. Ocean Res. 106, 102448.</li>
+      <li>Welch, H., Clavelle, T., White, T. D., Cimino, M. A., Van Osdel, J., Hochberg, T., et al. (2022). Hot spots of unseen fishing vessels. Sci. Adv. 8, eabq2109. doi: 10.1126/sciadv.abq2109</li>
+      <li>Womersley, F. C., Humphries, N. E., Queiroz, N., Vedor, M., da Costa, I., Furtado, M., et al. (2022). Global collision-risk hotspots of marine traffic and the world’s largest fish, the whale shark. Proc. Natl. Acad. Sci. 119, e2117440119. doi: 10.1073/pnas.2117440119</li>
+      <li>Yang, L., Zhang, H., and Zhou, M. (2022). Identification of ships moving in formation by HFSWR using an ISAR cross-range imaging algorithm. Remote Sens Lett. 13, 76–86. doi: 10.1080/2150704X.2021.1985739</li>
+      <li>Zhen, R., Jin, Y., Hu, Q., Shao, Z., and Nikitakos, N. (2017). Maritime anomaly detection within coastal waters based on vessel trajectory clustering and naïve bayes classifier. J. Navig 70, 648–670. doi: 10.1017/S0373463316000850</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ==================== ENGLISH ==================== -->
+<div class="lang-content en">
+  <section>
+    <h2 dir="ltr">Abstract</h2>
+    <p>Monitoring marine use is essential to effective management but is extremely challenging, particularly where capacity and resources are limited. To overcome these limitations, satellite imagery has emerged as a promising tool for monitoring marine vessel activities that are difficult to observe through publicly available vessel-tracking data. However, the broader use of satellite imagery is hindered by the lack of a clear understanding of where and when it would bring novel information to existing vessel-tracking data. Here, we outline an analytical framework to (1) automatically detect marine vessels in optical satellite imagery using deep learning and (2) statistically contrast geospatial distributions of vessels with the vessel-tracking data. As a proof of concept, we applied our framework to the coastal regions of Peru, where vessels without the Automatic Information System (AIS) are prevalent. Quantifying differences in spatial information between disparate datasets—satellite imagery and vessel-tracking data—offers insight into the biases of each dataset and the potential for additional knowledge through data integration. Our study lays the foundation for understanding how satellite imagery can complement existing vessel-tracking data to improve marine oversight and due diligence.</p>
+    <p>Keywords: automatic information system (AIS), automated vessel detection, data integration, deep learning, fisheries management, log-Gaussian Cox process, satellite imagery, spatial statistics</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Introduction</h2>
+    <p>Geospatial information on marine vessels offers powerful insights that can be used for marine surveillance to strengthen national security, at-sea safety, fisheries management, and biological monitoring. A widely available source for such information is satellite-based vessel-tracking data collected through the Automatic Identification System (AIS). Originally designed to avoid vessel collisions, vessels larger than specific sizes (for example, about 20 m in the U.S. and 15 m in the EU) engaging on international voyages are required to transmit their geolocations to AIS (International Maritime Organization, 2015). Thanks to their extensive spatial and temporal coverages, AIS data are successfully applied to various aspects of marine monitoring, such as global fishing activities on the high seas (Kroodsma et al., 2018), anomaly detection of vessel behavior (Zhen et al., 2017), and animal conservation (Guzman et al., 2013; Queiroz et al., 2019; Womersley et al., 2022).</p>
+    <p>Despite their popularity, AIS data have critical limitations for marine surveillance. First, AIS suffers from drastic signal interference when too many vessels transmit signals in one location (Eriksen et al., 2006), making it impossible to distinguish high-density areas from low-density ones. Second, vessels on domestic voyages or of small sizes are not required to transmit AIS signals, biasing our knowledge of marine use towards large vessels on the high seas. Despite the significant contribution of small-scale fisheries to seafood catches (Mills et al., 2011), their importance to livelihoods and nutrition (Short et al., 2021), and their potential for ecological impacts through bycatch or overfishing (Peckham et al., 2007), the size selectivity of AIS data largely excludes small-scale fisheries, limiting our understanding of their effort at a global scale. Finally, vessels can cheat the system by turning off AIS transmitters onboard (Welch et al., 2022) or by spoofing their positions or identities (Katsilieris et al., 2013), making AIS less suitable for detecting illicit behavior (see Balduzzi et al., 2014 for more details of the threats to AIS). For commercial fishing vessels, many countries mandate the Vessel Monitoring System (VMS) to track geolocations of vessels registered to their countries via satellite, but national governments curate the data and often do not make them publicly available. The limitations of these data suggest that additional data are needed to supplement vessel-tracking data for a more complete understanding of vessel dynamics.</p>
+    <p>The desire to overcome current data limitations has led to a greater exploration of the possibilities offered by satellite imagery. The most commonly used is Synthetic Aperture Radar (SAR) imagery (Pichel and Clemente-Colón, 2000; Bovenga et al., 2014; Snapir et al., 2019), which uses beam-scanning radar to capture images independent of light and cloud coverage. Optical imagery has been emerging as an alternative to SAR imagery thanks to its higher resolution, more frequent updating, broader geospatial coverage, and easier accessibility compared to SAR data (Kanjir et al., 2018). Although optical satellite imagery could complement existing vessel-tracking data by providing additional information, its use for marine surveillance is challenged by two major limitations. One is the difficulty in classifying vessel types (such as fishing vessels, leisure boats, passenger vessels, cargo ships, and tankers) at typical image resolutions (for example, 3 m per pixel), hindering applications to specific research domains. Another limitation is the inability to track vessel movement and infer their activities given low update rates (for example, once a day).</p>
+    <p>Limitations of both vessel-tracking data and satellite imagery could be alleviated through data integration. In imagery-based vessel detection, data integration is often used to enhance geospatial coverage and detection accuracy by cross-matching vessels with vessel-tracking data through interpolation (Brekke et al., 2008; Jubelin and Khenchaf, 2014; Mazzarella et al., 2015). This approach contributes to estimating the pervasiveness of “dark” vessels operating without AIS signals (Hsu et al., 2019; Kurekin et al., 2019), or identifying fishing vessels operating illegally within foreign EEZs (Park et al., 2020a). In contrast to the gaining popularity of data integration, however, satellite imagery has not been used to complement geospatial information to include detection of small vessels that do not transmit AIS signals, or to quantify interactions (e.g., spatial overlap on fishing grounds) between industrial fleets and small-scale fisheries, for example. To enable broader use of satellite imagery for marine surveillance, it is important to understand what information satellite imagery could add to existing vessel-tracking data.</p>
+    <p>In this study, we present an analytical framework to evaluate the possibilities of satellite imagery to complement existing vessel-tracking data. Specifically, we illustrate (1) a deep learning approach for detecting vessels in optical satellite imagery and (2) a statistical method to compare vessel distributions detected in satellite imagery with AIS data towards assessing the added value of satellite imagery. As a proof of concept, we applied this analytical framework to two ports in Peru and explored the new insights generated through data integration.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Methods</h2>
+    <h3 dir="ltr">Satellite imagery data</h3>
+    <p>Images taken by PlanetScope satellites were sourced from Planet (www.planet.com). We downloaded satellite scenes from more than 40 locations on the Peruvian shoreline from 2016 to 2021. Each scene is an RGB-NIR image at a resolution of 3 m per pixel, having a cloud coverage rate lower than 3%. We processed the data by manually cropping off land area and gridding each scene into a set of 299 × 299 × 3 RGB images. Then, we created our own dataset to train and test the model described below by manually labeling vessel bounding boxes. Although several datasets of vessel images exist in the public domain (Gallego et al., 2018; Kaggle, 2018), the images we worked with were at a lower resolution, less well lit, and contained smaller vessels. Therefore, we opted to create our own dataset to improve the model performance (Quinonero-Candela et al., 2008). We ended up with 308 images containing at least one vessel and 11,538 images containing no vessels. In total, there were 3,046 vessel instances in the dataset.</p>
+
+    <h3 dir="ltr">Automated vessel detection model</h3>
+    <p>To automatically locate vessels in satellite imagery, we used Faster R-CNN (Ren et al., 2015) with ResNet-50 (He et al., 2016) backbone pretrained on the COCO image dataset (Lin et al., 2014). We opted for Faster R-CNN as it is one of the state-of-the-art deep learning models for object detection. There are other deep learning models with different architectures for object detection, such as U-Net (Ronneberger et al., 2015) and YOLO (Redmon et al., 2016), which could be equally suitable. Our Faster R-CNN model was trained end-to-end using SGD optimizer with a learning rate of 0.001, momentum of 0.9, weight decay of 0.0005, and batch size of 16. The Faster R-CNN model was trained for 20 epochs, as determined by the best validation F-1 score. To improve detection accuracy and speed, we first ran the image through a binary classifier to determine whether there were any vessels present in the image. The classifier model is a ResNet-50 model pretrained on ImageNet1k and fine-tuned on the same dataset as the Faster R-CNN detector model. The classifier model was trained for 4 epochs, as determined by the best validation F-1 score. To address dataset imbalance, we sampled an equal number of images containing vessels and images without vessels for each mini-batch when training both models. To augment our dataset, each training image was first randomly flipped horizontally with a probability of 0.5, then vertically with a probability of 0.5. Validation and test splits are each sourced from a location along the shore not contained in the training dataset. The model was implemented in the Python package torchvision ver. 0.13.0.</p>
+    <p>The model was evaluated on the hold-out test set consisting of 41 vessels and 269 images without vessels at IoU (Intersection over Union) = 0.1. If one needs a more reliable estimate for model performance, K-fold cross-validation is preferrable to hold-out, although it requires more computational resources and time.</p>
+
+    <h3 dir="ltr">Comparing satellite imagery with AIS data</h3>
+    <p>To assess whether our approach provides additional information relative to existing vessel-tracking data, we explored the similarity of vessel distributions detected in satellite imagery and the AIS data using a log-Gaussian Cox process (LGCP) model (Møller et al., 1998). The utility of this spatial model lies in the parametric characterization of the underlying process of point patterns for interpretations. Thanks to its flexibility, LGCP is widely used to model spatial point patterns in various fields, including ecology (Conn et al., 2014; Waagepetersen et al., 2016), epidemiology (Li et al., 2012; Giorgi et al., 2016), and seismology (D’Angelo et al., 2022), but has not been applied to marine vessels yet. In this paper, we introduce the LGCP model as a powerful instrument to compare vessel distributions between AIS data and satellite imagery. The model could readily be extended to ask more complex questions by incorporating covariates, such as fish distributions and ocean climate data. If flexibility of the process-based approach is not required, one can compare two point patterns using simpler distance-based methods, such as nearest neighbor distance and Ripley’s K function (Diggle, 2013).</p>
+    <p>LGCP characterizes spatial point patterns as a Poisson point process that is conditionally dependent on a spatially varying intensity field modeled as a Gaussian process. That is, for a set of locations s in a region of interest D, we represent the Poisson intensity function λ(s) by log λ(s) = z(s), where z(s) is a realization of a Gaussian process for s ∈ D. The univariate LGCP can be naturally extended to model two datasets as point processes over D (Møller et al., 1998; Gelfand and Schliep, 2018). Assuming that each dataset follows an independent Poisson process with intensity λ<sub>1</sub>(s) and λ<sub>2</sub>(s), respectively, they can be modeled together as LGCP with log intensity z(s) = (z<sub>1</sub>(s), z<sub>2</sub>(s))<sup>T</sup>, where z(s) is a vector of Gaussian process with μ = (μ<sub>1</sub>, μ<sub>2</sub>)<sup>T</sup> and covariance functions c(s, s′) = cov(z<sub>1</sub>(s), z<sub>2</sub>(s′)) for s ∈ D and s′ ∈ D (Gelfand and Schliep, 2018).</p>
+    <p>Using a linear model of coregionalization (Gelfand et al., 2004), we can rewrite the log intensity as z(s) = β + AV(s), where β = (β<sub>1</sub>, β<sub>2</sub>)<sup>T</sup> is a vector of intercepts, A is a lower triangular matrix with element a<sub>ij</sub>, and V(s) = (V<sub>1</sub>(s), V<sub>2</sub>(s))<sup>T</sup> is a vector of independent Gaussian processes V<sub>1</sub>(s) and V<sub>2</sub>(s) with mean 0 and variance 1, respectively (Gelfand and Schliep, 2018). Here, coefficient a<sub>21</sub> of the lower triangular matrix A indicates the magnitude of dependence between the two intensity fields, where positive and negative values indicate spatial clustering and inhibition of points of the two datasets, respectively. When there is no local spatial dependence between the intensity fields, we expect a<sub>21</sub> to be close to zero.</p>
+    <p>This model can also accommodate covariates that may explain vessel distributions. We can easily do so by extending the log intensity as z(s) = X(s)γ + AV(s), where γ is a vector consisting of an intercept and slopes of variables of interest corresponding to a design matrix X(s).</p>
+
+    <h3 dir="ltr">Applying the framework</h3>
+    <p>As a proof of concept, we applied our framework of detecting vessels in satellite imagery and comparing vessel distributions with vessel-tracking data to areas off the ports of Talara and Paita in northern Peru (Figure 1). We selected these locations because vessels on the images were likely to consist of fishing vessels and differ from the AIS data, considering that both ports are located in the Piura region, where small-scale fisheries are predominant (Alfaro-Shigueto et al., 2010). Although large commercial fishing vessels are not allowed to operate near the coast of Peru, the port of Talara experiences heavy traffic by AIS-carrying vessels (mostly passengers and tankers), whereas the port of Paita is less used by them. For each area, we aggregated vessel locations (10 × 10 km<sup>2</sup>) from January 1 to December 31, 2020. To explore whether the information of vessel distribution was different from that from the AIS data, we obtained the AIS data pre-processed by Global Fishing Watch (<a href="https://globalfishingwatch.org">https://globalfishingwatch.org</a>). For each vessel on the days when the satellite images were taken, we subsampled the AIS data by selecting one vessel location around 10 am at a local time (time when the satellite images were taken) within a 1-hour buffer to mirror the frequency of the satellite imagery data.</p>
+    <p>To apply the bivariate LGCP model, we divided each area into 10 × 10 grid cells and summed the number of vessels in each cell (1 × 1 km<sup>2</sup>) for each point type (AIS or satellite imagery). We fitted a bivariate LGCP model to the vessel counts using an exponentiated quadratic kernel as a covariance function of Gaussian process V<sub>1</sub>(s) and V<sub>2</sub>(s). For priors, we used a uniform distribution between 100 and 5,000 for length scale l of the kernel. For the elements of matrix A, we used an exponential distribution with λ = 1 for a<sub>11</sub> and a<sub>22</sub> and a normal distribution with μ = 0 and σ = 10 for a<sub>21</sub>. For the intercepts β<sub>1</sub> and β<sub>2</sub>, we used a normal distribution with μ = 0 and σ = 10. We checked the adequateness of the model structure and priors by diagnosing the trace plots and posterior predictive distribution. The posteriors were obtained over 2 chains, with 1,000 draws after 1,000 burn-ins each, using the No-U-Turn Sampler (Hoffman and Gelman 2014). The model was fitted in the Python package PyMC ver. 4.4.0. The script and the model performance checks can be found in the GitHub repository (<a href="https://github.com/stanford-cos/lgcp">https://github.com/stanford-cos/lgcp</a>).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Results</h2>
+    <p>Our framework started with automatically detecting marine vessels in optical satellite imagery. For the performance of the vessel detection model, we report F1 score, precision, recall, and AP (Average Precision) following standard convention. AP measures the area under the precision-recall curve by changing the model confidence score from 0 to 1. Our ResNet-50 classifier and Faster R-CNN detector pipeline performs at F1 = 0.84, precision = 0.87, recall = 0.80, and AP = 0.72. F1, precision, and recall are measured using a classifier confidence threshold of 0.1 and detector confidence threshold of 0.5 (see Figure 2 for example).</p>
+    <figure>
+      <figcaption id="fig-2-en">FIGURE 2. Example of vessel detection. Top: original images. Bottom: vessel detection algorithm applied to the corresponding images. Boxes indicate the vessels detected by our algorithm.</figcaption>
+    </figure>
+    <p>The model detected 118 vessels in Talara and 151 vessels in Paita (Figure 1). In Talara, vessels were concentrated in the northeastern part of the focal region near the port entrance, as well as the southeastern part. We observed a similar distribution in the AIS vessels. By contrast, in Paita, the distribution of vessels detected in satellite imagery were different from that of the AIS data. In the satellite imagery, a high concentration of vessels was detected in the southern part of the focal region outside the Port of Paita, whereas AIS vessels were aggregated in the southeastern part of the focal region near the port entrance (Figure 1).</p>
+    <figure>
+      <figcaption id="fig-1-en">FIGURE 1. Study sites and vessel distributions. (A) Green squares near Talara and Paita in Peru indicate the areas where we applied the automated vessel detection model. (B) Locations of vessels from the AIS data and the optical satellite imagery near Talara. (C) Locations of vessels near Paita. AIS data is displayed in red circles, satellite in blue crosses. Data were collected from January 1 to December 31, 2020. For the AIS data, one vessel location was subsampled to mirror the sampling frequency of the satellite imagery data.</figcaption>
+    </figure>
+    <p>The point pattern analysis showed that differences in vessel distributions between satellite imagery and AIS data depended on locations. In the bivariate LGCP model fitted to the point data in Talara, the positive value of a<sub>21</sub> indicates that the vessel distributions from the AIS data and the satellite imagery partly share the common underlying process (Table 1). That is, the vessel distributions obtained from the satellite imagery and the AIS data show relatively similar patterns. In Paita, by contrast, the small value of a<sub>21</sub> with 94% HDI overlapping zero indicates little dependence between the two distributions (Table 1). That is, the spatial point patterns in the two samples were likely to be underpinned by different processes in this region, which was characterized by a<sub>11</sub> and a<sub>22</sub>.</p>
+    <figure class="table-wrap" tabindex="0">
+      <figcaption id="tab-1-en">TABLE 1. Posterior estimates for the bivariate log-Gaussian Cox process (LGCP) model fitted to vessel distributions in two locations in Peru.</figcaption>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Talara</th>
+            <th scope="col">Paita</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">l</th>
+            <td>885 (709, 1086)</td>
+            <td>3150 (2077, 4460)</td>
+          </tr>
+          <tr>
+            <th scope="row">β<sub>1</sub></th>
+            <td>−1.307 (−2.242, −0.293)</td>
+            <td>−1.270 (−3.972, 1.599)</td>
+          </tr>
+          <tr>
+            <th scope="row">β<sub>2</sub></th>
+            <td>−1.108 (−1.884, −0.317)</td>
+            <td>0.277 (−2.954, 3.473)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>11</sub></th>
+            <td>2.170 (1.615, 2.733)</td>
+            <td>2.815 (1.347, 4.332)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>22</sub></th>
+            <td>1.128 (0.687, 1.622)</td>
+            <td>3.068 (1.545, 4.894)</td>
+          </tr>
+          <tr>
+            <th scope="row">a<sub>21</sub></th>
+            <td>1.164 (0.678, 1.723)</td>
+            <td>−0.266 (−2.765, 2.336)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">Values in parentheses are 94% highest density intervals (HDI). The positive value of a<sub>21</sub> in Talara reveals clustering of vessel positions between AIS and satellite imagery, whereas the weak value of a<sub>21</sub> overlapping zero in Paita indicates no dependence.</p>
+    </figure>
+    <p>Visualization of the estimated model parameters illuminated contrasting differences in the processes that underpinned the vessel distributions (Figure 3). When the posterior predictive distributions of the estimated intensities λ<sub>1</sub>(s) and λ<sub>2</sub>(s) were resampled for the 0.2 × 0.2 km<sup>2</sup> cells in Talara, we see dense vessel distributions in the northeast corner of the focal region and relatively low densities elsewhere in both the AIS data and satellite imagery. In Paita, we see a high density of AIS-carrying vessels near the port entry in the southeast corner of the focal region, but vessels detected in the satellite imagery are concentrated outside the port (Figure 3).</p>
+    <figure>
+      <figcaption id="fig-3-en">FIGURE 3. Model estimates of vessel distributions. (A) AIS data in Talara, (B) satellite imagery in Talara, (C) AIS data in Paita, and (D) satellite imagery in Paita. Values are the sample means of the posterior predictive distributions corresponding to 0.2 × 0.2 km<sup>2</sup> cells. For all images the warmer (yellow) the color the higher the number of vessels detected. Note that the intensity scales vary across the 4 images.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Discussion</h2>
+    <p>This study demonstrates a potential application of satellite imagery to complement publicly available vessel-tracking data. Specifically, we show that satellite imagery could provide additional information to AIS datasets on vessel distribution. In our proof of concept, we found that the vessel distribution in the satellite imagery was independent of that in the AIS data in Paita. Considering the prevalence of small-scale fisheries in the area (Alfaro-Shigueto et al., 2010), it is possible that the satellite imagery detected small vessels without AIS devices. By contrast, in Talara, we found that vessel distributions were more similar between AIS and satellite imagery. This indicates that vessels detected in satellite imagery would likely be AIS vessels or non-AIS vessels that show a geospatial distribution similar to AIS vessels. The differences in AIS and satellite imagery vessel distributions could depend on many factors, including location, time, and spatial and temporal resolutions of interest, and our framework allows systematic investigation to test such factors. These new insights could then be used to strengthen marine surveillance under limited resources. For example, it could help identify and prioritize areas heavily utilized by small-scale fishing fleets for additional surveillance methods.</p>
+    <p>The analytical framework we introduced here can also be used as a robust foundation to investigate factors that bring about differences in vessel distributions between data sources. For example, we could learn the dynamics of vessels that do not transmit AIS signals and explore the potential factors that underpin differences in distribution by systematically comparing geospatial patterns of vessels between AIS data and satellite imagery across locations and over time. Such an approach is particularly useful when trying to glean a comprehensive picture of vessel dynamics for a given area. In addition, the LGCP model can easily be extended to include covariates, such as water temperature, chlorophyll-a, bathymetric features, and distance to marine protected areas, to explore factors that drive realized geospatial distributions of marine vessels.</p>
+    <p>The research field of automated vessel detection has been rapidly advancing, with the improvement of deep learning techniques for object detection (Cheng et al., 2016; Kang et al., 2017; Liu et al., 2021a) and the adoption of novel approaches, such as use of wakes behind moving vessels (Graziano and Renga, 2021; Liu et al., 2021b) and multispectral imagery (Wang et al., 2021). The field of vessel detection will further advance with the increasing accessibility to super high-resolution imagery (Jérôme, 2019), which could allow the classification of vessel types and fishing gears in the near future. These advances in technology and data quality will accelerate the possibilities of the applications of satellite imagery, and this study exemplifies one direction to embrace unprecedented opportunities, in addition to the traditional cross-matching with vessel-tracking data.</p>
+    <p>Ocean problems are often complex and multifaceted, making it challenging to address with a single data source. Data integration offers a powerful framework that could highlight where due diligence is needed. Quantification of information differences illuminates the biases of each dataset. A clear understanding of such biases supports the effective integration of similar data types, such as VIIRS (Hsu et al., 2019), over-the-horizon radar (Ponsford et al., 2017; Yang et al., 2022), and hyperspectral imagery (Park et al., 2018; Park et al., 2020b). Ultimately, knowing the uniqueness of each data source will help gauge the likelihood of generating new knowledge beyond the original scope of each dataset to address specific questions through data integration. By looking through multiple lenses, we can triangulate the problems, shed light on different aspects, and discover novel insights. At the same time, our study echoes the importance of a multi-data approach and data sharing in marine surveillance (Dupont et al., 2020).</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Data availability statement</h2>
+    <p>The datasets presented in this study can be found in online repositories <a href="https://github.com/stanford-cos/lgcp">https://github.com/stanford-cos/lgcp</a>.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Author contributions</h2>
+    <p>All authors helped design the study. WD and RC led the satellite imagery analysis and performance assessment. SN performed spatial data analysis and drafted the manuscript. SY, TH, CW, ES and FM supervised the analysis. All authors contributed to the article and approved the submitted version.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Funding</h2>
+    <p>This research was funded by National Science Foundation (OAC #1934578) and the Stanford Institute for Human-Centered Artificial Intelligence (HAI) Seed Grant. RC was financially supported by the Undergraduate Summer Research Program by the Department of Statistics at Stanford University.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Conflict of interest</h2>
+    <p>The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Publisher’s note</h2>
+    <p>All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.</p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">Supplementary material</h2>
+    <p>The Supplementary Material for this article can be found online at: <a href="https://www.frontiersin.org/articles/10.3389/fmars.2022.1076775/full#supplementary-material">https://www.frontiersin.org/articles/10.3389/fmars.2022.1076775/full#supplementary-material</a></p>
+  </section>
+
+  <section>
+    <h2 dir="ltr">References</h2>
+    <ul class="refs" dir="ltr">
+      <li>Alfaro-Shigueto, J., Mangel, J. C., Pajuelo, M., Dutton, P. H., Seminoff, J. A., and Godley, B. J. (2010). Where small can have a large impact: Structure and characterization of small-scale fisheries in Peru. Fish Res. 106, 8–17. doi: 10.1016/j.fishres.2010.06.004</li>
+      <li>Balduzzi, M., Pasta, A., and Wilhoit, K. (2014). “A security evaluation of AIS automated identification system,” in Proceedings of the 30th annual computer security applications conference Association for Computing Machinery. 436–445. doi: 10.1145/2664243.2664257</li>
+      <li>Bovenga, F., Derauw, D., Rana, F. M., Barbier, C., Refice, A., Veneziani, N., et al. (2014). Multi-chromatic analysis of SAR images for coherent target detection. Remote Sens 6, 8822–8843. doi: 10.3390/rs6098822</li>
+      <li>Brekke, C., Weydahl, D. J., Helleren, Ø., and Olsen, R. (2008). “Ship traffic monitoring using multi-polarisation satellite SAR images combined with AIS reports,” in 7th European Conference on Synthetic Aperture Radar (VDE) (VDE). https://ieeexplore.ieee.org/document/5757165</li>
+      <li>Cheng, G., Zhou, P., and Han, J. (2016). Learning rotation-invariant convolutional neural networks for object detection in VHR optical remote sensing images. IEEE Trans. Geosci. Remote Sens 54, 7405–7415. doi: 10.1109/TGRS.2016.2601622</li>
+      <li>Conn, P. B., Ver Hoef, J. M., McClintock, B. T., Moreland, E. E., London, J. M., Cameron, M. F., et al. (2014). Estimating multispecies abundance using automated detection systems: Ice-associated seals in the Bering Sea. Methods Ecol. Evol. 5, 1280–1293. doi: 10.1111/2041-210X.12127</li>
+      <li>D’Angelo, N., Siino, M., D’Alessandro, A., and Adelfio, G. (2022). Local spatial log-Gaussian cox processes for seismic data. AStA Adv. Stat. Anal., 106, 633-671. doi: 10.1007/s10182-022-00444-w</li>
+      <li>Diggle, P. J. (2013). Statistical analysis of spatial and spatio-temporal point patterns (Boca Raton, FL, USA: CRC press).</li>
+      <li>Dupont, C., Gourmelon, F., Meur-Ferec, C., Herpers, F., and Le Visage, C. (2020). Exploring uses of maritime surveillance data for marine spatial planning: A review of scientific literature. Mar. Policy 117, 103930. doi: 10.1016/j.marpol.2020.103930</li>
+      <li>Eriksen, T., Høye, G., Narheim, B., and Meland, B. J. (2006). Maritime traffic monitoring using a space-based AIS receiver. Acta Astronaut 58, 537–549. doi: 10.1016/j.actaastro.2005.12.016</li>
+      <li>Gallego, A.-J., Pertusa, A., and Gil, P. (2018). Automatic ship classification from optical aerial images with convolutional neural networks. Remote Sens 10, 511. doi: 10.3390/rs10040511</li>
+      <li>Gelfand, A. E., and Schliep, E. M. (2018). “Special topics in point pattern analysis,”. Bayesian Inference Computing Spatial Point Patterns (Institute Math. Statistics) 83–111, 83–111. doi: 10.1214/cbms/1530065039</li>
+      <li>Gelfand, A. E., Schmidt, A. M., Banerjee, S., and Sirmans, C. F. (2004). Nonstationary multivariate process modeling through spatially varying coregionalization. Test 13 (2), 263–312.</li>
+      <li>Giorgi, E., Kreppel, K., Diggle, P. J., Caminade, C., Ratsitorahina, M., Rajerison, M., et al. (2016). Modeling of spatio-temporal variation in plague incidence in Madagascar from 1980 to 2007. Spat Spatio-Temporal Epidemiol 19, 125–135. doi: 10.1016/j.sste.2016.10.001</li>
+      <li>Graziano, M. D., and Renga, A. (2021). Towards automatic recognition of wakes generated by dark vessels in sentinel-1 images. Remote Sens 13, 1955. doi: 10.3390/rs13101955</li>
+      <li>Guzman, H. M., Gomez, C. G., Guevara, C. A., and Kleivane, L. (2013). Potential vessel collisions with southern hemisphere humpback whales wintering off pacific Panama. Mar. Mammal Sci. 29, 629–642. doi: 10.1111/j.1748-7692.2012.00605.x</li>
+      <li>He, K., Zhang, X., Ren, S., and Sun, J. (2016). “Deep residual learning for image recognition,” in Proceedings of the IEEE conference on computer vision and pattern recognition (IEEE). 770–778. https://ieeexplore.ieee.org/document/7780459</li>
+      <li>Hsu, F.-C., Elvidge, C. D., Baugh, K., Zhizhin, M., Ghosh, T., Kroodsma, D., et al. (2019). Cross-matching VIIRS boat detections with vessel monitoring system tracks in Indonesia. Remote Sens 11, 995. doi: 10.3390/rs11090995</li>
+      <li>Hoffman, M. D., and Gelman, A. (2014). The no-U-Turn sampler: Adaptively setting path lengths in Hamiltonian Monte Carlo. J. Mach. Learn. Res. 15 (1), 1593–1623.</li>
+      <li>International Maritime Organization (2015). Revised guidelines for the onboard operational use of shipborne automatic identification systems (AIS).</li>
+      <li>Jérôme, S. (2019). “Shaping the future of earth observation with pléiades neo,” in 2019 9th International Conference on Recent Advances in Space Technologies (RAST), IEEE. 399–401. doi: 10.1109/RAST.2019.8767438</li>
+      <li>Jubelin, G., and Khenchaf, A. (2014). “A unified algorithm for ship detection on optical and SAR spaceborne images,” in Image and signal processing for remote sensing XX (SPIE Press), 318–326. doi: 10.1117/12.2067154</li>
+      <li>Kaggle (2018) Dataset for Airbus ship dectection challenge. Available at: https://www.kaggle.com/c/airbus-ship-detection/data.</li>
+      <li>Kang, M., Ji, K., Leng, X., and Lin, Z. (2017). Contextual region-based convolutional neural network with multilayer fusion for SAR ship detection. Remote Sens 9, 860. doi: 10.3390/rs9080860</li>
+      <li>Kanjir, U., Greidanus, H., and Oštir, K. (2018). Vessel detection and classification from spaceborne optical images: A literature survey. Remote Sens Environ. 207, 1–26. doi: 10.1016/j.rse.2017.12.033</li>
+      <li>Katsilieris, F., Braca, P., and Coraluppi, S. (2013). “Detection of malicious AIS position spoofing by exploiting radar information,” in proceedings of the 16th international conference on information fusion. 1196–1203 (IEEE). https://ieeexplore.ieee.org/document/6641132</li>
+      <li>Kroodsma, D. A., Mayorga, J., Hochberg, T., Miller, N. A., Boerder, K., Ferretti, F., et al. (2018). Tracking the global footprint of fisheries. Science 359, 904–908. doi: 10.1126/science.aao5646</li>
+      <li>Kurekin, A. A., Loveday, B. R., Clements, O., Quartly, G. D., Miller, P. I., Wiafe, G., et al. (2019). Operational monitoring of illegal fishing in Ghana through exploitation of satellite earth observation and AIS data. Remote Sens 11, 293. doi: 10.3390/rs11030293</li>
+      <li>Li, Y., Brown, P., Gesink, D. C., and Rue, H. (2012). Log Gaussian cox processes and spatially aggregated disease incidence data. Stat. Methods Med. Res. 21, 479–507. doi: 10.1177/0962280212446326</li>
+      <li>Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., et al. (2014). “Microsoft COCO: Common objects in context,” in European conference on computer vision. 740–755 (Springer). doi: 10.1007/978-3-319-10602-1_48</li>
+      <li>Liu, R. W., Yuan, W., Chen, X., and Lu, Y. (2021a). An enhanced CNN-enabled learning method for promoting ship detection in maritime surveillance system. Ocean Eng 235, 109435. doi: 10.1016/j.oceaneng.2021.109435</li>
+      <li>Liu, Y., Zhao, J., and Qin, Y. (2021b). A novel technique for ship wake detection from optical images. Remote Sens Environ. 258, 112375. doi: 10.1016/j.rse.2021.112375</li>
+      <li>Mazzarella, F., Vespe, M., and Santamaria, C. (2015). SAR ship detection and self-reporting data fusion based on traffic knowledge. IEEE Geosci. Remote Sens Lett. 12, 1685–1689. doi: 10.1109/LGRS.2015.2419371</li>
+      <li>Møller, J., Syversveen, A. R., and Waagepetersen, R. P. (1998). Log Gaussian cox processes. Scand. J. Stat. 25, 451–482. doi: 10.1111/1467-9469.00115</li>
+      <li>Mills, D. J., Westlund, L., de Graaf, G., Kura, Y., Willman, R., and Kelleher, K. (2011). Under-reported and undervalued: Small-scale fisheries in the developing world. Small-Scale Fish Manage. Framew Approaches Dev. World 1, 1-15. doi: 10.1079/9781845936075.0001</li>
+      <li>Park, J.-J., Kim, T.-S., Park, K.-A., Oh, S., Lee, M., and Foucher, P.-Y. (2020b). Application of spectral mixture analysis to vessel monitoring using airborne hyperspectral data. Remote Sens 12, 2968. doi: 10.3390/rs12182968</li>
+      <li>Park, J., Lee, J., Seto, K., Hochberg, T., Wong, B. A., Miller, N. A., et al. (2020a). Illuminating dark fishing fleets in north Korea. Sci. Adv. 6, eabb1197. doi: 10.1126/sciadv.abb1197</li>
+      <li>Park, K.-A., Park, J.-J., Jang, J.-C., Lee, J.-H., Oh, S., and Lee, M. (2018). Multi-spectral ship detection using optical, hyperspectral, and microwave SAR remote sensing data in coastal regions. Sustainability 10, 4064. doi: 10.3390/su10114064</li>
+      <li>Peckham, S. H., Díaz, D. M., Walli, A., Ruiz, G., Crowder, L. B., and Nichols, W. J. (2007). Small-scale fisheries bycatch jeopardizes endangered pacific loggerhead turtles. PloS One 2, e1041. doi: 10.1371/journal.pone.0001041</li>
+      <li>Pichel, W. G., and Clemente-Colón, P. (2000). NOAA CoastWatch SAR applications and demonstration. Johns Hopkins APL Tech Dig 21, 49–57.</li>
+      <li>Ponsford, A., McKerracher, R., Ding, Z., Moo, P., and Yee, D. (2017). Towards a cognitive radar: Canada’s third-generation high frequency surface wave radar (HFSWR) for surveillance of the 200 nautical mile exclusive economic zone. Sensors 17, 1588. doi: 10.3390/s17071588</li>
+      <li>Queiroz, N., Humphries, N. E., Couto, A., Vedor, M., Da Costa, I., Sequeira, A. M., et al. (2019). Global spatial risk assessment of sharks under the footprint of fisheries. Nature 572, 461–466. doi: 10.1038/s41586-019-1444-4</li>
+      <li>Quinonero-Candela, J., Sugiyama, M., Schwaighofer, A., and Lawrence, N. D. (2008). Dataset shift in machine learning (Cambridge, MA, USA: MIT Press).</li>
+      <li>Redmon, J., Divvala, S., Girshick, R., and Farhadi, A. (2016). “You only look once: Unified, real-time object detection,” in Proceedings of the IEEE conference on computer vision and pattern recognition (IEEE). 779–788. doi: 10.1109/CVPR.2016.91</li>
+      <li>Ren, S., He, K., Girshick, R., and Sun, J. (2015). Faster r-CNN: Towards real-time object detection with region proposal networks. Adv. Neural Inf. Process Syst. 28.</li>
+      <li>Ronneberger, O., Fischer, P., and Brox, T. (2015). “U-Net: Convolutional networks for biomedical image segmentation,” in International Conference on Medical image computing and computer-assisted intervention. 234–241 (Springer). doi: 10.1007/978-3-319-24574-4_28</li>
+      <li>Short, R. E., Gelcich, S., Little, D. C., Micheli, F., Allison, E. H., Basurto, X., et al. (2021). Harnessing the diversity of small-scale actors is key to the future of aquatic food systems. Nat. Food 2, 733–741. doi: 10.1038/s43016-021-00363-0</li>
+      <li>Snapir, B., Waine, T. W., and Biermann, L. (2019). Maritime vessel classification to monitor fisheries with SAR: Demonstration in the north Sea. Remote Sens 11, 353. doi: 10.3390/rs11030353</li>
+      <li>Waagepetersen, R., Guan, Y., Jalilian, A., and Mateu, J. (2016). Analysis of multispecies point patterns by using multivariate log-Gaussian cox processes. J. R. Stat. Soc Ser. C Appl. Stat. 65, 77–96. doi: 10.1111/rssc.12108</li>
+      <li>Wang, W., Ren, J., Su, C., and Huang, M. (2021). Ship detection in multispectral remote sensing images via saliency analysis. Appl. Ocean Res. 106, 102448.</li>
+      <li>Welch, H., Clavelle, T., White, T. D., Cimino, M. A., Van Osdel, J., Hochberg, T., et al. (2022). Hot spots of unseen fishing vessels. Sci. Adv. 8, eabq2109. doi: 10.1126/sciadv.abq2109</li>
+      <li>Womersley, F. C., Humphries, N. E., Queiroz, N., Vedor, M., da Costa, I., Furtado, M., et al. (2022). Global collision-risk hotspots of marine traffic and the world’s largest fish, the whale shark. Proc. Natl. Acad. Sci. 119, e2117440119. doi: 10.1073/pnas.2117440119</li>
+      <li>Yang, L., Zhang, H., and Zhou, M. (2022). Identification of ships moving in formation by HFSWR using an ISAR cross-range imaging algorithm. Remote Sens Lett. 13, 76–86. doi: 10.1080/2150704X.2021.1985739</li>
+      <li>Zhen, R., Jin, Y., Hu, Q., Shao, Z., and Nikitakos, N. (2017). Maritime anomaly detection within coastal waters based on vessel trajectory clustering and naïve bayes classifier. J. Navig 70, 648–670. doi: 10.1017/S0373463316000850</li>
+    </ul>
+  </section>
+</div>
+
+</div><!-- /paper-content -->
+
+<footer>
+  <p>Original paper: <a href="https://doi.org/10.3389/fmars.2022.1076775">10.3389/fmars.2022.1076775</a> · License: CC BY 4.0</p>
+  <p>Translation © DAR — Arabic Research Archive</p>
+</footer>
+</div>
+
+<script>
+function setLang(lang) {
+  // Update buttons
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  var btnId = (lang === 'both' ? 'both' : lang);
+  document.getElementById('toggle-' + btnId).classList.add('active');
+
+  // Remove comparison wrappers if any
+  document.querySelectorAll('.compare-section').forEach(function(el) { el.remove(); });
+
+  // Show/hide content
+  document.querySelectorAll('.lang-content').forEach(function(el) {
+    el.classList.remove('active', 'side-by-side');
+    el.style.display = 'none';
+  });
+
+  document.getElementById('paper-content').classList.remove('side-by-side');
+
+  if (lang === 'both') {
+    document.querySelectorAll('.lang-content').forEach(function(el) {
+      el.classList.add('side-by-side');
+      el.style.display = 'block';
+    });
+    document.getElementById('paper-content').classList.add('side-by-side');
+  } else if (lang === 'compare') {
+    // Section-by-section comparison
+    var arSections = document.querySelectorAll('.lang-content.ar > section');
+    var enSections = document.querySelectorAll('.lang-content.en > section');
+    var container = document.getElementById('paper-content');
+    var count = Math.min(arSections.length, enSections.length);
+
+    for (var i = 0; i < count; i++) {
+      var pair = document.createElement('div');
+      pair.className = 'compare-section';
+
+      var enCol = document.createElement('div');
+      enCol.className = 'compare-en';
+      var enLabel = document.createElement('div');
+      enLabel.className = 'section-label';
+      enLabel.textContent = 'ENGLISH';
+      enCol.appendChild(enLabel);
+      enCol.appendChild(enSections[i].cloneNode(true));
+
+      var arCol = document.createElement('div');
+      arCol.className = 'compare-ar';
+      var arLabel = document.createElement('div');
+      arLabel.className = 'section-label';
+      arLabel.textContent = 'العربية';
+      arCol.appendChild(arLabel);
+      arCol.appendChild(arSections[i].cloneNode(true));
+
+      pair.appendChild(enCol);
+      pair.appendChild(arCol);
+      container.appendChild(pair);
+    }
+  } else {
+    document.querySelector('.lang-content.' + lang).style.display = 'block';
+    document.querySelector('.lang-content.' + lang).classList.add('active');
+  }
+
+  // Update html dir
+  if (lang === 'ar') {
+    document.documentElement.dir = 'rtl';
+    document.documentElement.lang = 'ar';
+  } else {
+    document.documentElement.dir = 'ltr';
+    document.documentElement.lang = 'en';
+  }
+  // Update toggle button labels
+  var isAr = (lang === 'ar' || lang === 'both' || lang === 'compare');
+  var sideEl = document.querySelector('.tog-label-side');
+  var compEl = document.querySelector('.tog-label-compare');
+  if (sideEl) sideEl.textContent = isAr ? 'جنباً إلى جنب' : 'Side by Side';
+  if (compEl) compEl.textContent = isAr ? 'مقارنة' : 'Compare Sections';
+}
+
+setLang('ar');
+</script>
+<script src="../../assets/js/i18n.js"></script>
+</body>
+</html>
